@@ -3,7 +3,7 @@
  */
 "use client";
 
-import { type FormEvent, useState } from "react";
+import { type FormEvent, type KeyboardEvent, useState } from "react";
 import { AccountMenu } from "@/components/AccountMenu";
 import { Brand } from "@/components/Brand";
 import { CopyButton } from "@/components/CopyButton";
@@ -47,12 +47,23 @@ export function Composer({ locale, account, accountUrl }: ComposerProps) {
 
   const create = (event: FormEvent) => {
     event.preventDefault();
+    if (isPending || !text.trim()) {
+      return;
+    }
     void run(async () => {
       const { id, ciphertext, secret } = await sealNote(text);
       await send("POST", "/api/notes", { id, ciphertext });
       setText("");
       setLink(`${window.location.origin}/n#${secret}`);
     });
+  };
+
+  /** Submits the form with Enter and the Command or Control key. */
+  const submitWithKeyboard = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+      event.preventDefault();
+      event.currentTarget.form?.requestSubmit();
+    }
   };
 
   const signOut = () =>
@@ -110,16 +121,21 @@ export function Composer({ locale, account, accountUrl }: ComposerProps) {
               id="note"
               value={text}
               onChange={(event) => setText(event.target.value)}
+              onKeyDown={submitWithKeyboard}
               placeholder={texts.placeholder}
               maxLength={MAX_LENGTH}
               rows={8}
               required
               autoFocus
+              aria-describedby="note-hint"
+              aria-keyshortcuts="Meta+Enter Control+Enter"
               autoComplete="off"
               spellCheck={false}
               className={`font-mono text-base ${FIELD}`}
             />
-            <p className="text-base text-muted">{texts.hint}</p>
+            <p id="note-hint" className="text-base text-muted">
+              {texts.hint}
+            </p>
             <button
               type="submit"
               disabled={isPending || !text.trim()}

@@ -80,6 +80,7 @@ export function Reader({ locale }: { locale: Locale }) {
           <p>{texts.readyHint}</p>
           <button
             type="button"
+            autoFocus
             onClick={async () => {
               setStage({ kind: "loading" });
               setStage(await openNote(stage.id, stage.key));

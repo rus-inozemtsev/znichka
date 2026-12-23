@@ -14,7 +14,7 @@ interface CopyButtonProps {
   texts: Messages["copy"];
 }
 
-/** Button that copies a text and shows whether it was copied. */
+/** Button that receives the focus, copies a text and shows whether it was copied. */
 export function CopyButton({ text, label, texts }: CopyButtonProps) {
   const [status, setStatus] = useState("");
 
@@ -29,7 +29,7 @@ export function CopyButton({ text, label, texts }: CopyButtonProps) {
 
   return (
     <span className="inline-flex items-center gap-4">
-      <button type="button" onClick={copy} className={PRIMARY_BUTTON}>
+      <button type="button" autoFocus onClick={copy} className={PRIMARY_BUTTON}>
         {label}
       </button>
       <span role="status" className="text-base text-muted">

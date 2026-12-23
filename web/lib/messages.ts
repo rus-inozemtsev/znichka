@@ -71,7 +71,7 @@ export const messages: Record<Locale, Messages> = {
     features: [
       {
         title: "Адзін раз",
-        text: "Запіска выдаляецца з сервера ў той момант, калі яе адкрываюць. Другі раз спасылка не спрацуе.",
+        text: "Запіска выдаляецца з сервера ў той момант, калі яе адкрываюць. Калі ніхто не адкрыў, праз тыдзень яна знікне сама.",
       },
       {
         title: "Ключ толькі ў спасылцы",
@@ -82,8 +82,8 @@ export const messages: Record<Locale, Messages> = {
         text: "Дастаткова адкрыць спасылку і націснуць кнопку. Папярэдні прагляд у месенджары запіску не спаліць.",
       },
       {
-        title: "Сем дзён",
-        text: "Калі запіску ніхто не адкрыў, праз тыдзень яна знікне сама.",
+        title: "Усё з клавіятуры",
+        text: "Мыш не патрэбная: ⌘↩ або Ctrl+Enter стварае спасылку, Enter яе капіюе. У праграме для Mac хопіць аднаго ⌘↩.",
       },
     ],
     copy: {
@@ -97,7 +97,7 @@ export const messages: Record<Locale, Messages> = {
       create: "Стварыць спасылку",
       failed: "Не атрымалася. Паспрабуйце яшчэ раз.",
       heading: "Новая запіска",
-      hint: "Запіску можна адкрыць адзін раз на працягу 7 дзён.",
+      hint: "Запіску можна адкрыць адзін раз на працягу 7 дзён. Стварыць спасылку: ⌘↩ або Ctrl+Enter.",
       link: "Спасылка на запіску",
       linkHint:
         "Скапіруйце яе зараз: пазней паказаць спасылку мы не зможам. Самі яе не адкрывайце, інакш запіска знікне.",
@@ -145,7 +145,7 @@ export const messages: Record<Locale, Messages> = {
     features: [
       {
         title: "Один раз",
-        text: "Записка удаляется с сервера в тот момент, когда её открывают. Второй раз ссылка не сработает.",
+        text: "Записка удаляется с сервера в тот момент, когда её открывают. Если никто не открыл, через неделю она исчезнет сама.",
       },
       {
         title: "Ключ только в ссылке",
@@ -156,8 +156,8 @@ export const messages: Record<Locale, Messages> = {
         text: "Достаточно открыть ссылку и нажать кнопку. Предпросмотр в мессенджере записку не сожжёт.",
       },
       {
-        title: "Семь дней",
-        text: "Если записку никто не открыл, через неделю она исчезнет сама.",
+        title: "Всё с клавиатуры",
+        text: "Мышь не нужна: ⌘↩ или Ctrl+Enter создаёт ссылку, Enter её копирует. В приложении для Mac хватит одного ⌘↩.",
       },
     ],
     copy: {
@@ -171,7 +171,7 @@ export const messages: Record<Locale, Messages> = {
       create: "Создать ссылку",
       failed: "Не получилось. Попробуйте ещё раз.",
       heading: "Новая записка",
-      hint: "Записку можно открыть один раз в течение 7 дней.",
+      hint: "Записку можно открыть один раз в течение 7 дней. Создать ссылку: ⌘↩ или Ctrl+Enter.",
       link: "Ссылка на записку",
       linkHint:
         "Скопируйте её сейчас: позже показать ссылку мы не сможем. Сами её не открывайте, иначе записка исчезнет.",
@@ -219,7 +219,7 @@ export const messages: Record<Locale, Messages> = {
     features: [
       {
         title: "Only once",
-        text: "The note is deleted from the server the moment it is opened. The link does not work a second time.",
+        text: "The note is deleted from the server the moment it is opened. If nobody opens it, it disappears by itself in a week.",
       },
       {
         title: "The key is only in the link",
@@ -230,8 +230,8 @@ export const messages: Record<Locale, Messages> = {
         text: "They open the link and press a button. A link preview in a messenger does not use up the note.",
       },
       {
-        title: "Seven days",
-        text: "If nobody opens the note, it disappears by itself in a week.",
+        title: "Keyboard friendly",
+        text: "You do not need a mouse: ⌘↩ or Ctrl+Enter creates the link, Enter copies it. In the Mac app, a single ⌘↩ does both.",
       },
     ],
     copy: {
@@ -245,7 +245,7 @@ export const messages: Record<Locale, Messages> = {
       create: "Create link",
       failed: "Something went wrong. Please try again.",
       heading: "New note",
-      hint: "The note can be opened once within 7 days.",
+      hint: "The note can be opened once within 7 days. To create the link, press ⌘↩ or Ctrl+Enter.",
       link: "Link to the note",
       linkHint:
         "Copy it now: we cannot show the link again. Do not open it yourself, or the note will be gone.",
