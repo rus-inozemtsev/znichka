@@ -4,17 +4,17 @@ import type { LegalDocument } from "@/lib/legal";
 export const termsEn: LegalDocument = {
   title: "Terms of Use",
   description:
-    "The rules for using the znichka site, the Mac app and one-time notes.",
+    "The rules for using the Znichka site, the Mac app and one-time notes.",
   body: (
     <>
       <p>Effective from 24 December 2026.</p>
       <p>
-        These terms cover the znichka site, the Mac app and the server that
+        These terms cover the Znichka site, the Mac app and the server that
         stores encrypted notes. By using them, you agree to these terms.
       </p>
       <h2>The service</h2>
       <p>
-        znichka is free. It delivers a short text and a small file to one
+        Znichka is free. It delivers a short text and a small file to one
         recipient by a link that opens once. The source code of{" "}
         <a href="https://github.com/rus-inozemtsev/znichka">the service</a> and
         of{" "}
@@ -40,7 +40,7 @@ export const termsEn: LegalDocument = {
           opens it.
         </li>
         <li>
-          Do not use znichka to send malware, illegal content or other people’s
+          Do not use Znichka to send malware, illegal content or other people’s
           data without the right to do so.
         </li>
         <li>
@@ -48,7 +48,7 @@ export const termsEn: LegalDocument = {
           an account that breaks these rules.
         </li>
         <li>
-          znichka is not a storage. Keep your own copy of what matters to you: a
+          Znichka is not a storage. Keep your own copy of what matters to you: a
           note that is opened, expired or lost cannot be restored.
         </li>
       </ul>

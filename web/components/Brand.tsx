@@ -22,7 +22,7 @@ export function Brand({ locale, href, isNewTab }: BrandProps) {
         className="inline-flex items-center gap-2.5 font-heading text-xl font-semibold tracking-tight"
       >
         <Star className="size-8" />
-        znichka
+        Znichka
       </Mark>
       <StudioLink locale={locale} isNewTab={isNewTab} />
     </span>

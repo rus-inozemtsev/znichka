@@ -1,4 +1,4 @@
-# znichka
+# Znichka
 
 One-time encrypted notes with small files, available at <https://znichka.plotno.by>. A note opens once and disappears. The Mac app is in [znichka-desktop](https://github.com/rus-inozemtsev/znichka-desktop).
 

@@ -3,12 +3,12 @@ import type { LegalDocument } from "@/lib/legal";
 /** Privacy policy in English. */
 export const privacyEn: LegalDocument = {
   title: "Privacy Policy",
-  description: "What data znichka receives and what happens to it.",
+  description: "What data Znichka receives and what happens to it.",
   body: (
     <>
       <p>Effective from 24 December 2026.</p>
       <p>
-        znichka has no ads and no analytics. Notes are encrypted on your device,
+        Znichka has no ads and no analytics. Notes are encrypted on your device,
         and we cannot read them.
       </p>
       <h2>Notes and files</h2>
@@ -62,7 +62,7 @@ export const privacyEn: LegalDocument = {
           reset the password.
         </li>
         <li>
-          znichka receives your name and email address to show them on the page.
+          Znichka receives your name and email address to show them on the page.
           In its own database it stores only the identifier of your account next
           to your undelivered notes.
         </li>
