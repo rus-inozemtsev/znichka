@@ -13,7 +13,11 @@ export async function HomePage({ locale }: { locale: Locale }) {
   }
   return (
     <PageFrame locale={locale} isNewTab>
-      <Composer locale={locale} account={account} accountUrl={accountUrl()} />
+      <Composer
+        locale={locale}
+        account={account}
+        accountUrl={accountUrl(locale)}
+      />
     </PageFrame>
   );
 }
