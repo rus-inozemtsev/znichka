@@ -1,13 +1,22 @@
 /**
  * @see https://react.dev/reference/react/useEffect
  * @see https://developer.mozilla.org/en-US/docs/Web/API/Window/hashchange_event
+ * @see https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage
  */
 "use client";
 
 import { useEffect, useState } from "react";
 import { CopyButton } from "@/components/CopyButton";
-import { ApiError, send } from "@/lib/api";
-import { deriveKeys, isSecret, unsealNote } from "@/lib/crypto";
+import { FileView } from "@/components/FileView";
+import { ApiError, send, sendForBytes } from "@/lib/api";
+import {
+  deriveKeys,
+  isSecret,
+  newClaim,
+  type NoteFile,
+  unsealFile,
+  unsealNote,
+} from "@/lib/crypto";
 import type { Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 import { PRIMARY_BUTTON, TEXT_BUTTON } from "@/lib/styles";
@@ -15,8 +24,8 @@ import { PRIMARY_BUTTON, TEXT_BUTTON } from "@/lib/styles";
 /** Stage of reading a note. */
 type Stage =
   | { kind: "loading" | "damaged" | "gone" | "failed" }
-  | { kind: "ready"; id: string; key: CryptoKey }
-  | { kind: "opened"; text: string };
+  | { kind: "ready"; id: string; key: CryptoKey; hasFile: boolean }
+  | { kind: "opened"; text: string; file?: NoteFile };
 
 /** Chooses the stage that shows an error of the API. */
 function errorStage(error: unknown): Stage {
@@ -29,7 +38,8 @@ function errorStage(error: unknown): Stage {
  *
  * - takes the secret from the address
  * - derives the identifier and the key
- * - asks the API whether the note exists
+ * - offers to continue if this tab has started to open the note
+ * - otherwise asks the API whether the note exists
  */
 async function findNote(): Promise<Stage> {
   const secret = window.location.hash.slice(1);
@@ -38,23 +48,65 @@ async function findNote(): Promise<Stage> {
   }
   try {
     const { id, key } = await deriveKeys(secret);
-    await send("GET", `/api/notes/${id}`);
-    return { kind: "ready", id, key };
+    if (sessionStorage.getItem(id)) {
+      return { kind: "ready", id, key, hasFile: false };
+    }
+    const { hasFile } = await send<{ hasFile: boolean }>(
+      "GET",
+      `/api/notes/${id}`,
+    );
+    return { kind: "ready", id, key, hasFile };
   } catch (error) {
     return errorStage(error);
   }
 }
 
-/** Opens a note, which deletes it from the server, and decrypts it. */
+/**
+ * Tells the API that the note is received, after which the API deletes it.
+ *
+ * - forgets the claim if the API has answered
+ * - leaves the note to the scheduled cleanup if the request fails
+ */
+async function confirmNote(id: string, claim: string): Promise<void> {
+  try {
+    await send("POST", `/api/notes/${id}/received`, { claim });
+    sessionStorage.removeItem(id);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+/**
+ * Opens a note.
+ *
+ * - remembers the claim in the tab, so that an interrupted attempt can be repeated
+ * - receives and decrypts the text and the file
+ * - confirms that the note is received
+ */
 async function openNote(id: string, key: CryptoKey): Promise<Stage> {
   try {
-    const { ciphertext } = await send<{ ciphertext: string }>(
-      "POST",
-      `/api/notes/${id}/open`,
-    );
-    return { kind: "opened", text: await unsealNote(ciphertext, key) };
+    const claim = sessionStorage.getItem(id) ?? newClaim();
+    sessionStorage.setItem(id, claim);
+    const path = `/api/notes/${id}`;
+    const { ciphertext, hasFile } = await send<{
+      ciphertext: string;
+      hasFile: boolean;
+    }>("POST", `${path}/open`, { claim });
+    const text = await unsealNote(ciphertext, key);
+    const file = hasFile
+      ? await unsealFile(
+          await sendForBytes("POST", `${path}/file`, { claim }),
+          key,
+        )
+      : undefined;
+    await confirmNote(id, claim);
+    return { kind: "opened", text, file };
   } catch (error) {
-    return errorStage(error);
+    const stage = errorStage(error);
+    if (stage.kind === "gone") {
+      sessionStorage.removeItem(id);
+    }
+    return stage;
   }
 }
 
@@ -78,6 +130,7 @@ export function Reader({ locale }: { locale: Locale }) {
         <>
           <h1 className="text-3xl">{texts.ready}</h1>
           <p>{texts.readyHint}</p>
+          {stage.hasFile && <p>{texts.fileHint}</p>}
           <button
             type="button"
             autoFocus
@@ -95,11 +148,21 @@ export function Reader({ locale }: { locale: Locale }) {
       return (
         <>
           <h1 className="text-3xl">{texts.opened}</h1>
-          <pre className="w-full rounded-lg border border-line bg-white px-4 py-3 font-mono text-base wrap-anywhere whitespace-pre-wrap">
-            {stage.text}
-          </pre>
+          {stage.text && (
+            <>
+              <pre className="w-full rounded-lg border border-line bg-white px-4 py-3 font-mono text-base wrap-anywhere whitespace-pre-wrap">
+                {stage.text}
+              </pre>
+              <CopyButton
+                text={stage.text}
+                label={texts.copyText}
+                texts={copy}
+                hasFocus={!stage.file}
+              />
+            </>
+          )}
+          {stage.file && <FileView file={stage.file} locale={locale} />}
           <p>{texts.openedHint}</p>
-          <CopyButton text={stage.text} label={texts.copyText} texts={copy} />
         </>
       );
     default:
@@ -110,6 +173,7 @@ export function Reader({ locale }: { locale: Locale }) {
           {stage.kind === "failed" && (
             <button
               type="button"
+              autoFocus
               onClick={() => window.location.reload()}
               className={TEXT_BUTTON}
             >

@@ -1,16 +1,24 @@
 # znichka
 
-One-time encrypted notes, available at <https://znichka.plotno.by>. A note opens once and disappears. The Mac app is in [znichka-desktop](https://github.com/rus-inozemtsev/znichka-desktop).
+One-time encrypted notes with small files, available at <https://znichka.plotno.by>. A note opens once and disappears. The Mac app is in [znichka-desktop](https://github.com/rus-inozemtsev/znichka-desktop).
 
 ## How a note is protected
 
 1. The browser generates a random secret of 32 bytes. HKDF-SHA-256 derives two values from it: the identifier of the note and the AES-256-GCM key.
-2. The API receives the identifier and the encrypted text. The secret, the key and the text never leave the device.
+2. The API receives the identifier, the encrypted text and the encrypted file. The name of the file is encrypted together with its content. The secret, the key, the text and the file never leave the device in a readable form. The server knows the sizes and whether there is a file.
 3. The link is `https://znichka.plotno.by/n#<secret>`. Browsers do not send the part after `#` to the server.
 4. The page of the link only checks that the note exists, so link previews do not open it.
-5. The button on the page sends `POST /api/notes/:id/open`. The API deletes the note and returns it in one database operation, so only one request can get it.
 
-A note that nobody opens stops working after `LIFETIME_DAYS` in `api/src/routes/notes.ts` and is deleted by a scheduled cleanup.
+## How a note is delivered
+
+1. The button on the page sends `POST /api/notes/:id/open` with a claim: a random text that the browser keeps in the storage of the tab. The API writes the claim to the note in one database operation, so only one browser can get the note.
+2. The browser downloads the file with the same claim and decrypts everything in memory. There is no separate link to the file.
+3. The browser sends `POST /api/notes/:id/received`, and the API deletes the note with its file.
+4. The recipient saves the file from the memory of the page. The page warns before it is closed until the file is saved.
+
+If the connection is lost before step 3, the same tab can repeat the steps for `DELIVERY_MINUTES`. For everybody else the note does not exist after step 1.
+
+Undelivered notes stop working after `LIFETIME_DAYS` and are deleted by a scheduled cleanup. These limits and the limits of size are at the top of `api/src/routes/notes.ts`.
 
 The encryption code comes from the website, so the sender and the recipient have to trust the server that delivers the pages.
 
@@ -33,13 +41,15 @@ A sender needs an account of [plotno-auth](https://github.com/rus-inozemtsev/plo
 
 ## API
 
-| Request                    | Sign-in | Action                                                         |
-| -------------------------- | ------- | -------------------------------------------------------------- |
-| `GET /api/me`              | yes     | Name and email of the user                                     |
-| `POST /api/sign-out`       | yes     | Ends the session on all sites of `*.plotno.by`                 |
-| `POST /api/notes`          | yes     | Saves a note: `id`, `ciphertext`. Answers 201 with `expiresAt` |
-| `GET /api/notes/:id`       | no      | Answers with `expiresAt`, or 404 if there is no note           |
-| `POST /api/notes/:id/open` | no      | Deletes the note and answers with `ciphertext`, or 404         |
+| Request                        | Sign-in | Action                                                                                                                  |
+| ------------------------------ | ------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/me`                  | yes     | Name and email of the user                                                                                              |
+| `POST /api/sign-out`           | yes     | Ends the session on all sites of `*.plotno.by`                                                                          |
+| `POST /api/notes`              | yes     | Saves a note: `id`, `ciphertext` and an optional `file`, as a form or JSON without a file. Answers 201 with `expiresAt` |
+| `GET /api/notes/:id`           | no      | Answers with `expiresAt` and `hasFile`, or 404 if there is no note                                                      |
+| `POST /api/notes/:id/open`     | no      | Assigns the note to `claim` and answers with `ciphertext` and `hasFile`, or 404                                         |
+| `POST /api/notes/:id/file`     | no      | Answers with the encrypted file of a note opened with `claim`, or 404                                                   |
+| `POST /api/notes/:id/received` | no      | Deletes a note opened with `claim`                                                                                      |
 
 ## Run locally
 

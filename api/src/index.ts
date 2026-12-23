@@ -10,7 +10,7 @@ import { env } from "./env";
 import { deleteExpiredNotes } from "./routes/notes";
 
 /** Cron expression on which Bun.cron invokes the cleanup. */
-const CLEANUP_SCHEDULE = "0 * * * *";
+const CLEANUP_SCHEDULE = "*/10 * * * *";
 
 await migrate(db, { migrationsFolder: "drizzle" });
 

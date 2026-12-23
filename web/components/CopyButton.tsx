@@ -12,10 +12,17 @@ interface CopyButtonProps {
   text: string;
   label: string;
   texts: Messages["copy"];
+  /** Moves the focus to the button when it appears. */
+  hasFocus?: boolean;
 }
 
-/** Button that receives the focus, copies a text and shows whether it was copied. */
-export function CopyButton({ text, label, texts }: CopyButtonProps) {
+/** Button that copies a text and shows whether it was copied. */
+export function CopyButton({
+  text,
+  label,
+  texts,
+  hasFocus = true,
+}: CopyButtonProps) {
   const [status, setStatus] = useState("");
 
   const copy = async () => {
@@ -29,7 +36,12 @@ export function CopyButton({ text, label, texts }: CopyButtonProps) {
 
   return (
     <span className="inline-flex items-center gap-4">
-      <button type="button" autoFocus onClick={copy} className={PRIMARY_BUTTON}>
+      <button
+        type="button"
+        autoFocus={hasFocus}
+        onClick={copy}
+        className={PRIMARY_BUTTON}
+      >
         {label}
       </button>
       <span role="status" className="text-base text-muted">

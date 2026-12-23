@@ -4,15 +4,18 @@ import type { Locale } from "@/lib/locales";
 interface ComposerMessages {
   account: string;
   another: string;
+  attachFile: string;
   copyLink: string;
   create: string;
   failed: string;
+  fileTooLarge: string;
   heading: string;
   hint: string;
   link: string;
   linkHint: string;
   placeholder: string;
   ready: string;
+  removeFile: string;
   signedOut: string;
   signOut: string;
   tooManyNotes: string;
@@ -27,6 +30,7 @@ interface ReaderMessages {
   damagedHint: string;
   failed: string;
   failedHint: string;
+  fileHint: string;
   gone: string;
   goneHint: string;
   loading: string;
@@ -36,6 +40,8 @@ interface ReaderMessages {
   ready: string;
   readyHint: string;
   retry: string;
+  saveFile: string;
+  saveFileHint: string;
 }
 
 /** Texts of the website in one language. */
@@ -75,7 +81,7 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         title: "Ключ толькі ў спасылцы",
-        text: "Тэкст шыфруецца на вашай прыладзе. На сервер трапляе толькі шыфр, прачытаць яго там нельга.",
+        text: "Тэкст і файл да 5 МБ шыфруюцца на вашай прыладзе. На сервер трапляе толькі шыфр, прачытаць яго там нельга.",
       },
       {
         title: "Атрымальніку не патрэбны акаўнт",
@@ -93,21 +99,24 @@ export const messages: Record<Locale, Messages> = {
     composer: {
       account: "Акаўнт",
       another: "Яшчэ адна запіска",
+      attachFile: "Прыкласці файл",
       copyLink: "Скапіяваць спасылку",
       create: "Стварыць спасылку",
       failed: "Не атрымалася. Паспрабуйце яшчэ раз.",
+      fileTooLarge: "Файл занадта вялікі. Можна прыкласці да 5 МБ.",
       heading: "Новая запіска",
-      hint: "Запіску можна адкрыць адзін раз на працягу 7 дзён. Стварыць спасылку: ⌘↩ або Ctrl+Enter.",
+      hint: "Запіску можна адкрыць адзін раз на працягу 7 дзён. Стварыць спасылку: ⌘↩ або Ctrl+Enter. Прыкласці файл да 5 МБ: ⌘O або Ctrl+O, можна і ўставіць з буфера.",
       link: "Спасылка на запіску",
       linkHint:
         "Скапіруйце яе зараз: пазней паказаць спасылку мы не зможам. Самі яе не адкрывайце, інакш запіска знікне.",
       placeholder: "Пароль, код або сакрэт",
       ready: "Спасылка гатовая",
+      removeFile: "Прыбраць",
       signedOut:
         "Вы выйшлі з акаўнта. Скапіруйце тэкст, абнавіце старонку і ўвайдзіце зноў.",
       signOut: "Выйсці",
       tooManyNotes:
-        "Занадта шмат непрачытаных запісак. Пачакайце, пакуль іх адкрыюць.",
+        "Занадта шмат непрачытаных запісак або файлаў. Пачакайце, пакуль іх адкрыюць.",
     },
     reader: {
       title: "Вам запіска",
@@ -117,7 +126,10 @@ export const messages: Record<Locale, Messages> = {
       damagedHint:
         "Скапіруйце яе цалкам і адкрыйце зноў. Запіска не адкрывалася.",
       failed: "Не атрымалася адкрыць запіску",
-      failedHint: "Праверце злучэнне і паспрабуйце яшчэ раз.",
+      failedHint:
+        "Праверце злучэнне і паспрабуйце яшчэ раз. Калі сувязь абарвалася пасярэдзіне, у гэтай укладцы запіску можна адкрыць яшчэ 15 хвілін.",
+      fileHint:
+        "Унутры файл. Адкрывайце ў звычайным браўзеры, а не ўнутры месенджара: там файл можа не захавацца.",
       gone: "Запіскі няма",
       goneHint:
         "Яе ўжо адкрылі, скончыўся тэрмін або спасылка з памылкай. Калі запіску адкрылі не вы, скажыце пра гэта адпраўніку.",
@@ -129,6 +141,9 @@ export const messages: Record<Locale, Messages> = {
       ready: "Вам запіска",
       readyHint: "Яна адкрыецца толькі адзін раз і адразу знікне з сервера.",
       retry: "Паспрабаваць яшчэ раз",
+      saveFile: "Захаваць файл",
+      saveFileHint:
+        "Захавайце файл да закрыцця старонкі: на серверы яго ўжо няма.",
     },
   },
   ru: {
@@ -149,7 +164,7 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         title: "Ключ только в ссылке",
-        text: "Текст шифруется на вашем устройстве. На сервер попадает только шифр, прочитать его там нельзя.",
+        text: "Текст и файл до 5 МБ шифруются на вашем устройстве. На сервер попадает только шифр, прочитать его там нельзя.",
       },
       {
         title: "Получателю не нужен аккаунт",
@@ -167,21 +182,24 @@ export const messages: Record<Locale, Messages> = {
     composer: {
       account: "Аккаунт",
       another: "Ещё одна записка",
+      attachFile: "Приложить файл",
       copyLink: "Скопировать ссылку",
       create: "Создать ссылку",
       failed: "Не получилось. Попробуйте ещё раз.",
+      fileTooLarge: "Файл слишком большой. Можно приложить до 5 МБ.",
       heading: "Новая записка",
-      hint: "Записку можно открыть один раз в течение 7 дней. Создать ссылку: ⌘↩ или Ctrl+Enter.",
+      hint: "Записку можно открыть один раз в течение 7 дней. Создать ссылку: ⌘↩ или Ctrl+Enter. Приложить файл до 5 МБ: ⌘O или Ctrl+O, можно и вставить из буфера.",
       link: "Ссылка на записку",
       linkHint:
         "Скопируйте её сейчас: позже показать ссылку мы не сможем. Сами её не открывайте, иначе записка исчезнет.",
       placeholder: "Пароль, код или секрет",
       ready: "Ссылка готова",
+      removeFile: "Убрать",
       signedOut:
         "Вы вышли из аккаунта. Скопируйте текст, обновите страницу и войдите снова.",
       signOut: "Выйти",
       tooManyNotes:
-        "Слишком много непрочитанных записок. Подождите, пока их откроют.",
+        "Слишком много непрочитанных записок или файлов. Подождите, пока их откроют.",
     },
     reader: {
       title: "Вам записка",
@@ -191,7 +209,10 @@ export const messages: Record<Locale, Messages> = {
       damagedHint:
         "Скопируйте её целиком и откройте снова. Записка не открывалась.",
       failed: "Не удалось открыть записку",
-      failedHint: "Проверьте соединение и попробуйте ещё раз.",
+      failedHint:
+        "Проверьте соединение и попробуйте ещё раз. Если связь оборвалась посередине, в этой вкладке записку можно открыть ещё 15 минут.",
+      fileHint:
+        "Внутри файл. Открывайте в обычном браузере, а не внутри мессенджера: там файл может не сохраниться.",
       gone: "Записки нет",
       goneHint:
         "Её уже открыли, истёк срок или в ссылке ошибка. Если записку открыли не вы, скажите об этом отправителю.",
@@ -203,6 +224,9 @@ export const messages: Record<Locale, Messages> = {
       ready: "Вам записка",
       readyHint: "Она откроется только один раз и сразу исчезнет с сервера.",
       retry: "Попробовать ещё раз",
+      saveFile: "Сохранить файл",
+      saveFileHint:
+        "Сохраните файл до закрытия страницы: на сервере его уже нет.",
     },
   },
   en: {
@@ -223,7 +247,7 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         title: "The key is only in the link",
-        text: "The text is encrypted on your device. The server gets only the encrypted text and cannot read it.",
+        text: "The text and a file up to 5 MB are encrypted on your device. The server cannot read them.",
       },
       {
         title: "No account for the recipient",
@@ -241,20 +265,24 @@ export const messages: Record<Locale, Messages> = {
     composer: {
       account: "Account",
       another: "Another note",
+      attachFile: "Attach a file",
       copyLink: "Copy link",
       create: "Create link",
       failed: "Something went wrong. Please try again.",
+      fileTooLarge: "The file is too large. You can attach up to 5 MB.",
       heading: "New note",
-      hint: "The note can be opened once within 7 days. To create the link, press ⌘↩ or Ctrl+Enter.",
+      hint: "The note can be opened once within 7 days. To create the link, press ⌘↩ or Ctrl+Enter. To attach a file up to 5 MB, press ⌘O or Ctrl+O, or paste it.",
       link: "Link to the note",
       linkHint:
         "Copy it now: we cannot show the link again. Do not open it yourself, or the note will be gone.",
       placeholder: "A password, a code or a secret",
       ready: "The link is ready",
+      removeFile: "Remove",
       signedOut:
         "You are signed out. Copy your text, reload the page and sign in again.",
       signOut: "Sign out",
-      tooManyNotes: "Too many unread notes. Wait until they are opened.",
+      tooManyNotes:
+        "Too many unread notes or files. Wait until they are opened.",
     },
     reader: {
       title: "A note for you",
@@ -264,7 +292,10 @@ export const messages: Record<Locale, Messages> = {
       damagedHint:
         "Copy the whole link and open it again. The note has not been opened.",
       failed: "Could not open the note",
-      failedHint: "Check your connection and try again.",
+      failedHint:
+        "Check your connection and try again. If it was lost halfway, you can open the note in this tab for 15 more minutes.",
+      fileHint:
+        "There is a file inside. Open the note in a regular browser, not inside a messenger, where the file may not be saved.",
       gone: "There is no note",
       goneHint:
         "It has been opened already, has expired, or the link has a mistake. If it was not you who opened it, tell the sender.",
@@ -277,6 +308,9 @@ export const messages: Record<Locale, Messages> = {
       readyHint:
         "It opens only once and disappears from the server right away.",
       retry: "Try again",
+      saveFile: "Save file",
+      saveFileHint:
+        "Save the file before you close this page: it is no longer on the server.",
     },
   },
 };

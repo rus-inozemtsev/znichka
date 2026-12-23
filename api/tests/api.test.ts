@@ -113,31 +113,99 @@ function newId() {
   );
 }
 
-test("opens a note once and without a user", async () => {
+/** Sends a request without a user. */
+function send(method: string, path: string, body?: unknown) {
+  return call("", method, path, body, {});
+}
+
+/** Creates a note with a file and returns the status of the answer. */
+async function createWithFile(user: string, id: string, bytes: Uint8Array) {
+  const form = new FormData();
+  form.set("id", id);
+  form.set("ciphertext", "abc");
+  form.set("file", new Blob([new Uint8Array(bytes)]));
+  const response = await app.handle(
+    new Request(`${ORIGIN}/api/notes`, {
+      method: "POST",
+      headers: { cookie: `session=${user}`, origin: ORIGIN },
+      body: form,
+    }),
+  );
+  return response.status;
+}
+
+test("opens a note only for one browser and without a user", async () => {
   const id = newId();
   const created = await call("a", "POST", "/notes", { id, ciphertext: "abc" });
   expect(created.status).toBe(201);
-  const send = (method: string, path: string) =>
-    call("", method, path, undefined, {});
-  expect((await send("GET", `/notes/${id}`)).body).toEqual(created.body);
+  const found = { ...created.body, hasFile: false };
+  expect((await send("GET", `/notes/${id}`)).body).toEqual(found);
   expect((await send("GET", `/notes/${id}`)).status).toBe(200);
   const opened = await Promise.all(
-    Array.from({ length: 5 }, () => send("POST", `/notes/${id}/open`)),
+    Array.from({ length: 5 }, () =>
+      send("POST", `/notes/${id}/open`, { claim: newId() }),
+    ),
   );
   expect(opened.map(({ status }) => status).sort()).toEqual([
     200, 404, 404, 404, 404,
   ]);
   expect(opened.find(({ status }) => status === 200)?.body).toEqual({
     ciphertext: "abc",
+    hasFile: false,
   });
   expect((await send("GET", `/notes/${id}`)).status).toBe(404);
+});
+
+test("delivers a file again until the browser confirms it", async () => {
+  const id = newId();
+  const [mine, foreign] = [{ claim: newId() }, { claim: newId() }];
+  const bytes = crypto.getRandomValues(new Uint8Array(1000));
+  expect(await createWithFile("a", id, bytes)).toBe(201);
+  expect((await send("GET", `/notes/${id}`)).body.hasFile).toBe(true);
+  expect((await send("POST", `/notes/${id}/file`, mine)).status).toBe(404);
+
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const opened = await send("POST", `/notes/${id}/open`, mine);
+    expect(opened.body).toEqual({ ciphertext: "abc", hasFile: true });
+    const response = await app.handle(
+      new Request(`${ORIGIN}/api/notes/${id}/file`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(mine),
+      }),
+    );
+    expect(new Uint8Array(await response.arrayBuffer())).toEqual(bytes);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+  }
+  const [row] = await db.select().from(notes).where(eq(notes.id, id));
+  expect(row?.expiresAt.getTime()).toBeLessThan(Date.now() + 16 * 60_000);
+
+  expect((await send("POST", `/notes/${id}/open`, foreign)).status).toBe(404);
+  expect((await send("POST", `/notes/${id}/file`, foreign)).status).toBe(404);
+  await send("POST", `/notes/${id}/received`, foreign);
+  expect(await db.$count(notes, eq(notes.id, id))).toBe(1);
+  await send("POST", `/notes/${id}/received`, mine);
+  expect(await db.$count(notes, eq(notes.id, id))).toBe(0);
+  expect((await send("POST", `/notes/${id}/open`, mine)).status).toBe(404);
+});
+
+test("limits the size of one file and of all files of a user", async () => {
+  const user = `f${Date.now()}`;
+  const file = new Uint8Array(5 * 1024 * 1024);
+  expect(await createWithFile(user, newId(), new Uint8Array(5_300_000))).toBe(
+    422,
+  );
+  for (let count = 0; count < 10; count += 1) {
+    expect(await createWithFile(user, newId(), file)).toBe(201);
+  }
+  expect(await createWithFile(user, newId(), file)).toBe(429);
 });
 
 test("does not open a note with a GET request", async () => {
   const id = newId();
   await call("a", "POST", "/notes", { id, ciphertext: "abc" });
-  expect((await call("a", "GET", `/notes/${id}/open`)).status).toBe(404);
-  expect((await call("a", "GET", `/notes/${id}`)).status).toBe(200);
+  expect((await send("GET", `/notes/${id}/open`)).status).toBe(404);
+  expect((await send("GET", `/notes/${id}`)).status).toBe(200);
 });
 
 test("hides and deletes expired notes", async () => {
@@ -149,8 +217,11 @@ test("hides and deletes expired notes", async () => {
     .update(notes)
     .set({ expiresAt: new Date(0) })
     .where(eq(notes.id, expired));
-  expect((await call("a", "GET", `/notes/${expired}`)).status).toBe(404);
-  expect((await call("a", "POST", `/notes/${expired}/open`)).status).toBe(404);
+  const claim = newId();
+  expect((await send("GET", `/notes/${expired}`)).status).toBe(404);
+  expect((await send("POST", `/notes/${expired}/open`, { claim })).status).toBe(
+    404,
+  );
   await deleteExpiredNotes();
   expect(await db.$count(notes, eq(notes.id, expired))).toBe(0);
   expect(await db.$count(notes, eq(notes.id, active))).toBe(1);

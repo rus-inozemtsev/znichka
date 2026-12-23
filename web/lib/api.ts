@@ -16,26 +16,45 @@ export class ApiError extends Error {
 /**
  * Sends a request to the API on the origin of the page.
  *
- * - encodes the body as JSON
+ * - sends a form as it is and any other body as JSON
  * - throws an error with the code from the answer
- * - returns the decoded answer
+ * - returns the answer
  */
+async function request(
+  method: string,
+  path: string,
+  body?: unknown,
+): Promise<Response> {
+  const isForm = body instanceof FormData;
+  const response = await fetch(path, {
+    method,
+    headers: isForm ? undefined : { "content-type": "application/json" },
+    body: isForm || body === undefined ? body : JSON.stringify(body),
+  });
+  if (!response.ok) {
+    const isJson = response.headers
+      .get("content-type")
+      ?.includes("application/json");
+    throw new ApiError((isJson && (await response.json()).error) || "internal");
+  }
+  return response;
+}
+
+/** Sends a request and returns the decoded JSON of the answer. */
 export async function send<T>(
   method: string,
   path: string,
   body?: unknown,
 ): Promise<T> {
-  const response = await fetch(path, {
-    method,
-    headers: { "content-type": "application/json" },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-  const text = await response.text();
-  if (!response.ok) {
-    const isJson = response.headers
-      .get("content-type")
-      ?.includes("application/json");
-    throw new ApiError((isJson && JSON.parse(text).error) || "internal");
-  }
+  const text = await (await request(method, path, body)).text();
   return (text ? JSON.parse(text) : null) as T;
+}
+
+/** Sends a request and returns the bytes of the answer. */
+export async function sendForBytes(
+  method: string,
+  path: string,
+  body?: unknown,
+): Promise<ArrayBuffer> {
+  return (await request(method, path, body)).arrayBuffer();
 }
