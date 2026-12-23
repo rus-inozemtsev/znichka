@@ -9,6 +9,10 @@ import { LOCALES, type Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 import { PRIMARY_BUTTON, TEXT_BUTTON } from "@/lib/styles";
 
+/** Address of the latest version of the desktop app. */
+const DOWNLOAD_URL =
+  "https://github.com/rus-inozemtsev/znichka-desktop/releases/latest/download/znichka_aarch64.dmg";
+
 /** Page for visitors who are not signed in. */
 export function Landing({ locale }: { locale: Locale }) {
   const texts = messages[locale];
@@ -31,9 +35,20 @@ export function Landing({ locale }: { locale: Locale }) {
               {texts.headline}
             </h1>
             <p className="max-w-xl text-xl">{texts.lead}</p>
-            <a href={authPageUrl("/sign-up", path)} className={PRIMARY_BUTTON}>
-              {texts.start}
-            </a>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a
+                href={authPageUrl("/sign-up", path)}
+                className={PRIMARY_BUTTON}
+              >
+                {texts.start}
+              </a>
+              <a
+                href={DOWNLOAD_URL}
+                className={`hidden sm:inline ${TEXT_BUTTON}`}
+              >
+                {texts.download}
+              </a>
+            </div>
           </div>
           <Star
             className="order-first size-40 md:order-none md:size-72"
