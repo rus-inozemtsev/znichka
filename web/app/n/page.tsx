@@ -30,9 +30,7 @@ export default async function Page() {
   return (
     <div lang={locale} className="mx-auto w-full max-w-3xl px-6 py-6">
       <header>
-        <a href={LOCALES[locale]}>
-          <Brand />
-        </a>
+        <Brand locale={locale} href={LOCALES[locale]} />
       </header>
       <main className="mt-14 flex flex-col items-start gap-5">
         <Reader locale={locale} />
