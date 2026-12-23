@@ -1,0 +1,27 @@
+/**
+ * @see https://orm.drizzle.team/docs/migrations
+ * @see https://elysiajs.com/patterns/deploy.html
+ * @see https://bun.sh/docs/runtime/cron
+ */
+import { migrate } from "drizzle-orm/bun-sql/migrator";
+import { app } from "./app";
+import { db } from "./db/client";
+import { env } from "./env";
+import { deleteExpiredNotes } from "./routes/notes";
+
+/** Cron expression on which Bun.cron invokes the cleanup. */
+const CLEANUP_SCHEDULE = "0 * * * *";
+
+await migrate(db, { migrationsFolder: "drizzle" });
+
+Bun.cron(CLEANUP_SCHEDULE, async () => {
+  try {
+    await deleteExpiredNotes();
+  } catch (error) {
+    console.error(error);
+  }
+});
+
+app.listen(env.port);
+
+console.log(`Znichka API is listening on port ${env.port}`);

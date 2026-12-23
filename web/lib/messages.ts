@@ -1,0 +1,294 @@
+import type { Locale } from "@/lib/locales";
+
+/** Texts of the form of a new note. */
+interface ComposerMessages {
+  account: string;
+  another: string;
+  copyLink: string;
+  create: string;
+  failed: string;
+  heading: string;
+  hint: string;
+  link: string;
+  linkHint: string;
+  placeholder: string;
+  ready: string;
+  signedOut: string;
+  signOut: string;
+  tooManyNotes: string;
+}
+
+/** Texts of the page on which a note is opened. */
+interface ReaderMessages {
+  title: string;
+  description: string;
+  copyText: string;
+  damaged: string;
+  damagedHint: string;
+  failed: string;
+  failedHint: string;
+  gone: string;
+  goneHint: string;
+  loading: string;
+  open: string;
+  opened: string;
+  openedHint: string;
+  ready: string;
+  readyHint: string;
+  retry: string;
+}
+
+/** Texts of the website in one language. */
+export interface Messages {
+  title: string;
+  description: string;
+  headline: string;
+  lead: string;
+  start: string;
+  signIn: string;
+  download: string;
+  languages: string;
+  ornament: string;
+  features: { title: string; text: string }[];
+  copy: { copied: string; failed: string };
+  composer: ComposerMessages;
+  reader: ReaderMessages;
+}
+
+/** Texts of the website in each language. */
+export const messages: Record<Locale, Messages> = {
+  be: {
+    title: "Znichka — аднаразовыя запіскі",
+    description:
+      "Зашыфраваныя запіскі, якія адкрываюцца адзін раз і знікаюць. Для пароляў і ўсяго, што не варта пакідаць у перапісцы.",
+    headline: "Запіска, якая адкрываецца адзін\u00a0раз",
+    lead: "Адпраўце пароль ці сакрэт спасылкай. Атрымальнік прачытае запіску, і яна знікне, як знічка.",
+    start: "Напісаць запіску",
+    signIn: "Увайсці",
+    download: "Спампаваць для Mac",
+    languages: "Мова",
+    ornament: "Арнамент «Знічка»: зорка з чырвоных крыжыкаў, якая падае",
+    features: [
+      {
+        title: "Адзін раз",
+        text: "Запіска выдаляецца з сервера ў той момант, калі яе адкрываюць. Другі раз спасылка не спрацуе.",
+      },
+      {
+        title: "Ключ толькі ў спасылцы",
+        text: "Тэкст шыфруецца на вашай прыладзе. На сервер трапляе толькі шыфр, прачытаць яго там нельга.",
+      },
+      {
+        title: "Атрымальніку не патрэбны акаўнт",
+        text: "Дастаткова адкрыць спасылку і націснуць кнопку. Папярэдні прагляд у месенджары запіску не спаліць.",
+      },
+      {
+        title: "Сем дзён",
+        text: "Калі запіску ніхто не адкрыў, праз тыдзень яна знікне сама.",
+      },
+    ],
+    copy: {
+      copied: "Скапіявана",
+      failed: "Не скапіявалася. Вылучыце тэкст і скапіруйце яго.",
+    },
+    composer: {
+      account: "Акаўнт",
+      another: "Яшчэ адна запіска",
+      copyLink: "Скапіяваць спасылку",
+      create: "Стварыць спасылку",
+      failed: "Не атрымалася. Паспрабуйце яшчэ раз.",
+      heading: "Новая запіска",
+      hint: "Запіску можна адкрыць адзін раз на працягу 7 дзён.",
+      link: "Спасылка на запіску",
+      linkHint:
+        "Скапіруйце яе зараз: пазней паказаць спасылку мы не зможам. Самі яе не адкрывайце, інакш запіска знікне.",
+      placeholder: "Пароль, код або сакрэт",
+      ready: "Спасылка гатовая",
+      signedOut:
+        "Вы выйшлі з акаўнта. Скапіруйце тэкст, абнавіце старонку і ўвайдзіце зноў.",
+      signOut: "Выйсці",
+      tooManyNotes:
+        "Занадта шмат непрачытаных запісак. Пачакайце, пакуль іх адкрыюць.",
+    },
+    reader: {
+      title: "Вам запіска",
+      description: "Яе можна адкрыць толькі адзін раз.",
+      copyText: "Скапіяваць тэкст",
+      damaged: "Спасылка няпоўная",
+      damagedHint:
+        "Скапіруйце яе цалкам і адкрыйце зноў. Запіска не адкрывалася.",
+      failed: "Не атрымалася адкрыць запіску",
+      failedHint: "Праверце злучэнне і паспрабуйце яшчэ раз.",
+      gone: "Запіскі няма",
+      goneHint:
+        "Яе ўжо адкрылі, скончыўся тэрмін або спасылка з памылкай. Калі запіску адкрылі не вы, скажыце пра гэта адпраўніку.",
+      loading: "Загрузка…",
+      open: "Адкрыць запіску",
+      opened: "Запіска",
+      openedHint:
+        "На серверы яе ўжо няма. Пасля закрыцця старонкі прачытаць яе зноў будзе нельга.",
+      ready: "Вам запіска",
+      readyHint: "Яна адкрыецца толькі адзін раз і адразу знікне з сервера.",
+      retry: "Паспрабаваць яшчэ раз",
+    },
+  },
+  ru: {
+    title: "Znichka — одноразовые записки",
+    description:
+      "Зашифрованные записки, которые открываются один раз и исчезают. Для паролей и всего, что не стоит оставлять в переписке.",
+    headline: "Записка, которая открывается один\u00a0раз",
+    lead: "Отправьте пароль или секрет ссылкой. Получатель прочитает записку, и она исчезнет, как падающая звезда.",
+    start: "Написать записку",
+    signIn: "Войти",
+    download: "Скачать для Mac",
+    languages: "Язык",
+    ornament: "Орнамент «Знічка»: падающая звезда из красных крестиков",
+    features: [
+      {
+        title: "Один раз",
+        text: "Записка удаляется с сервера в тот момент, когда её открывают. Второй раз ссылка не сработает.",
+      },
+      {
+        title: "Ключ только в ссылке",
+        text: "Текст шифруется на вашем устройстве. На сервер попадает только шифр, прочитать его там нельзя.",
+      },
+      {
+        title: "Получателю не нужен аккаунт",
+        text: "Достаточно открыть ссылку и нажать кнопку. Предпросмотр в мессенджере записку не сожжёт.",
+      },
+      {
+        title: "Семь дней",
+        text: "Если записку никто не открыл, через неделю она исчезнет сама.",
+      },
+    ],
+    copy: {
+      copied: "Скопировано",
+      failed: "Не скопировалось. Выделите текст и скопируйте его.",
+    },
+    composer: {
+      account: "Аккаунт",
+      another: "Ещё одна записка",
+      copyLink: "Скопировать ссылку",
+      create: "Создать ссылку",
+      failed: "Не получилось. Попробуйте ещё раз.",
+      heading: "Новая записка",
+      hint: "Записку можно открыть один раз в течение 7 дней.",
+      link: "Ссылка на записку",
+      linkHint:
+        "Скопируйте её сейчас: позже показать ссылку мы не сможем. Сами её не открывайте, иначе записка исчезнет.",
+      placeholder: "Пароль, код или секрет",
+      ready: "Ссылка готова",
+      signedOut:
+        "Вы вышли из аккаунта. Скопируйте текст, обновите страницу и войдите снова.",
+      signOut: "Выйти",
+      tooManyNotes:
+        "Слишком много непрочитанных записок. Подождите, пока их откроют.",
+    },
+    reader: {
+      title: "Вам записка",
+      description: "Её можно открыть только один раз.",
+      copyText: "Скопировать текст",
+      damaged: "Ссылка неполная",
+      damagedHint:
+        "Скопируйте её целиком и откройте снова. Записка не открывалась.",
+      failed: "Не удалось открыть записку",
+      failedHint: "Проверьте соединение и попробуйте ещё раз.",
+      gone: "Записки нет",
+      goneHint:
+        "Её уже открыли, истёк срок или в ссылке ошибка. Если записку открыли не вы, скажите об этом отправителю.",
+      loading: "Загрузка…",
+      open: "Открыть записку",
+      opened: "Записка",
+      openedHint:
+        "На сервере её уже нет. После закрытия страницы прочитать её снова будет нельзя.",
+      ready: "Вам записка",
+      readyHint: "Она откроется только один раз и сразу исчезнет с сервера.",
+      retry: "Попробовать ещё раз",
+    },
+  },
+  en: {
+    title: "Znichka — one-time notes",
+    description:
+      "Encrypted notes that open once and disappear. For passwords and anything that should not stay in a chat.",
+    headline: "A note that opens only\u00a0once",
+    lead: "Send a password or a secret as a link. The recipient reads the note, and it is gone like a shooting star.",
+    start: "Write a note",
+    signIn: "Sign in",
+    download: "Download for Mac",
+    languages: "Language",
+    ornament: "The “Znichka” ornament: a shooting star of red cross-stitches",
+    features: [
+      {
+        title: "Only once",
+        text: "The note is deleted from the server the moment it is opened. The link does not work a second time.",
+      },
+      {
+        title: "The key is only in the link",
+        text: "The text is encrypted on your device. The server gets only the encrypted text and cannot read it.",
+      },
+      {
+        title: "No account for the recipient",
+        text: "They open the link and press a button. A link preview in a messenger does not use up the note.",
+      },
+      {
+        title: "Seven days",
+        text: "If nobody opens the note, it disappears by itself in a week.",
+      },
+    ],
+    copy: {
+      copied: "Copied",
+      failed: "Could not copy. Select the text and copy it.",
+    },
+    composer: {
+      account: "Account",
+      another: "Another note",
+      copyLink: "Copy link",
+      create: "Create link",
+      failed: "Something went wrong. Please try again.",
+      heading: "New note",
+      hint: "The note can be opened once within 7 days.",
+      link: "Link to the note",
+      linkHint:
+        "Copy it now: we cannot show the link again. Do not open it yourself, or the note will be gone.",
+      placeholder: "A password, a code or a secret",
+      ready: "The link is ready",
+      signedOut:
+        "You are signed out. Copy your text, reload the page and sign in again.",
+      signOut: "Sign out",
+      tooManyNotes: "Too many unread notes. Wait until they are opened.",
+    },
+    reader: {
+      title: "A note for you",
+      description: "It can be opened only once.",
+      copyText: "Copy text",
+      damaged: "The link is incomplete",
+      damagedHint:
+        "Copy the whole link and open it again. The note has not been opened.",
+      failed: "Could not open the note",
+      failedHint: "Check your connection and try again.",
+      gone: "There is no note",
+      goneHint:
+        "It has been opened already, has expired, or the link has a mistake. If it was not you who opened it, tell the sender.",
+      loading: "Loading…",
+      open: "Open the note",
+      opened: "Note",
+      openedHint:
+        "It is no longer on the server. You cannot read it again after you close this page.",
+      ready: "A note for you",
+      readyHint:
+        "It opens only once and disappears from the server right away.",
+      retry: "Try again",
+    },
+  },
+};
+
+/** Returns the text of an API error for the user. */
+export function errorText(texts: ComposerMessages, code: string): string {
+  switch (code) {
+    case "unauthorized":
+      return texts.signedOut;
+    case "too_many_notes":
+      return texts.tooManyNotes;
+    default:
+      return texts.failed;
+  }
+}

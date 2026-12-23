@@ -1,0 +1,49 @@
+/**
+ * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/output
+ * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/output#caveats
+ * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/reactCompiler
+ * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack
+ * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/headers
+ * @see https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP
+ */
+import type { NextConfig } from "next";
+
+/** Policy that lets the pages connect only to their own origin. */
+const CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join("; ");
+
+const nextConfig: NextConfig = {
+  output: "standalone",
+  outputFileTracingRoot: import.meta.dirname,
+  reactCompiler: true,
+  headers: async () => [
+    {
+      source: "/:path*",
+      headers: [
+        { key: "Content-Security-Policy", value: CONTENT_SECURITY_POLICY },
+        { key: "X-Frame-Options", value: "DENY" },
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "Referrer-Policy", value: "no-referrer" },
+      ],
+    },
+  ],
+  turbopack: {
+    root: import.meta.dirname,
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
+};
+
+export default nextConfig;
