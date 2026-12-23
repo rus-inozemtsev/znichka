@@ -5,16 +5,16 @@ One-time encrypted notes with small files, available at <https://znichka.plotno.
 ## How a note is protected
 
 1. The browser generates a random secret of 32 bytes. HKDF-SHA-256 derives two values from it: the identifier of the note and the AES-256-GCM key.
-2. The API receives the identifier, the encrypted text and the encrypted file. The name of the file is encrypted together with its content. The secret, the key, the text and the file never leave the device in a readable form. The server knows the sizes and whether there is a file.
+2. The API receives the identifier, the encrypted text and the encrypted files as one block. The names of the files are encrypted together with their contents. The secret, the key, the text and the files never leave the device in a readable form. The server knows the sizes and whether there are files.
 3. The link is `https://znichka.plotno.by/n#<secret>`. Browsers do not send the part after `#` to the server.
 4. The page of the link only checks that the note exists, so link previews do not open it.
 
 ## How a note is delivered
 
 1. The button on the page sends `POST /api/notes/:id/open` with a claim: a random text that the browser keeps in the storage of the tab. The API writes the claim to the note in one database operation, so only one browser can get the note.
-2. The browser downloads the file with the same claim and decrypts everything in memory. There is no separate link to the file.
-3. The browser sends `POST /api/notes/:id/received`, and the API deletes the note with its file.
-4. The recipient saves the file from the memory of the page. The page warns before it is closed until the file is saved.
+2. The browser downloads the files with the same claim and decrypts everything in memory. There is no separate link to the files.
+3. The browser sends `POST /api/notes/:id/received`, and the API deletes the note with its files.
+4. The recipient saves the files from the memory of the page, one by one or as a ZIP archive. The page warns before it is closed until all files are saved.
 
 If the connection is lost before step 3, the same tab can repeat the steps for `DELIVERY_MINUTES`. For everybody else the note does not exist after step 1.
 
@@ -48,7 +48,7 @@ A sender needs an account of [plotno-auth](https://github.com/rus-inozemtsev/plo
 | `POST /api/notes`              | yes     | Saves a note: `id`, `ciphertext` and an optional `file`, as a form or JSON without a file. Answers 201 with `expiresAt` |
 | `GET /api/notes/:id`           | no      | Answers with `expiresAt` and `hasFile`, or 404 if there is no note                                                      |
 | `POST /api/notes/:id/open`     | no      | Assigns the note to `claim` and answers with `ciphertext` and `hasFile`, or 404                                         |
-| `POST /api/notes/:id/file`     | no      | Answers with the encrypted file of a note opened with `claim`, or 404                                                   |
+| `POST /api/notes/:id/file`     | no      | Answers with the encrypted files of a note opened with `claim`, or 404                                                   |
 | `POST /api/notes/:id/received` | no      | Deletes a note opened with `claim`                                                                                      |
 
 ## Run locally

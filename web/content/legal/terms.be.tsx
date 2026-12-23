@@ -16,7 +16,7 @@ export const termsBe: LegalDocument = {
       <h2>Сэрвіс</h2>
       <p>
         Znichka бясплатная. Яна перадае аднаму атрымальніку кароткі тэкст і
-        невялікі файл па спасылцы, якая адкрываецца адзін раз. Зыходны код{" "}
+        невялікія файлы па спасылцы, якая адкрываецца адзін раз. Зыходны код{" "}
         <a href="https://github.com/rus-inozemtsev/znichka">сэрвіса</a> і{" "}
         <a href="https://github.com/rus-inozemtsev/znichka-desktop">
           праграмы для Mac

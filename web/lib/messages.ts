@@ -4,11 +4,13 @@ import type { Locale } from "@/lib/locales";
 interface ComposerMessages {
   account: string;
   another: string;
-  attachFile: string;
+  attachFiles: string;
   copyLink: string;
   create: string;
   failed: string;
-  fileTooLarge: string;
+  dropFiles: string;
+  filesTooLarge: string;
+  folder: string;
   heading: string;
   hint: string;
   link: string;
@@ -40,6 +42,10 @@ interface ReaderMessages {
   ready: string;
   readyHint: string;
   retry: string;
+  save: string;
+  saveAll: string;
+  saveAllHint: string;
+  saved: string;
   saveFile: string;
   saveFileHint: string;
 }
@@ -82,7 +88,7 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         title: "Ключ толькі ў спасылцы",
-        text: "Тэкст і файл да 5 МБ шыфруюцца на вашай прыладзе. На сервер трапляе толькі шыфр, прачытаць яго там нельга.",
+        text: "Тэкст і файлы да 20 МБ шыфруюцца на вашай прыладзе. На сервер трапляе толькі шыфр, прачытаць яго там нельга.",
       },
       {
         title: "Атрымальніку не патрэбны акаўнт",
@@ -106,13 +112,15 @@ export const messages: Record<Locale, Messages> = {
     composer: {
       account: "Акаўнт",
       another: "Яшчэ адна запіска",
-      attachFile: "Прыкласці файл",
+      attachFiles: "Прыкласці файлы",
       copyLink: "Скапіяваць спасылку",
       create: "Стварыць спасылку",
       failed: "Не атрымалася. Паспрабуйце яшчэ раз.",
-      fileTooLarge: "Файл занадта вялікі. Можна прыкласці да 5 МБ.",
+      dropFiles: "Адпусціце файлы, каб прыкласці",
+      filesTooLarge: "Можна прыкласці да 100 файлаў, разам не больш за 20 МБ.",
+      folder: "Папку прыкласці нельга. Спачатку зрабіце з яе архіў.",
       heading: "Новая запіска",
-      hint: "Запіску можна адкрыць адзін раз на працягу 7 дзён. Стварыць спасылку: ⌘↩ або Ctrl+Enter. Прыкласці файл да 5 МБ: ⌘O або Ctrl+O, можна і ўставіць з буфера.",
+      hint: "Запіску можна адкрыць адзін раз на працягу 7 дзён. Стварыць спасылку: ⌘↩ або Ctrl+Enter. Прыкласці файлы, разам да 20 МБ: ⌘O або Ctrl+O, можна і перацягнуць ці ўставіць з буфера.",
       link: "Спасылка на запіску",
       linkHint:
         "Скапіруйце яе зараз: пазней паказаць спасылку мы не зможам. Самі яе не адкрывайце, інакш запіска знікне.",
@@ -136,7 +144,7 @@ export const messages: Record<Locale, Messages> = {
       failedHint:
         "Праверце злучэнне і паспрабуйце яшчэ раз. Калі сувязь абарвалася пасярэдзіне, у гэтай укладцы запіску можна адкрыць яшчэ 15 хвілін.",
       fileHint:
-        "Унутры файл. Адкрывайце ў звычайным браўзеры, а не ўнутры месенджара: там файл можа не захавацца.",
+        "Унутры ёсць файлы. Адкрывайце ў звычайным браўзеры, а не ўнутры месенджара: там яны могуць не захавацца.",
       gone: "Запіскі няма",
       goneHint:
         "Яе ўжо адкрылі, скончыўся тэрмін або спасылка з памылкай. Калі запіску адкрылі не вы, скажыце пра гэта адпраўніку.",
@@ -148,6 +156,11 @@ export const messages: Record<Locale, Messages> = {
       ready: "Вам запіска",
       readyHint: "Яна адкрыецца толькі адзін раз і адразу знікне з сервера.",
       retry: "Паспрабаваць яшчэ раз",
+      save: "Захаваць",
+      saveAll: "Захаваць усе (ZIP)",
+      saveAllHint:
+        "Захавайце файлы да закрыцця старонкі: на серверы іх ужо няма.",
+      saved: "захавана",
       saveFile: "Захаваць файл",
       saveFileHint:
         "Захавайце файл да закрыцця старонкі: на серверы яго ўжо няма.",
@@ -171,7 +184,7 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         title: "Ключ только в ссылке",
-        text: "Текст и файл до 5 МБ шифруются на вашем устройстве. На сервер попадает только шифр, прочитать его там нельзя.",
+        text: "Текст и файлы до 20 МБ шифруются на вашем устройстве. На сервер попадает только шифр, прочитать его там нельзя.",
       },
       {
         title: "Получателю не нужен аккаунт",
@@ -195,13 +208,15 @@ export const messages: Record<Locale, Messages> = {
     composer: {
       account: "Аккаунт",
       another: "Ещё одна записка",
-      attachFile: "Приложить файл",
+      attachFiles: "Приложить файлы",
       copyLink: "Скопировать ссылку",
       create: "Создать ссылку",
       failed: "Не получилось. Попробуйте ещё раз.",
-      fileTooLarge: "Файл слишком большой. Можно приложить до 5 МБ.",
+      dropFiles: "Отпустите файлы, чтобы приложить",
+      filesTooLarge: "Можно приложить до 100 файлов, вместе не больше 20 МБ.",
+      folder: "Папку приложить нельзя. Сначала сделайте из неё архив.",
       heading: "Новая записка",
-      hint: "Записку можно открыть один раз в течение 7 дней. Создать ссылку: ⌘↩ или Ctrl+Enter. Приложить файл до 5 МБ: ⌘O или Ctrl+O, можно и вставить из буфера.",
+      hint: "Записку можно открыть один раз в течение 7 дней. Создать ссылку: ⌘↩ или Ctrl+Enter. Приложить файлы, вместе до 20 МБ: ⌘O или Ctrl+O, можно и перетащить или вставить из буфера.",
       link: "Ссылка на записку",
       linkHint:
         "Скопируйте её сейчас: позже показать ссылку мы не сможем. Сами её не открывайте, иначе записка исчезнет.",
@@ -225,7 +240,7 @@ export const messages: Record<Locale, Messages> = {
       failedHint:
         "Проверьте соединение и попробуйте ещё раз. Если связь оборвалась посередине, в этой вкладке записку можно открыть ещё 15 минут.",
       fileHint:
-        "Внутри файл. Открывайте в обычном браузере, а не внутри мессенджера: там файл может не сохраниться.",
+        "Внутри есть файлы. Открывайте в обычном браузере, а не внутри мессенджера: там они могут не сохраниться.",
       gone: "Записки нет",
       goneHint:
         "Её уже открыли, истёк срок или в ссылке ошибка. Если записку открыли не вы, скажите об этом отправителю.",
@@ -237,6 +252,11 @@ export const messages: Record<Locale, Messages> = {
       ready: "Вам записка",
       readyHint: "Она откроется только один раз и сразу исчезнет с сервера.",
       retry: "Попробовать ещё раз",
+      save: "Сохранить",
+      saveAll: "Сохранить все (ZIP)",
+      saveAllHint:
+        "Сохраните файлы до закрытия страницы: на сервере их уже нет.",
+      saved: "сохранено",
       saveFile: "Сохранить файл",
       saveFileHint:
         "Сохраните файл до закрытия страницы: на сервере его уже нет.",
@@ -260,7 +280,7 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         title: "The key is only in the link",
-        text: "The text and a file up to 5 MB are encrypted on your device. The server cannot read them.",
+        text: "The text and files up to 20 MB are encrypted on your device. The server cannot read them.",
       },
       {
         title: "No account for the recipient",
@@ -284,13 +304,15 @@ export const messages: Record<Locale, Messages> = {
     composer: {
       account: "Account",
       another: "Another note",
-      attachFile: "Attach a file",
+      attachFiles: "Attach files",
       copyLink: "Copy link",
       create: "Create link",
       failed: "Something went wrong. Please try again.",
-      fileTooLarge: "The file is too large. You can attach up to 5 MB.",
+      dropFiles: "Drop the files to attach them",
+      filesTooLarge: "You can attach up to 100 files, 20 MB in total.",
+      folder: "You cannot attach a folder. Compress it first.",
       heading: "New note",
-      hint: "The note can be opened once within 7 days. To create the link, press ⌘↩ or Ctrl+Enter. To attach a file up to 5 MB, press ⌘O or Ctrl+O, or paste it.",
+      hint: "The note can be opened once within 7 days. To create the link, press ⌘↩ or Ctrl+Enter. To attach files, up to 20 MB in total, press ⌘O or Ctrl+O, drop them or paste them.",
       link: "Link to the note",
       linkHint:
         "Copy it now: we cannot show the link again. Do not open it yourself, or the note will be gone.",
@@ -314,7 +336,7 @@ export const messages: Record<Locale, Messages> = {
       failedHint:
         "Check your connection and try again. If it was lost halfway, you can open the note in this tab for 15 more minutes.",
       fileHint:
-        "There is a file inside. Open the note in a regular browser, not inside a messenger, where the file may not be saved.",
+        "There are files inside. Open the note in a regular browser, not inside a messenger, where they may not be saved.",
       gone: "There is no note",
       goneHint:
         "It has been opened already, has expired, or the link has a mistake. If it was not you who opened it, tell the sender.",
@@ -327,6 +349,11 @@ export const messages: Record<Locale, Messages> = {
       readyHint:
         "It opens only once and disappears from the server right away.",
       retry: "Try again",
+      save: "Save",
+      saveAll: "Save all (ZIP)",
+      saveAllHint:
+        "Save the files before you close this page: they are no longer on the server.",
+      saved: "saved",
       saveFile: "Save file",
       saveFileHint:
         "Save the file before you close this page: it is no longer on the server.",

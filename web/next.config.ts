@@ -5,6 +5,7 @@
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/headers
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/redirects
+ * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/proxyClientMaxBodySize
  * @see https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP
  */
 import type { NextConfig } from "next";
@@ -36,6 +37,7 @@ const nextConfig: NextConfig = {
       ],
     },
   ],
+  experimental: { proxyClientMaxBodySize: "25mb" },
   redirects: async () => [
     { source: "/en", destination: "/", permanent: true },
     { source: "/en/:path+", destination: "/:path+", permanent: true },

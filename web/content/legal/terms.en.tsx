@@ -14,7 +14,7 @@ export const termsEn: LegalDocument = {
       </p>
       <h2>The service</h2>
       <p>
-        Znichka is free. It delivers a short text and a small file to one
+        Znichka is free. It delivers a short text and small files to one
         recipient by a link that opens once. The source code of{" "}
         <a href="https://github.com/rus-inozemtsev/znichka">the service</a> and
         of{" "}

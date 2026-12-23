@@ -20,13 +20,13 @@ const DELIVERY_MINUTES = 15;
 const MAX_ACTIVE_NOTES = 200;
 
 /** Largest total size of the files in undelivered notes of one user, in bytes. */
-const MAX_TOTAL_FILE_SIZE = 50 * 1024 * 1024;
+const MAX_TOTAL_FILE_SIZE = 100 * 1024 * 1024;
 
 /** Largest length of an encrypted text, in characters. */
 const MAX_CIPHERTEXT_LENGTH = 64 * 1024;
 
-/** Largest size of an encrypted file with its name, in bytes. */
-const MAX_FILE_SIZE = 5 * 1024 * 1024 + 4096;
+/** Largest size of the encrypted files of a note with their names, in bytes. */
+const MAX_FILE_SIZE = 20 * 1024 * 1024 + 128 * 1024;
 
 /** Random text of 16 bytes in Base64 that is safe in addresses. */
 const tokenSchema = t.String({ pattern: "^[A-Za-z0-9_-]{22}$" });

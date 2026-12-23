@@ -189,13 +189,13 @@ test("delivers a file again until the browser confirms it", async () => {
   expect((await send("POST", `/notes/${id}/open`, mine)).status).toBe(404);
 });
 
-test("limits the size of one file and of all files of a user", async () => {
+test("limits the size of the files of a note and of all files of a user", async () => {
   const user = `f${Date.now()}`;
-  const file = new Uint8Array(5 * 1024 * 1024);
-  expect(await createWithFile(user, newId(), new Uint8Array(5_300_000))).toBe(
+  const file = new Uint8Array(20 * 1024 * 1024);
+  expect(await createWithFile(user, newId(), new Uint8Array(21_200_000))).toBe(
     422,
   );
-  for (let count = 0; count < 10; count += 1) {
+  for (let count = 0; count < 5; count += 1) {
     expect(await createWithFile(user, newId(), file)).toBe(201);
   }
   expect(await createWithFile(user, newId(), file)).toBe(429);

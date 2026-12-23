@@ -14,17 +14,17 @@ export const privacyEn: LegalDocument = {
       <h2>Notes and files</h2>
       <ul>
         <li>
-          The text, the file and its name are encrypted in your browser or in
-          the Mac app before they are sent.
+          The text, the files and their names are encrypted in your browser or
+          in the Mac app before they are sent.
         </li>
         <li>
           The key is only in the part of the link after “#”. Browsers do not
           send this part to the server.
         </li>
         <li>
-          We store the encrypted text and file, the identifier of the note, the
+          We store the encrypted text and files, the identifier of the note, the
           identifier of the sender’s account and the expiry time. We can see the
-          size of a note and whether it has a file, but not what is inside.
+          size of a note and whether it has files, but not what is inside.
         </li>
         <li>
           <strong>Anyone who has the full link can open the note</strong>, but

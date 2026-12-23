@@ -7,14 +7,14 @@
 
 import { useEffect, useState } from "react";
 import { CopyButton } from "@/components/CopyButton";
-import { FileView } from "@/components/FileView";
+import { FilesView } from "@/components/FilesView";
 import { ApiError, send, sendForBytes } from "@/lib/api";
 import {
   deriveKeys,
   isSecret,
   newClaim,
   type NoteFile,
-  unsealFile,
+  unsealFiles,
   unsealNote,
 } from "@/lib/crypto";
 import type { Locale } from "@/lib/locales";
@@ -25,7 +25,7 @@ import { PRIMARY_BUTTON, TEXT_BUTTON } from "@/lib/styles";
 type Stage =
   | { kind: "loading" | "damaged" | "gone" | "failed" }
   | { kind: "ready"; id: string; key: CryptoKey; hasFile: boolean }
-  | { kind: "opened"; text: string; file?: NoteFile };
+  | { kind: "opened"; text: string; files: NoteFile[] };
 
 /** Chooses the stage that shows an error of the API. */
 function errorStage(error: unknown): Stage {
@@ -80,7 +80,7 @@ async function confirmNote(id: string, claim: string): Promise<void> {
  * Opens a note.
  *
  * - remembers the claim in the tab, so that an interrupted attempt can be repeated
- * - receives and decrypts the text and the file
+ * - receives and decrypts the text and the files
  * - confirms that the note is received
  */
 async function openNote(id: string, key: CryptoKey): Promise<Stage> {
@@ -93,14 +93,14 @@ async function openNote(id: string, key: CryptoKey): Promise<Stage> {
       hasFile: boolean;
     }>("POST", `${path}/open`, { claim });
     const text = await unsealNote(ciphertext, key);
-    const file = hasFile
-      ? await unsealFile(
+    const files = hasFile
+      ? await unsealFiles(
           await sendForBytes("POST", `${path}/file`, { claim }),
           key,
         )
-      : undefined;
+      : [];
     await confirmNote(id, claim);
-    return { kind: "opened", text, file };
+    return { kind: "opened", text, files };
   } catch (error) {
     const stage = errorStage(error);
     if (stage.kind === "gone") {
@@ -157,11 +157,13 @@ export function Reader({ locale }: { locale: Locale }) {
                 text={stage.text}
                 label={texts.copyText}
                 texts={copy}
-                hasFocus={!stage.file}
+                hasFocus={stage.files.length === 0}
               />
             </>
           )}
-          {stage.file && <FileView file={stage.file} locale={locale} />}
+          {stage.files.length > 0 && (
+            <FilesView files={stage.files} locale={locale} />
+          )}
           <p>{texts.openedHint}</p>
         </>
       );
