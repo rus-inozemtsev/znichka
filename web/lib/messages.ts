@@ -57,6 +57,7 @@ export interface Messages {
   ornament: string;
   features: { title: string; text: string }[];
   copy: { copied: string; failed: string };
+  cookies: { title: string; text: string; more: string; close: string };
   composer: ComposerMessages;
   reader: ReaderMessages;
 }
@@ -95,6 +96,12 @@ export const messages: Record<Locale, Messages> = {
     copy: {
       copied: "Скапіявана",
       failed: "Не скапіявалася. Вылучыце тэкст і скапіруйце яго.",
+    },
+    cookies: {
+      title: "Паведамленне пра cookie",
+      text: "Cookie патрэбныя нам толькі для ўваходу ў акаўнт. Для рэкламы і аналітыкі мы іх не ставім. Браўзер таксама запомніць, што вы закрылі гэта паведамленне.",
+      more: "Падрабязней",
+      close: "Зразумела",
     },
     composer: {
       account: "Акаўнт",
@@ -179,6 +186,12 @@ export const messages: Record<Locale, Messages> = {
       copied: "Скопировано",
       failed: "Не скопировалось. Выделите текст и скопируйте его.",
     },
+    cookies: {
+      title: "Сообщение о cookie",
+      text: "Cookie нужны нам только для входа в аккаунт. Для рекламы и аналитики мы их не ставим. Браузер также запомнит, что вы закрыли это сообщение.",
+      more: "Подробнее",
+      close: "Понятно",
+    },
     composer: {
       account: "Аккаунт",
       another: "Ещё одна записка",
@@ -261,6 +274,12 @@ export const messages: Record<Locale, Messages> = {
     copy: {
       copied: "Copied",
       failed: "Could not copy. Select the text and copy it.",
+    },
+    cookies: {
+      title: "Cookie notice",
+      text: "We only use cookies to keep you signed in, not for ads or analytics. Your browser will also remember that you closed this message.",
+      more: "Learn more",
+      close: "Got it",
     },
     composer: {
       account: "Account",

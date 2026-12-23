@@ -107,10 +107,10 @@ export function Composer({ locale, account, accountUrl }: ComposerProps) {
     });
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-6 py-6">
+    <>
       <header className="flex flex-wrap items-center gap-x-6 gap-y-2">
         <span className="mr-auto">
-          <Brand locale={locale} />
+          <Brand locale={locale} isNewTab />
         </span>
         <LanguageSwitcher current={locale} label={languages} />
         <AccountMenu
@@ -120,7 +120,7 @@ export function Composer({ locale, account, accountUrl }: ComposerProps) {
           onSignOut={signOut}
         />
       </header>
-      <main className="mt-14 flex flex-col items-start gap-5">
+      <main className="flex flex-1 flex-col items-start gap-5">
         {link ? (
           <>
             <h1 className="text-3xl">{texts.ready}</h1>
@@ -193,6 +193,6 @@ export function Composer({ locale, account, accountUrl }: ComposerProps) {
           </p>
         )}
       </main>
-    </div>
+    </>
   );
 }

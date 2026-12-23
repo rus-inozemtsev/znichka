@@ -5,27 +5,42 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { publicUrl } from "@/lib/env";
-import { LOCALES, type Locale } from "@/lib/locales";
+import { findLegalDocument, legalPaths } from "@/lib/legal";
+import {
+  DEFAULT_LOCALE,
+  LOCALES,
+  type Locale,
+  type LocalePaths,
+} from "@/lib/locales";
 import { messages } from "@/lib/messages";
 
+/** Properties of a page for its metadata. */
+interface PageInfo {
+  title: string;
+  description: string;
+  paths: LocalePaths;
+}
+
 /**
- * Builds the metadata of the home page in one language.
+ * Builds the metadata of a page in one language.
  *
  * - waits for a request to read the public address
  * - sets the canonical address and the addresses in the other languages
  * - fills the preview card
  */
-export async function homeMetadata(locale: Locale): Promise<Metadata> {
+async function pageMetadata(
+  locale: Locale,
+  { title, description, paths }: PageInfo,
+): Promise<Metadata> {
   await connection();
-  const { title, description } = messages[locale];
-  const url = LOCALES[locale];
+  const url = paths[locale];
   return {
     metadataBase: publicUrl(),
     title,
     description,
     alternates: {
       canonical: url,
-      languages: { ...LOCALES, "x-default": LOCALES.be },
+      languages: { ...paths, "x-default": paths[DEFAULT_LOCALE] },
     },
     openGraph: {
       type: "website",
@@ -35,4 +50,31 @@ export async function homeMetadata(locale: Locale): Promise<Metadata> {
       description,
     },
   };
+}
+
+/** Builds the metadata of the home page in one language. */
+export function homeMetadata(locale: Locale): Promise<Metadata> {
+  const { title, description } = messages[locale];
+  return pageMetadata(locale, { title, description, paths: LOCALES });
+}
+
+/**
+ * Builds the metadata of a legal page in one language.
+ *
+ * - finds the document by the last part of the address
+ * - returns empty metadata if there is no such document
+ */
+export async function legalMetadata(
+  locale: Locale,
+  slug: string,
+): Promise<Metadata> {
+  const document = findLegalDocument(locale, slug);
+  if (!document) {
+    return {};
+  }
+  return pageMetadata(locale, {
+    title: `${document.title} — Znichka`,
+    description: document.description,
+    paths: legalPaths(slug),
+  });
 }

@@ -7,21 +7,24 @@ interface BrandProps {
   locale: Locale;
   /** Address that the mark opens. Without it the mark is not a link. */
   href?: string;
+  /** Opens the links in a new tab. */
+  isNewTab?: boolean;
 }
 
 /** Mark and name of the product with a link to the studio. */
-export function Brand({ locale, href }: BrandProps) {
+export function Brand({ locale, href, isNewTab }: BrandProps) {
   const Mark = href ? "a" : "span";
   return (
     <span className="inline-flex items-center gap-2">
       <Mark
         href={href}
+        target={href && isNewTab ? "_blank" : undefined}
         className="inline-flex items-center gap-2.5 font-heading text-xl font-semibold tracking-tight"
       >
         <Star className="size-8" />
         znichka
       </Mark>
-      <StudioLink locale={locale} />
+      <StudioLink locale={locale} isNewTab={isNewTab} />
     </span>
   );
 }
