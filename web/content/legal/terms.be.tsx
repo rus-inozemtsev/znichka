@@ -21,8 +21,12 @@ export const termsBe: LegalDocument = {
         <a href="https://github.com/rus-inozemtsev/znichka-desktop">
           праграмы для Mac
         </a>{" "}
-        апублікаваны на GitHub, так што вы можаце праверыць, як зроблена
-        шыфраванне.
+        адкрыты паводле{" "}
+        <a href="https://www.apache.org/licenses/LICENSE-2.0">
+          ліцэнзіі Apache 2.0
+        </a>
+        : яго можна глядзець, змяняць і распаўсюджваць, калі захаваць ліцэнзію і
+        файл <code>NOTICE</code> са спасылкай на першакрыніцу.
       </p>
       <h2>Вашы запіскі</h2>
       <ul>
