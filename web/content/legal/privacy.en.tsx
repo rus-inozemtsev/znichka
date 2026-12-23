@@ -69,7 +69,14 @@ export const privacyEn: LegalDocument = {
       </ul>
       <h2>Mac app</h2>
       <ul>
-        <li>The app connects to znichka.plotno.by and auth.plotno.by only.</li>
+        <li>
+          The app connects to znichka.plotno.by, auth.plotno.by and GitHub.
+        </li>
+        <li>
+          At launch and at regular intervals it asks GitHub whether there is a
+          new version, and downloads it from there if you agree. GitHub receives
+          your IP address.
+        </li>
         <li>
           It keeps the sign-in key in the macOS keychain and removes it when you
           sign out.

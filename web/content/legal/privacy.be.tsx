@@ -66,7 +66,12 @@ export const privacyBe: LegalDocument = {
       <h2>Праграма для Mac</h2>
       <ul>
         <li>
-          Праграма звяртаецца толькі да znichka.plotno.by і auth.plotno.by.
+          Праграма звяртаецца да znichka.plotno.by, auth.plotno.by і GitHub.
+        </li>
+        <li>
+          Пры запуску і потым праз роўныя прамежкі часу яна пытаецца ў GitHub,
+          ці ёсць новая версія, і спампоўвае яе адтуль, калі вы згодныя. GitHub
+          атрымлівае ваш IP-адрас.
         </li>
         <li>
           Ключ уваходу яна захоўвае ў звязку ключоў macOS і выдаляе яго, калі вы
