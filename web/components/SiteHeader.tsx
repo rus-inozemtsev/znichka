@@ -15,8 +15,10 @@ interface SiteHeaderProps {
   locale: Locale;
   /** Paths of the current page in each language. */
   paths?: LocalePaths;
-  /** Keeps the page with a note: links open in a new tab, the language changes without a change of the address and the button is not the main one. */
+  /** Keeps the page with a note: links open in a new tab and the language changes without a change of the address. */
   isNote?: boolean;
+  /** Makes the button of the application the main one on a narrow screen. */
+  hasMainButton?: boolean;
 }
 
 /**
@@ -29,6 +31,7 @@ export function SiteHeader({
   locale,
   paths = LOCALES,
   isNote = false,
+  hasMainButton = false,
 }: SiteHeaderProps) {
   const { docs, languages, openApp, openAppShort } = messages[locale];
   const target = isNote ? "_blank" : undefined;
@@ -38,7 +41,7 @@ export function SiteHeader({
       <a
         href={appLink(locale)}
         target={target}
-        className={`ui-button ui-page-size ml-auto max-xs:px-3 md:hidden ${isNote ? "ui-button-secondary" : "ui-button-brand"}`}
+        className={`ui-button ui-page-size ml-auto max-xs:px-3 md:hidden ${hasMainButton ? "ui-button-brand" : "ui-button-secondary"}`}
       >
         {openAppShort}
       </a>

@@ -20,7 +20,7 @@ export function Landing({ locale }: { locale: Locale }) {
   return (
     <div className="flex min-h-svh flex-col">
       <div className="on-ground absolute inset-x-0 top-0 z-10 mx-auto w-full max-w-page px-gutter pt-6">
-        <SiteHeader locale={locale} />
+        <SiteHeader locale={locale} hasMainButton />
       </div>
       <main className="flex-1 [--cell:5px] sm:[--cell:6px] lg:[--cell:8px]">
         <section className="on-ground relative overflow-hidden bg-brand-ground">
