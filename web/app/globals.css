@@ -8,14 +8,22 @@
 @custom-variant cookie-notice-closed (&:where([data-cookie-notice="closed"] *));
 
 @theme {
-  --animate-stitch: stitch 350ms ease-out backwards;
+  --animate-fall: fall 1400ms ease-out backwards;
 
-  @keyframes stitch {
+  @keyframes fall {
     from {
-      opacity: 0;
-      transform: scale(0.3);
+      clip-path: polygon(100% 0, 100% 0, 100% 0);
+    }
+    to {
+      clip-path: polygon(100% 0, -100% 0, 100% 200%);
     }
   }
+}
+
+/** Colors of the page, kept for the windows that open over the dark first screen. */
+:root {
+  --page-foreground: var(--foreground);
+  --page-muted: var(--muted);
 }
 
 @layer base {
@@ -30,6 +38,25 @@
 
   button {
     @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  /** Text, links and the mark on the dark first screen. */
+  .on-ground {
+    --foreground: var(--brand-ground-text);
+    --muted: var(--brand-ground-muted);
+    --brand-text: var(--brand-ground-mark);
+
+    color: var(--foreground);
+  }
+
+  /** Menus and windows with the colors of the page inside the dark first screen. */
+  .on-page {
+    --foreground: var(--page-foreground);
+    --muted: var(--page-muted);
+
+    color: var(--foreground);
   }
 }
 

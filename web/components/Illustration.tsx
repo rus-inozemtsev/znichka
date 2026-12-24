@@ -1,19 +1,15 @@
 /**
  * @see https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/path
  */
-import {
-  GRID,
-  ILLUSTRATIONS,
-  type IllustrationName,
-} from "@/lib/illustrations";
+import { ILLUSTRATIONS, type IllustrationName } from "@/lib/illustrations";
 
 /** Half of the size of a cross, in cells of the pattern. */
 const ARM = 0.32;
 
 /** Letters of the patterns with the classes of their colors. */
 const COLORS = [
-  { mark: "o", className: "stroke-field" },
-  { mark: "X", className: "stroke-brand-text" },
+  { mark: "o", className: "stroke-brand-outline" },
+  { mark: "X", className: "stroke-brand-picture" },
 ];
 
 /** Returns the path of all crosses that a letter marks in a pattern. */
@@ -37,20 +33,17 @@ interface IllustrationProps {
 
 /** Decorative picture made of cross-stitches. */
 export function Illustration({ name, className }: IllustrationProps) {
+  const rows = ILLUSTRATIONS[name];
   return (
     <svg
-      viewBox={`-0.5 -0.5 ${GRID} ${GRID}`}
+      viewBox={`-0.5 -0.5 ${rows[0].length} ${rows.length}`}
       className={`fill-none ${className}`}
       strokeWidth={0.29}
       strokeLinecap="round"
       aria-hidden
     >
       {COLORS.map(({ mark, className }) => (
-        <path
-          key={mark}
-          d={drawCrosses(ILLUSTRATIONS[name], mark)}
-          className={className}
-        />
+        <path key={mark} d={drawCrosses(rows, mark)} className={className} />
       ))}
     </svg>
   );

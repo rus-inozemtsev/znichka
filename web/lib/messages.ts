@@ -106,12 +106,12 @@ export const messages: Record<Locale, Messages> = {
       {
         illustration: "light",
         title: "Мала важыць",
-        text: "Праграма для Mac займае 8,8 МБ, а спампаваць трэба толькі 4,2 МБ.",
+        text: "Праграма для Mac займае 8,8 МБ, а спампаваць трэба толькі 4,2 МБ.",
       },
       {
         illustration: "fast",
         title: "Працуе імгненна",
-        text: "19 МБ файлаў шыфруюцца прыкладна за 0,02 секунды на Mac з чыпам M4.",
+        text: "19 МБ файлаў шыфруюцца прыкладна за 0,02 секунды на Mac з чыпам M4.",
       },
       {
         illustration: "button",
@@ -119,19 +119,19 @@ export const messages: Record<Locale, Messages> = {
         text: "Дастаткова адкрыць спасылку і націснуць кнопку. Папярэдні прагляд у месенджары запіску не спаліць.",
       },
       {
-        illustration: "key",
-        title: "Ключ толькі ў спасылцы",
-        text: "Тэкст і файлы шыфруюцца на вашай прыладзе. На сервер трапляе толькі шыфр, прачытаць яго там нельга.",
-      },
-      {
         illustration: "once",
         title: "Адзін раз",
         text: "Запіска выдаляецца з сервера ў той момант, калі яе адкрываюць. Калі ніхто не адкрыў, праз тыдзень яна знікне сама.",
       },
       {
+        illustration: "key",
+        title: "Ключ толькі ў спасылцы",
+        text: "Тэкст і файлы шыфруюцца на вашай прыладзе. На сервер трапляе толькі шыфр, прачытаць яго там нельга.",
+      },
+      {
         illustration: "document",
         title: "З файламі",
-        text: "Да 100 файлаў, разам да 20 МБ. Іх можна перацягнуць у запіску, а атрымальнік захавае кожны асобна або ўсе разам.",
+        text: "Да 100 файлаў, разам да 20 МБ. Іх можна перацягнуць у запіску, а атрымальнік захавае кожны асобна або ўсе разам.",
       },
     ],
     copy: {
@@ -154,10 +154,10 @@ export const messages: Record<Locale, Messages> = {
       create: "Стварыць спасылку",
       failed: "Не атрымалася. Паспрабуйце яшчэ раз.",
       dropFiles: "Адпусціце файлы, каб прыкласці",
-      filesTooLarge: "Можна прыкласці да 100 файлаў, разам не больш за 20 МБ.",
+      filesTooLarge: "Можна прыкласці да 100 файлаў, разам не больш за 20 МБ.",
       folder: "Папку прыкласці нельга. Спачатку зрабіце з яе архіў.",
       heading: "Новая запіска",
-      hint: "Запіска адкрыецца адзін раз на працягу 7 дзён. Файлы, разам да 20 МБ, можна перацягнуць сюды або ўставіць з буфера.",
+      hint: "Запіска адкрыецца адзін раз на працягу 7 дзён. Файлы, разам да 20 МБ, можна перацягнуць сюды або ўставіць з буфера.",
       keys: "Клавішы",
       link: "Спасылка на запіску",
       linkHint:
@@ -233,12 +233,12 @@ export const messages: Record<Locale, Messages> = {
       {
         illustration: "light",
         title: "Мало весит",
-        text: "Приложение для Mac занимает 8,8 МБ, а скачать нужно всего 4,2 МБ.",
+        text: "Приложение для Mac занимает 8,8 МБ, а скачать нужно всего 4,2 МБ.",
       },
       {
         illustration: "fast",
         title: "Работает мгновенно",
-        text: "19 МБ файлов шифруются примерно за 0,02 секунды на Mac с чипом M4.",
+        text: "19 МБ файлов шифруются примерно за 0,02 секунды на Mac с чипом M4.",
       },
       {
         illustration: "button",
@@ -246,19 +246,19 @@ export const messages: Record<Locale, Messages> = {
         text: "Достаточно открыть ссылку и нажать кнопку. Предпросмотр в мессенджере записку не сожжёт.",
       },
       {
-        illustration: "key",
-        title: "Ключ только в ссылке",
-        text: "Текст и файлы шифруются на вашем устройстве. На сервер попадает только шифр, прочитать его там нельзя.",
-      },
-      {
         illustration: "once",
         title: "Один раз",
         text: "Записка удаляется с сервера в тот момент, когда её открывают. Если никто не открыл, через неделю она исчезнет сама.",
       },
       {
+        illustration: "key",
+        title: "Ключ только в ссылке",
+        text: "Текст и файлы шифруются на вашем устройстве. На сервер попадает только шифр, прочитать его там нельзя.",
+      },
+      {
         illustration: "document",
         title: "С файлами",
-        text: "До 100 файлов, вместе до 20 МБ. Их можно перетащить в записку, а получатель сохранит каждый отдельно или все сразу.",
+        text: "До 100 файлов, вместе до 20 МБ. Их можно перетащить в записку, а получатель сохранит каждый отдельно или все сразу.",
       },
     ],
     copy: {
@@ -281,10 +281,10 @@ export const messages: Record<Locale, Messages> = {
       create: "Создать ссылку",
       failed: "Не получилось. Попробуйте ещё раз.",
       dropFiles: "Отпустите файлы, чтобы приложить",
-      filesTooLarge: "Можно приложить до 100 файлов, вместе не больше 20 МБ.",
+      filesTooLarge: "Можно приложить до 100 файлов, вместе не больше 20 МБ.",
       folder: "Папку приложить нельзя. Сначала сделайте из неё архив.",
       heading: "Новая записка",
-      hint: "Записка откроется один раз в течение 7 дней. Файлы, вместе до 20 МБ, можно перетащить сюда или вставить из буфера.",
+      hint: "Записка откроется один раз в течение 7 дней. Файлы, вместе до 20 МБ, можно перетащить сюда или вставить из буфера.",
       keys: "Клавиши",
       link: "Ссылка на записку",
       linkHint:
@@ -360,12 +360,12 @@ export const messages: Record<Locale, Messages> = {
       {
         illustration: "light",
         title: "Lightweight",
-        text: "The Mac app takes 8.8 MB, and the download is only 4.2 MB.",
+        text: "The Mac app takes 8.8 MB, and the download is only 4.2 MB.",
       },
       {
         illustration: "fast",
         title: "Blazing fast",
-        text: "19 MB of files are encrypted in about 0.02 seconds on a Mac with the M4 chip.",
+        text: "19 MB of files are encrypted in about 0.02 seconds on a Mac with the M4 chip.",
       },
       {
         illustration: "button",
@@ -373,19 +373,19 @@ export const messages: Record<Locale, Messages> = {
         text: "They open the link and press a button. A link preview in a messenger does not use up the note.",
       },
       {
-        illustration: "key",
-        title: "The key is only in the link",
-        text: "The text and the files are encrypted on your device. The server cannot read them.",
-      },
-      {
         illustration: "once",
         title: "Only once",
         text: "The note is deleted from the server the moment it is opened. If nobody opens it, it disappears by itself in a week.",
       },
       {
+        illustration: "key",
+        title: "The key is only in the link",
+        text: "The text and the files are encrypted on your device. The server cannot read them.",
+      },
+      {
         illustration: "document",
         title: "With files",
-        text: "Up to 100 files, 20 MB in total. Drop them on the note, and the recipient saves them one by one or all at once.",
+        text: "Up to 100 files, 20 MB in total. Drop them on the note, and the recipient saves them one by one or all at once.",
       },
     ],
     copy: {
@@ -408,10 +408,10 @@ export const messages: Record<Locale, Messages> = {
       create: "Create link",
       failed: "Something went wrong. Please try again.",
       dropFiles: "Drop the files to attach them",
-      filesTooLarge: "You can attach up to 100 files, 20 MB in total.",
+      filesTooLarge: "You can attach up to 100 files, 20 MB in total.",
       folder: "You cannot attach a folder. Compress it first.",
       heading: "New note",
-      hint: "The note opens once, within 7 days. You can drop files here or paste them, up to 20 MB in total.",
+      hint: "The note opens once, within 7 days. You can drop files here or paste them, up to 20 MB in total.",
       keys: "Keys",
       link: "Link to the note",
       linkHint:

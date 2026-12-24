@@ -38,7 +38,7 @@ export function KeysDialog({ texts, onClose }: KeysDialogProps) {
       ref={ref}
       onClose={onClose}
       aria-label={texts.keys}
-      className="m-auto w-[calc(100%-2rem)] max-w-dialog rounded-panel bg-background p-6 text-sm text-foreground shadow-xl backdrop:bg-foreground/30"
+      className="on-page m-auto w-[calc(100%-2rem)] max-w-dialog rounded-panel bg-background p-6 text-sm text-foreground shadow-xl backdrop:bg-foreground/30"
     >
       <h2 className="text-lg">{texts.keys}</h2>
       <dl className="mt-4 mb-7 grid grid-cols-[auto_1fr] items-baseline gap-x-6 gap-y-3">

@@ -2,15 +2,19 @@
  * @see https://tailwindcss.com/docs/responsive-design
  */
 import { Footer } from "@/components/Footer";
+import { Features } from "@/components/Features";
 import { Illustration } from "@/components/Illustration";
 import { SiteHeader } from "@/components/SiteHeader";
-import { Star } from "@/components/Star";
+import { NightSky } from "@/components/NightSky";
 import { ABOUT_PATHS } from "@/lib/about";
 import { DOWNLOAD_URL } from "@/lib/download";
 import { authPageUrl } from "@/lib/env";
 import { LOCALES, type Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 import { BRAND_BUTTON, BRAND_LINK } from "@/lib/styles";
+
+/** Number of the advantages before the main one. */
+const LEADING_COUNT = 5;
 
 /** Properties of the landing page. */
 interface LandingProps {
@@ -22,19 +26,26 @@ interface LandingProps {
 /** Page about the product. */
 export function Landing({ locale, isSignedIn }: LandingProps) {
   const texts = messages[locale];
+  const [main, ...rest] = texts.features.slice(LEADING_COUNT);
   const startUrl = isSignedIn
     ? LOCALES[locale]
     : authPageUrl("/sign-up", locale);
   return (
-    <div className="mx-auto flex min-h-svh w-full max-w-page flex-col px-gutter py-6">
-      <SiteHeader locale={locale} paths={isSignedIn ? ABOUT_PATHS : LOCALES} />
-      <main className="flex flex-1 flex-col justify-center gap-16 py-16">
-        <section className="grid items-center gap-10 md:grid-cols-[1fr_auto] md:gap-16">
-          <div className="flex flex-col items-start">
-            <h1 className="text-4xl leading-tight text-balance sm:text-5xl sm:leading-tight">
+    <div className="flex min-h-svh flex-col">
+      <div className="on-ground absolute inset-x-0 top-0 z-10 mx-auto w-full max-w-page px-gutter pt-6">
+        <SiteHeader
+          locale={locale}
+          paths={isSignedIn ? ABOUT_PATHS : LOCALES}
+        />
+      </div>
+      <main className="flex-1">
+        <section className="on-ground relative overflow-hidden bg-brand-ground">
+          <NightSky label={texts.ornament} />
+          <div className="relative mx-auto flex w-full max-w-page flex-col items-start px-gutter pt-32 pb-[calc(40px+66*6px)] lg:min-h-160 lg:pt-36 lg:pb-32">
+            <h1 className="max-w-xl text-4xl leading-tight text-balance sm:text-5xl sm:leading-tight">
               {texts.headline}
             </h1>
-            <p className="mt-4 max-w-xl text-xl">{texts.lead}</p>
+            <p className="mt-4 max-w-xl text-xl text-muted">{texts.lead}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               <a href={startUrl} className={BRAND_BUTTON}>
                 {isSignedIn ? texts.composer.another : texts.start}
@@ -47,29 +58,22 @@ export function Landing({ locale, isSignedIn }: LandingProps) {
               </a>
             </div>
           </div>
-          <Star
-            className="order-first size-40 rounded-[32px] bg-brand-tile p-4 text-brand-stitch md:order-none md:size-72 md:rounded-[48px] md:p-7"
-            label={texts.ornament}
-            isAnimated
-          />
         </section>
-        <ul className="grid gap-x-12 gap-y-8 md:grid-cols-2">
-          {texts.features.map(({ illustration, title, text }) => (
-            <li
-              key={illustration}
-              className="grid grid-cols-[auto_1fr] content-start gap-x-4 border-t-2 border-brand-line pt-4 sm:grid-rows-[auto_1fr] sm:gap-x-6"
-            >
-              <Illustration
-                name={illustration}
-                className="size-16 sm:row-span-2 sm:size-26"
-              />
-              <h2 className="self-end text-xl text-brand-text">{title}</h2>
-              <p className="col-span-2 mt-2 sm:col-span-1 sm:mt-1">{text}</p>
-            </li>
-          ))}
-        </ul>
+        <div className="mx-auto grid w-full max-w-page gap-x-20 gap-y-16 px-gutter py-16 lg:grid-cols-[5fr_6fr] lg:py-24">
+          <Features features={texts.features.slice(0, LEADING_COUNT)} />
+          <div className="flex flex-col gap-16 lg:-mt-4">
+            <section>
+              <Illustration name={main.illustration} className="w-63 lg:w-72" />
+              <h2 className="mt-6 text-3xl">{main.title}</h2>
+              <p className="mt-2 text-xl">{main.text}</p>
+            </section>
+            <Features features={rest} />
+          </div>
+        </div>
       </main>
-      <Footer locale={locale} />
+      <div className="mx-auto w-full max-w-page px-gutter pb-6">
+        <Footer locale={locale} />
+      </div>
     </div>
   );
 }

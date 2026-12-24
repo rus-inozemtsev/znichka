@@ -1,25 +1,42 @@
 /**
  * Pictures of the advantages as cross-stitch patterns.
  *
- * Every pattern has the same number of rows and columns. The letter X marks a cross of the main
+ * All rows of a pattern have the same length. The letter X marks a cross of the main
  * color, the letter o marks a cross of the outline, and a dot marks an empty cell.
  */
 export const ILLUSTRATIONS = {
-  /** Note that falls apart into stitches. */
+  /** Note that falls apart into flying stitches. */
   once: [
-    ".ooooooooooo.",
-    ".o.........o.",
-    ".o.XXXXXXX.o.",
-    ".o.........o.",
-    ".o.XXXXXXX.o.",
-    ".o.........o.",
-    ".o.XXXXX.X...",
-    ".o......X..X.",
-    ".o.XXX.X..X..",
-    ".o....X.X...X",
-    ".oo.X..X..X..",
-    "...X..X..X...",
-    ".....X.....X.",
+    "....................................",
+    ".......................X............",
+    "......................X.....X.......",
+    ".......................X.X...X......",
+    "..................X.................",
+    "...............X.X.........X.X......",
+    "ooooooooooooooX...X...X.....X.X.....",
+    "o................X...X.X.....X.X....",
+    "o...............X.....X.X.X.X.......",
+    "o................X.X.X.X...X........",
+    "o.................X.X.X.X...........",
+    "o...XXXXXXXXXXXXXX.X...X.X..........",
+    "o...................X.X...X.X.......",
+    "o....................X.X.X.X........",
+    "o...XXXXXXXXXXXX.....oX.X.X.........",
+    "o....................o.X.X..........",
+    "o....................o..X...........",
+    "o...XXXXXXXXXXXXXX...o...X..........",
+    "o....................o..............",
+    "o....................o..............",
+    "o...XXXXXXXXX........o..............",
+    "o....................o..............",
+    "o....................o..............",
+    "o...XXXXXXXXXXXXX....o..............",
+    "o....................o..............",
+    "o....................o..............",
+    "o....................o..............",
+    "o....................o..............",
+    "o....................o..............",
+    "oooooooooooooooooooooo..............",
   ],
   /** Key inside an address field. */
   key: [
@@ -137,6 +154,3 @@ export const ILLUSTRATIONS = {
 
 /** Name of a picture. */
 export type IllustrationName = keyof typeof ILLUSTRATIONS;
-
-/** Number of rows and columns of every pattern. */
-export const GRID = 13;

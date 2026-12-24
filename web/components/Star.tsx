@@ -15,24 +15,13 @@ const PATTERN = [
   "..X......",
 ];
 
-/** Delay between the appearance of adjacent diagonals, in milliseconds. */
-const STITCH_DELAY = 60;
-
-/** Crosses ordered from the tail of the star to its head. */
+/** Positions of the crosses. */
 const CROSSES = PATTERN.flatMap((row, y) =>
   Array.from(row, (cell, x) => ({ x, y, isCross: cell === "X" })),
 ).filter(({ isCross }) => isCross);
 
-/** Properties of the ornament. */
-interface StarProps {
-  className: string;
-  /** Description for screen readers. Without it the ornament is decorative. */
-  label?: string;
-  isAnimated?: boolean;
-}
-
-/** Ornament "Znichka": a falling star of cross-stitches. */
-export function Star({ className, label, isAnimated }: StarProps) {
+/** Decorative ornament "Znichka": a falling star of cross-stitches. */
+export function Star({ className }: { className: string }) {
   const last = PATTERN.length - 1;
   return (
     <svg
@@ -40,24 +29,12 @@ export function Star({ className, label, isAnimated }: StarProps) {
       className={`fill-none stroke-current ${className}`}
       strokeWidth={0.29}
       strokeLinecap="round"
-      role={label ? "img" : undefined}
-      aria-label={label}
-      aria-hidden={label ? undefined : true}
+      aria-hidden
     >
       {CROSSES.map(({ x, y }) => (
         <path
           key={`${x} ${y}`}
           d={`M${x - 0.32} ${y - 0.32}l.64 .64m0-.64l-.64 .64`}
-          className={
-            isAnimated
-              ? "animate-stitch [transform-box:fill-box] origin-center"
-              : ""
-          }
-          style={
-            isAnimated
-              ? { animationDelay: `${(last - x + y) * STITCH_DELAY}ms` }
-              : undefined
-          }
         />
       ))}
     </svg>

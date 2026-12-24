@@ -67,7 +67,7 @@ export function AccountMenu({
       >
         {account.name?.trim() || account.email || texts.account}
       </summary>
-      <div className="absolute right-0 z-10 mt-2 w-max min-w-48 rounded-panel border border-line bg-background p-1.5 text-base shadow-lg">
+      <div className="on-page absolute right-0 z-10 mt-2 w-max min-w-48 rounded-panel border border-line bg-background p-1.5 text-base shadow-lg">
         <a href={accountUrl} className={`block ${ITEM}`}>
           {texts.account}
         </a>

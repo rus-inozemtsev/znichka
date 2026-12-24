@@ -9,8 +9,8 @@ const MAIN =
 /** Size of a button on a working screen. */
 const CONTROL = "h-control text-sm pointer-coarse:h-touch";
 
-/** Styles of the main button of the landing page. */
-export const BRAND_BUTTON = `${BUTTON} bg-brand px-4 py-2 text-base font-semibold text-brand-on hover:bg-brand-hover`;
+/** Styles of the main button on the dark first screen. */
+export const BRAND_BUTTON = `${BUTTON} bg-brand-ground-text px-4 py-2 text-base font-semibold text-brand-ground hover:bg-brand-ground-text/85`;
 
 /** Styles of the main button of a page. */
 export const PRIMARY_BUTTON = `${BUTTON} ${MAIN} px-4 py-2 text-base`;
