@@ -65,6 +65,7 @@ export interface Messages {
   signIn: string;
   download: string;
   languages: string;
+  docs: string;
   notFound: string;
   home: string;
   ornament: string;
@@ -87,6 +88,7 @@ export const messages: Record<Locale, Messages> = {
     signIn: "Увайсці",
     download: "Спампаваць для Mac",
     languages: "Мова",
+    docs: "Дакументацыя",
     notFound: "Старонка не знойдзена",
     home: "На галоўную",
     ornament: "Арнамент «Знічка»: зорка з крыжыкаў, якая падае",
@@ -203,6 +205,7 @@ export const messages: Record<Locale, Messages> = {
     signIn: "Войти",
     download: "Скачать для Mac",
     languages: "Язык",
+    docs: "Документация",
     notFound: "Страница не найдена",
     home: "На главную",
     ornament: "Орнамент «Знічка»: падающая звезда из крестиков",
@@ -319,6 +322,7 @@ export const messages: Record<Locale, Messages> = {
     signIn: "Sign in",
     download: "Download for Mac",
     languages: "Language",
+    docs: "Docs",
     notFound: "Page not found",
     home: "Go to the home page",
     ornament: "The “Znichka” ornament: a shooting star of cross-stitches",

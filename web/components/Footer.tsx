@@ -1,3 +1,4 @@
+import { DOCS_URLS } from "@/lib/docs";
 import { DOWNLOAD_URL } from "@/lib/download";
 import { legalLinks } from "@/lib/legal";
 import { LOCALES, type Locale } from "@/lib/locales";
@@ -30,7 +31,7 @@ function getYears(): string {
  * Footer of the website in one language.
  *
  * - shows the title of the product with a link to the home page
- * - shows links to the Mac app, to the legal pages and to the GitHub account
+ * - shows links to the documentation, to the Mac app, to the legal pages and to the GitHub account
  * - shows the years of the product
  */
 export function Footer({ locale, isNewTab }: FooterProps) {
@@ -44,6 +45,9 @@ export function Footer({ locale, isNewTab }: FooterProps) {
         </a>
       </p>
       <nav className="flex flex-wrap items-baseline gap-x-5 gap-y-3 lg:gap-x-4">
+        <a href={DOCS_URLS[locale]} target={target} className={LINK}>
+          {messages[locale].docs}
+        </a>
         <a href={DOWNLOAD_URL} className={`hidden sm:inline ${LINK}`}>
           {messages[locale].download}
         </a>

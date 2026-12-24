@@ -7,6 +7,7 @@
 import { useEffect, useRef } from "react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ABOUT_PATHS } from "@/lib/about";
+import { DOCS_URLS } from "@/lib/docs";
 import { DOWNLOAD_URL } from "@/lib/download";
 import { LOCALES, type Locale, type LocalePaths } from "@/lib/locales";
 import { messages } from "@/lib/messages";
@@ -28,7 +29,7 @@ interface AccountMenuProps {
   onSignOut: () => void;
 }
 
-/** Name of the signed-in user that opens a menu with the account page, the Mac app, the page about the product, the keys, the languages and the sign-out. */
+/** Name of the signed-in user that opens a menu with the account page, the Mac app, the documentation, the page about the product, the keys, the languages and the sign-out. */
 export function AccountMenu({
   locale,
   account,
@@ -37,7 +38,7 @@ export function AccountMenu({
   onShowKeys,
   onSignOut,
 }: AccountMenuProps) {
-  const { composer: texts, download, languages } = messages[locale];
+  const { composer: texts, docs, download, languages } = messages[locale];
   const ref = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
@@ -72,6 +73,9 @@ export function AccountMenu({
         </a>
         <a href={DOWNLOAD_URL} className={`block ${ITEM}`}>
           {download}
+        </a>
+        <a href={DOCS_URLS[locale]} target="_blank" className={`block ${ITEM}`}>
+          {docs}
         </a>
         <a
           href={ABOUT_PATHS[locale]}

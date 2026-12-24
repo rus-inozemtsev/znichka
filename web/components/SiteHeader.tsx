@@ -2,6 +2,7 @@ import { Brand } from "@/components/Brand";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { PageHeader } from "@/components/PageHeader";
 import { SiteAccountMenu } from "@/components/SiteAccountMenu";
+import { DOCS_URLS } from "@/lib/docs";
 import { accountUrl, authPageUrl } from "@/lib/env";
 import { LOCALES, type Locale, type LocalePaths } from "@/lib/locales";
 import { messages } from "@/lib/messages";
@@ -20,11 +21,11 @@ interface SiteHeaderProps {
  *
  * - shows the brand
  * - shows the account menu to a signed-in visitor
- * - shows the languages and the sign-in to the other visitors
+ * - shows the documentation, the languages and the sign-in to the other visitors
  */
 export async function SiteHeader({ locale, paths = LOCALES }: SiteHeaderProps) {
   const account = await findAccount();
-  const { languages, signIn } = messages[locale];
+  const { docs, languages, signIn } = messages[locale];
   return (
     <PageHeader brand={<Brand locale={locale} href={LOCALES[locale]} />}>
       {account ? (
@@ -36,6 +37,12 @@ export async function SiteHeader({ locale, paths = LOCALES }: SiteHeaderProps) {
         />
       ) : (
         <>
+          <a
+            href={DOCS_URLS[locale]}
+            className={`hidden sm:inline ${BRAND_LINK}`}
+          >
+            {docs}
+          </a>
           <LanguageSwitcher current={locale} label={languages} paths={paths} />
           <a href={authPageUrl("/sign-in", locale)} className={BRAND_LINK}>
             {signIn}
