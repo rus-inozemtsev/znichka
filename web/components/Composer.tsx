@@ -1,9 +1,10 @@
 /**
  * @see https://react.dev/reference/react/useState
+ * @see https://react.dev/reference/react-dom/client/hydrateRoot
  */
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NoteForm } from "@/components/NoteForm";
 import { NoteLink } from "@/components/NoteLink";
 import { ApiError, send } from "@/lib/api";
@@ -35,6 +36,12 @@ export function Composer({ locale, texts, copyTexts }: ComposerProps) {
   const fileInput = useRef<HTMLInputElement>(null);
   const isOnline = useOnline();
   const isEmpty = !text.trim() && files.length === 0;
+
+  /** Takes the text and the files that were entered before the scripts of the page started. */
+  useEffect(() => {
+    setText(noteInput.current?.value ?? "");
+    setFiles(Array.from(fileInput.current?.files ?? []));
+  }, []);
 
   /** Attaches files, or shows an error if there are too many or they are too large. */
   const attach = (added: File[]) => {
