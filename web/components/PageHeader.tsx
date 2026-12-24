@@ -9,7 +9,7 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <header className="flex min-h-10 flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-6">
+    <header className="flex min-h-10 flex-wrap items-center gap-x-3 gap-y-2 sm:gap-x-6">
       <span className="mr-auto">{brand}</span>
       {children}
     </header>

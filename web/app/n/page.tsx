@@ -6,17 +6,27 @@ import { Brand } from "@/components/Brand";
 import { PageHeader } from "@/components/PageHeader";
 import { PageFrame } from "@/components/PageFrame";
 import { Reader } from "@/components/Reader";
+import { publicUrl } from "@/lib/env";
 import { LOCALES } from "@/lib/locales";
 import { messages } from "@/lib/messages";
+import { socialImage } from "@/lib/social";
 import { getVisitorLocale } from "@/lib/visitor-locale";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { title, description } = messages[await getVisitorLocale()].reader;
+  const locale = await getVisitorLocale();
+  const { title, description } = messages[locale].reader;
   return {
-    title,
+    metadataBase: publicUrl(),
+    title: `${title} — Znichka`,
     description,
     robots: { index: false },
-    openGraph: { type: "website", siteName: "Znichka", title, description },
+    openGraph: {
+      type: "website",
+      siteName: "Znichka",
+      title,
+      description,
+      images: socialImage(locale),
+    },
   };
 }
 
@@ -28,7 +38,7 @@ export default async function Page() {
       <PageHeader
         brand={<Brand locale={locale} href={LOCALES[locale]} isNewTab />}
       />
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4">
+      <main className="mx-auto flex w-full max-w-text flex-1 flex-col gap-4">
         <Reader locale={locale} />
       </main>
     </PageFrame>

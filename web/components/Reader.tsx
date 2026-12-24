@@ -20,12 +20,7 @@ import {
 } from "@/lib/crypto";
 import { LOCALES, type Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
-import {
-  PANEL,
-  PANEL_BAR,
-  PRIMARY_BUTTON,
-  SECONDARY_BUTTON,
-} from "@/lib/styles";
+import { PANEL, PANEL_BAR, PRIMARY_BUTTON, TEXT_BUTTON } from "@/lib/styles";
 
 /** Stage of reading a note. */
 type Stage =
@@ -162,8 +157,8 @@ export function Reader({ locale }: { locale: Locale }) {
         <>
           <h1 className="text-2xl">{texts.opened}</h1>
           {stage.text && (
-            <div className={PANEL}>
-              <pre className="min-h-24 px-4 py-3 font-mono text-base wrap-anywhere whitespace-pre-wrap">
+            <div className={`border-line ${PANEL}`}>
+              <pre className="min-h-24 px-4 py-3 font-mono wrap-anywhere whitespace-pre-wrap">
                 {stage.text}
               </pre>
               <div className={PANEL_BAR}>
@@ -197,7 +192,7 @@ export function Reader({ locale }: { locale: Locale }) {
               {texts.retry}
             </button>
           ) : (
-            <a href={LOCALES[locale]} className={`mt-2 ${SECONDARY_BUTTON}`}>
+            <a href={LOCALES[locale]} className={`mt-2 ${TEXT_BUTTON}`}>
               {texts.write}
             </a>
           )}

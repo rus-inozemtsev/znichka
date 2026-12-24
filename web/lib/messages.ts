@@ -6,6 +6,7 @@ interface ComposerMessages {
   account: string;
   another: string;
   attachFiles: string;
+  close: string;
   copyLink: string;
   create: string;
   failed: string;
@@ -14,6 +15,7 @@ interface ComposerMessages {
   folder: string;
   heading: string;
   hint: string;
+  keys: string;
   link: string;
   linkHint: string;
   placeholder: string;
@@ -62,6 +64,8 @@ export interface Messages {
   signIn: string;
   download: string;
   languages: string;
+  notFound: string;
+  home: string;
   ornament: string;
   features: { title: string; text: string }[];
   copy: { copied: string; failed: string };
@@ -78,10 +82,12 @@ export const messages: Record<Locale, Messages> = {
       "Зашыфраваныя запіскі, якія адкрываюцца адзін раз і знікаюць. Для пароляў і ўсяго, што не варта пакідаць у перапісцы.",
     headline: "Запіска, якая адкрываецца адзін\u00a0раз",
     lead: "Адпраўце пароль ці сакрэт спасылкай. Атрымальнік прачытае запіску, і яна знікне, як знічка.",
-    start: "Напісаць запіску",
+    start: "Пачаць",
     signIn: "Увайсці",
     download: "Спампаваць для Mac",
     languages: "Мова",
+    notFound: "Такой старонкі няма",
+    home: "На галоўную",
     ornament: "Арнамент «Знічка»: зорка з чырвоных крыжыкаў, якая падае",
     features: [
       {
@@ -90,7 +96,7 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         title: "Ключ толькі ў спасылцы",
-        text: "Тэкст і файлы да 20 МБ шыфруюцца на вашай прыладзе. На сервер трапляе толькі шыфр, прачытаць яго там нельга.",
+        text: "Тэкст і файлы шыфруюцца на вашай прыладзе. На сервер трапляе толькі шыфр, прачытаць яго там нельга.",
       },
       {
         title: "Атрымальніку не патрэбны акаўнт",
@@ -99,6 +105,14 @@ export const messages: Record<Locale, Messages> = {
       {
         title: "Усё з клавіятуры",
         text: "Мыш не патрэбная: ⌘↩ або Ctrl+Enter стварае спасылку, Enter яе капіюе. У праграме для Mac хопіць аднаго ⌘↩.",
+      },
+      {
+        title: "З файламі",
+        text: "Да 100 файлаў, разам да 20 МБ. Іх можна перацягнуць у запіску, а атрымальнік захавае кожны асобна або ўсе разам.",
+      },
+      {
+        title: "Адкрыты код",
+        text: "Код сайта і праграмы для Mac адкрыты на GitHub пад ліцэнзіяй Apache 2.0. Шыфраванне можна праверыць самім.",
       },
     ],
     copy: {
@@ -112,10 +126,11 @@ export const messages: Record<Locale, Messages> = {
       close: "Зразумела",
     },
     composer: {
-      about: "Пра Znichka",
+      about: "Пра прадукт",
       account: "Акаўнт",
       another: "Новая запіска",
       attachFiles: "Прыкласці файлы",
+      close: "Закрыць",
       copyLink: "Скапіяваць спасылку",
       create: "Стварыць спасылку",
       failed: "Не атрымалася. Паспрабуйце яшчэ раз.",
@@ -124,6 +139,7 @@ export const messages: Record<Locale, Messages> = {
       folder: "Папку прыкласці нельга. Спачатку зрабіце з яе архіў.",
       heading: "Новая запіска",
       hint: "Запіска адкрыецца адзін раз на працягу 7 дзён. Файлы, разам да 20 МБ, можна перацягнуць сюды або ўставіць з буфера.",
+      keys: "Клавішы",
       link: "Спасылка на запіску",
       linkHint:
         "Скапіруйце яе зараз: пазней паказаць спасылку мы не зможам. Самі яе не адкрывайце, інакш запіска знікне.",
@@ -176,10 +192,12 @@ export const messages: Record<Locale, Messages> = {
       "Зашифрованные записки, которые открываются один раз и исчезают. Для паролей и всего, что не стоит оставлять в переписке.",
     headline: "Записка, которая открывается один\u00a0раз",
     lead: "Отправьте пароль или секрет ссылкой. Получатель прочитает записку, и она исчезнет, как падающая звезда.",
-    start: "Написать записку",
+    start: "Начать",
     signIn: "Войти",
     download: "Скачать для Mac",
     languages: "Язык",
+    notFound: "Такой страницы нет",
+    home: "На главную",
     ornament: "Орнамент «Знічка»: падающая звезда из красных крестиков",
     features: [
       {
@@ -188,7 +206,7 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         title: "Ключ только в ссылке",
-        text: "Текст и файлы до 20 МБ шифруются на вашем устройстве. На сервер попадает только шифр, прочитать его там нельзя.",
+        text: "Текст и файлы шифруются на вашем устройстве. На сервер попадает только шифр, прочитать его там нельзя.",
       },
       {
         title: "Получателю не нужен аккаунт",
@@ -197,6 +215,14 @@ export const messages: Record<Locale, Messages> = {
       {
         title: "Всё с клавиатуры",
         text: "Мышь не нужна: ⌘↩ или Ctrl+Enter создаёт ссылку, Enter её копирует. В приложении для Mac хватит одного ⌘↩.",
+      },
+      {
+        title: "С файлами",
+        text: "До 100 файлов, вместе до 20 МБ. Их можно перетащить в записку, а получатель сохранит каждый отдельно или все сразу.",
+      },
+      {
+        title: "Открытый код",
+        text: "Код сайта и приложения для Mac открыт на GitHub по лицензии Apache 2.0. Шифрование можно проверить самим.",
       },
     ],
     copy: {
@@ -210,10 +236,11 @@ export const messages: Record<Locale, Messages> = {
       close: "Понятно",
     },
     composer: {
-      about: "О Znichka",
+      about: "О продукте",
       account: "Аккаунт",
       another: "Новая записка",
       attachFiles: "Приложить файлы",
+      close: "Закрыть",
       copyLink: "Скопировать ссылку",
       create: "Создать ссылку",
       failed: "Не получилось. Попробуйте ещё раз.",
@@ -222,6 +249,7 @@ export const messages: Record<Locale, Messages> = {
       folder: "Папку приложить нельзя. Сначала сделайте из неё архив.",
       heading: "Новая записка",
       hint: "Записка откроется один раз в течение 7 дней. Файлы, вместе до 20 МБ, можно перетащить сюда или вставить из буфера.",
+      keys: "Клавиши",
       link: "Ссылка на записку",
       linkHint:
         "Скопируйте её сейчас: позже показать ссылку мы не сможем. Сами её не открывайте, иначе записка исчезнет.",
@@ -274,10 +302,12 @@ export const messages: Record<Locale, Messages> = {
       "Encrypted notes that open once and disappear. For passwords and anything that should not stay in a chat.",
     headline: "A note that opens only\u00a0once",
     lead: "Send a password or a secret as a link. The recipient reads the note, and it is gone like a shooting star.",
-    start: "Write a note",
+    start: "Get started",
     signIn: "Sign in",
     download: "Download for Mac",
     languages: "Language",
+    notFound: "There is no such page",
+    home: "Go to the home page",
     ornament: "The “Znichka” ornament: a shooting star of red cross-stitches",
     features: [
       {
@@ -286,7 +316,7 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         title: "The key is only in the link",
-        text: "The text and files up to 20 MB are encrypted on your device. The server cannot read them.",
+        text: "The text and the files are encrypted on your device. The server cannot read them.",
       },
       {
         title: "No account for the recipient",
@@ -295,6 +325,14 @@ export const messages: Record<Locale, Messages> = {
       {
         title: "Keyboard friendly",
         text: "You do not need a mouse: ⌘↩ or Ctrl+Enter creates the link, Enter copies it. In the Mac app, a single ⌘↩ does both.",
+      },
+      {
+        title: "With files",
+        text: "Up to 100 files, 20 MB in total. Drop them on the note, and the recipient saves them one by one or all at once.",
+      },
+      {
+        title: "Open source",
+        text: "The code of the site and the Mac app is on GitHub under the Apache 2.0 license. You can check the encryption yourself.",
       },
     ],
     copy: {
@@ -308,10 +346,11 @@ export const messages: Record<Locale, Messages> = {
       close: "Got it",
     },
     composer: {
-      about: "About Znichka",
+      about: "About",
       account: "Account",
       another: "New note",
       attachFiles: "Attach files",
+      close: "Close",
       copyLink: "Copy link",
       create: "Create link",
       failed: "Something went wrong. Please try again.",
@@ -320,6 +359,7 @@ export const messages: Record<Locale, Messages> = {
       folder: "You cannot attach a folder. Compress it first.",
       heading: "New note",
       hint: "The note opens once, within 7 days. You can drop files here or paste them, up to 20 MB in total.",
+      keys: "Keys",
       link: "Link to the note",
       linkHint:
         "Copy it now: we cannot show the link again. Do not open it yourself, or the note will be gone.",

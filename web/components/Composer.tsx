@@ -2,6 +2,8 @@
  * @see https://react.dev/reference/react/useState
  * @see https://react.dev/reference/react/useEffectEvent
  * @see https://developer.mozilla.org/en-US/docs/Web/API/ClipboardEvent/clipboardData
+ * @see https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code
+ * @see https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeunload_event
  */
 "use client";
 
@@ -18,15 +20,14 @@ import { PageHeader } from "@/components/PageHeader";
 import { CopyButton } from "@/components/CopyButton";
 import { FileButton } from "@/components/FileButton";
 import { FileList } from "@/components/FileList";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { KeysDialog } from "@/components/KeysDialog";
 import { Shortcut } from "@/components/Shortcut";
-import { ABOUT_PATHS } from "@/lib/about";
 import { ApiError, send } from "@/lib/api";
 import { sealNote } from "@/lib/crypto";
 import { canAttach, hasFolder } from "@/lib/files";
-import type { Locale } from "@/lib/locales";
+import { LOCALES, type Locale } from "@/lib/locales";
 import { errorText, messages } from "@/lib/messages";
-import { PANEL, PANEL_BAR, PRIMARY_BUTTON, QUIET_BUTTON } from "@/lib/styles";
+import { PANEL, PANEL_BAR, ACTION_BUTTON, QUIET_BUTTON } from "@/lib/styles";
 import type { Account } from "@/lib/types";
 import { useFileDrop } from "@/lib/use-file-drop";
 
@@ -42,7 +43,7 @@ interface ComposerProps {
 
 /** Form that encrypts a note and shows its link. */
 export function Composer({ locale, account, accountUrl }: ComposerProps) {
-  const { composer: texts, copy, languages } = messages[locale];
+  const { composer: texts, copy } = messages[locale];
   const [text, setText] = useState("");
   const [files, setFiles] = useState<File[]>([]);
   const noteInput = useRef<HTMLTextAreaElement>(null);
@@ -51,6 +52,7 @@ export function Composer({ locale, account, accountUrl }: ComposerProps) {
   const [link, setLink] = useState("");
   const [error, setError] = useState("");
   const [isPending, setIsPending] = useState(false);
+  const [hasKeys, setHasKeys] = useState(false);
   const isEmpty = !text.trim() && files.length === 0;
 
   /** Attaches files, or shows an error if there are too many or they are too large. */
@@ -114,17 +116,45 @@ export function Composer({ locale, account, accountUrl }: ComposerProps) {
     });
   };
 
-  /** Submits the form with Enter and opens the file dialog with O, with the Command or Control key. */
+  /** Opens an empty form, or returns the focus to the current one. */
+  const startNote = () => {
+    setLink("");
+    noteInput.current?.focus();
+  };
+
+  /**
+   * Handles the keys of the form.
+   *
+   * - identifies a letter by its position, so that every keyboard layout works
+   * - ignores the keys while the list of keys is open
+   * - ignores keys without modifiers in a field
+   * - runs the action of the key
+   */
   const handleShortcut = useEffectEvent((event: KeyboardEvent) => {
-    if (!form.current || (!event.metaKey && !event.ctrlKey)) {
+    if (hasKeys || event.isComposing || event.repeat) {
       return;
     }
-    if (event.key === "Enter") {
+    const isCommand = event.metaKey || event.ctrlKey;
+    const isField =
+      event.target instanceof HTMLElement &&
+      event.target.matches("input, textarea");
+    const isPlain = !isCommand && !event.altKey && !isField;
+    let action: (() => void) | undefined;
+    if (event.code === "Slash" && (isCommand || (isPlain && event.shiftKey))) {
+      action = () => setHasKeys(true);
+    } else if (
+      event.code === "KeyN" &&
+      (isPlain || (event.ctrlKey && event.altKey))
+    ) {
+      action = startNote;
+    } else if (event.key === "Enter" && isCommand && form.current) {
+      action = () => form.current?.requestSubmit();
+    } else if (event.code === "KeyO" && isCommand && form.current) {
+      action = () => fileInput.current?.click();
+    }
+    if (action) {
       event.preventDefault();
-      form.current.requestSubmit();
-    } else if (event.code === "KeyO") {
-      event.preventDefault();
-      fileInput.current?.click();
+      action();
     }
   });
 
@@ -134,6 +164,15 @@ export function Composer({ locale, account, accountUrl }: ComposerProps) {
     return () => window.removeEventListener("keydown", handle);
   }, []);
 
+  useEffect(() => {
+    if (isEmpty) {
+      return;
+    }
+    const ask = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", ask);
+    return () => window.removeEventListener("beforeunload", ask);
+  }, [isEmpty]);
+
   const signOut = () =>
     run(async () => {
       await send("POST", "/api/sign-out");
@@ -142,14 +181,14 @@ export function Composer({ locale, account, accountUrl }: ComposerProps) {
 
   return (
     <>
-      <PageHeader brand={<Brand locale={locale} isNewTab />}>
-        <LanguageSwitcher current={locale} label={languages} />
+      <PageHeader
+        brand={<Brand locale={locale} href={LOCALES[locale]} isNewTab />}
+      >
         <AccountMenu
+          locale={locale}
           account={account}
           accountUrl={accountUrl}
-          texts={texts}
-          downloadLabel={messages[locale].download}
-          aboutUrl={ABOUT_PATHS[locale]}
+          onShowKeys={() => setHasKeys(true)}
           onSignOut={signOut}
         />
       </PageHeader>
@@ -158,30 +197,30 @@ export function Composer({ locale, account, accountUrl }: ComposerProps) {
           {texts.dropFiles}
         </p>
       )}
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4">
+      <main className="mx-auto flex w-full max-w-text flex-1 flex-col gap-4">
         {link ? (
           <>
             <h1 className="text-2xl">{texts.ready}</h1>
-            <div className={PANEL}>
+            <div className={`border-line ${PANEL}`}>
               <input
                 readOnly
                 value={link}
                 aria-label={texts.link}
                 onFocus={(event) => event.target.select()}
-                className="w-full px-4 py-4 font-mono text-base text-ellipsis outline-none"
+                className="w-full px-4 py-4 font-mono text-sm pointer-coarse:text-base text-ellipsis outline-none"
               />
               <div className={PANEL_BAR}>
                 <CopyButton text={link} label={texts.copyLink} texts={copy} />
                 <button
                   type="button"
-                  onClick={() => setLink("")}
+                  onClick={startNote}
                   className={`ml-auto ${QUIET_BUTTON}`}
                 >
                   {texts.another}
                 </button>
               </div>
             </div>
-            <p className="text-muted">{texts.linkHint}</p>
+            <p className="text-sm text-muted">{texts.linkHint}</p>
           </>
         ) : (
           <form
@@ -198,7 +237,9 @@ export function Composer({ locale, account, accountUrl }: ComposerProps) {
             <h1 className="text-2xl">
               <label htmlFor="note">{texts.heading}</label>
             </h1>
-            <div className={`${PANEL} focus-within:border-foreground/40`}>
+            <div
+              className={`border-field focus-within:border-foreground ${PANEL}`}
+            >
               <textarea
                 id="note"
                 ref={noteInput}
@@ -209,10 +250,10 @@ export function Composer({ locale, account, accountUrl }: ComposerProps) {
                 rows={9}
                 autoFocus
                 aria-describedby="note-hint"
-                aria-keyshortcuts="Meta+Enter Control+Enter Meta+O Control+O"
+                aria-keyshortcuts="Meta+Enter Control+Enter"
                 autoComplete="off"
                 spellCheck={false}
-                className="block w-full resize-none px-4 py-3 font-mono text-base outline-none"
+                className="block w-full resize-none px-4 py-3 font-mono text-sm pointer-coarse:text-base outline-none"
               />
               <FileList locale={locale} files={files} onRemove={remove} />
               <div className={PANEL_BAR}>
@@ -225,7 +266,7 @@ export function Composer({ locale, account, accountUrl }: ComposerProps) {
                 <button
                   type="submit"
                   disabled={isPending || isEmpty}
-                  className={`ml-auto ${PRIMARY_BUTTON}`}
+                  className={`ml-auto ${ACTION_BUTTON}`}
                 >
                   {texts.create}
                   <Shortcut keys="⌘↩" />
@@ -238,11 +279,14 @@ export function Composer({ locale, account, accountUrl }: ComposerProps) {
           </form>
         )}
         {error && (
-          <p role="alert" className="text-danger">
+          <p role="alert" className="text-sm text-danger">
             {error}
           </p>
         )}
       </main>
+      {hasKeys && (
+        <KeysDialog texts={texts} onClose={() => setHasKeys(false)} />
+      )}
     </>
   );
 }

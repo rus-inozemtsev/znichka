@@ -45,7 +45,7 @@ export function FileButton({
         <Shortcut keys="⌘O" />
       </button>
       {files.length > 0 && (
-        <span className="order-last w-full px-2 pb-1 text-sm text-muted tabular-nums sm:order-none sm:w-auto sm:p-0">
+        <span className="order-last w-full px-2 pb-1 text-xs text-muted tabular-nums sm:order-none sm:w-auto sm:p-0">
           {formatSize(totalSize(files), locale)} /{" "}
           {formatSize(MAX_TOTAL_SIZE, locale)}
         </span>

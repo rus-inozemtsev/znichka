@@ -35,9 +35,7 @@ export function LegalPage({ locale, slug }: { locale: Locale; slug: string }) {
           paths={legalPaths(slug)}
         />
       </PageHeader>
-      <main
-        className={`mx-auto w-full max-w-2xl flex-1 leading-relaxed ${TEXT}`}
-      >
+      <main className={`w-full max-w-text flex-1 leading-relaxed ${TEXT}`}>
         <h1 className="text-4xl">{document.title}</h1>
         {document.body}
       </main>

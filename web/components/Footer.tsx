@@ -1,7 +1,6 @@
-import { ABOUT_PATHS } from "@/lib/about";
 import { DOWNLOAD_URL } from "@/lib/download";
 import { legalLinks } from "@/lib/legal";
-import type { Locale } from "@/lib/locales";
+import { LOCALES, type Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 
 /** GitHub account with the source code of all products. */
@@ -30,7 +29,7 @@ function getYears(): string {
 /**
  * Footer of the website in one language.
  *
- * - shows the title of the product with a link to the page about it
+ * - shows the title of the product with a link to the home page
  * - shows links to the Mac app, to the legal pages and to the GitHub account
  * - shows the years of the product
  */
@@ -38,9 +37,9 @@ export function Footer({ locale, isNewTab }: FooterProps) {
   const target = isNewTab ? "_blank" : undefined;
   const links = [...legalLinks(locale), { title: "GitHub", path: GITHUB_URL }];
   return (
-    <footer className="flex flex-col gap-x-5 gap-y-3 text-sm text-muted sm:flex-row sm:flex-wrap sm:items-baseline">
-      <p className="sm:mr-auto">
-        <a href={ABOUT_PATHS[locale]} target={target} className={LINK}>
+    <footer className="flex flex-col gap-3 text-base text-muted lg:flex-row lg:items-baseline lg:gap-5">
+      <p className="lg:mr-auto">
+        <a href={LOCALES[locale]} target={target} className={LINK}>
           {messages[locale].title}
         </a>
       </p>

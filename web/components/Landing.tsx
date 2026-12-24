@@ -27,8 +27,8 @@ export function Landing({ locale, isSignedIn }: LandingProps) {
     ? LOCALES[locale]
     : authPageUrl("/sign-up", locale);
   return (
-    <div className="mx-auto flex min-h-svh w-full max-w-5xl flex-col px-5 py-5 sm:px-6 sm:py-6">
-      <PageHeader brand={<Brand locale={locale} />}>
+    <div className="mx-auto flex min-h-svh w-full max-w-page flex-col px-gutter py-6">
+      <PageHeader brand={<Brand locale={locale} href={LOCALES[locale]} />}>
         <LanguageSwitcher
           current={locale}
           label={texts.languages}
@@ -40,7 +40,7 @@ export function Landing({ locale, isSignedIn }: LandingProps) {
           </a>
         )}
       </PageHeader>
-      <main className="flex flex-1 flex-col justify-center gap-16 py-10 sm:py-14">
+      <main className="flex flex-1 flex-col justify-center gap-16 py-10 sm:py-16">
         <section className="grid items-center gap-10 md:grid-cols-[1fr_auto] md:gap-16">
           <div className="flex flex-col items-start gap-6">
             <h1 className="text-4xl leading-tight text-balance sm:text-5xl sm:leading-tight">
@@ -49,7 +49,7 @@ export function Landing({ locale, isSignedIn }: LandingProps) {
             <p className="max-w-xl text-xl">{texts.lead}</p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <a href={startUrl} className={PRIMARY_BUTTON}>
-                {texts.start}
+                {isSignedIn ? texts.composer.another : texts.start}
               </a>
               <a
                 href={DOWNLOAD_URL}
@@ -69,7 +69,7 @@ export function Landing({ locale, isSignedIn }: LandingProps) {
           {texts.features.map(({ title, text }) => (
             <li key={title} className="border-t border-line pt-4">
               <h2 className="text-xl">{title}</h2>
-              <p className="mt-1 text-lg">{text}</p>
+              <p className="mt-2">{text}</p>
             </li>
           ))}
         </ul>

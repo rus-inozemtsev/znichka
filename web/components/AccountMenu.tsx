@@ -5,34 +5,36 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { ABOUT_PATHS } from "@/lib/about";
 import { DOWNLOAD_URL } from "@/lib/download";
-import type { Messages } from "@/lib/messages";
-import { TEXT_BUTTON } from "@/lib/styles";
+import type { Locale } from "@/lib/locales";
+import { messages } from "@/lib/messages";
+import { KEY, TEXT_BUTTON } from "@/lib/styles";
 import type { Account } from "@/lib/types";
 
 /** Styles of a menu item. */
 const ITEM =
-  "w-full rounded-lg px-3 py-2 text-left outline-none hover:bg-hover focus-visible:bg-hover";
+  "w-full rounded-control px-3 py-1.5 text-left outline-none hover:bg-hover focus-visible:bg-hover";
 
 /** Properties of the account menu. */
 interface AccountMenuProps {
+  locale: Locale;
   account: Account;
   accountUrl: string;
-  texts: Messages["composer"];
-  downloadLabel: string;
-  aboutUrl: string;
+  onShowKeys: () => void;
   onSignOut: () => void;
 }
 
-/** Name of the signed-in user that opens a menu with the account page, the Mac app, the page about the product and the sign-out. */
+/** Name of the signed-in user that opens a menu with the account page, the Mac app, the page about the product, the keys, the languages and the sign-out. */
 export function AccountMenu({
+  locale,
   account,
   accountUrl,
-  texts,
-  downloadLabel,
-  aboutUrl,
+  onShowKeys,
   onSignOut,
 }: AccountMenuProps) {
+  const { composer: texts, download, languages } = messages[locale];
   const ref = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
@@ -61,16 +63,36 @@ export function AccountMenu({
       >
         {account.name?.trim() || account.email || texts.account}
       </summary>
-      <div className="absolute right-0 z-10 mt-2 w-max min-w-40 rounded-xl border border-line bg-background p-1.5 shadow-lg">
+      <div className="absolute right-0 z-10 mt-2 w-max min-w-48 rounded-panel border border-line bg-background p-1.5 text-base shadow-lg">
         <a href={accountUrl} className={`block ${ITEM}`}>
           {texts.account}
         </a>
         <a href={DOWNLOAD_URL} className={`hidden sm:block ${ITEM}`}>
-          {downloadLabel}
+          {download}
         </a>
-        <a href={aboutUrl} target="_blank" className={`block ${ITEM}`}>
+        <a
+          href={ABOUT_PATHS[locale]}
+          target="_blank"
+          className={`block ${ITEM}`}
+        >
           {texts.about}
         </a>
+        <button
+          type="button"
+          onClick={() => {
+            if (ref.current) {
+              ref.current.open = false;
+            }
+            onShowKeys();
+          }}
+          className={`flex justify-between gap-4 ${ITEM}`}
+        >
+          {texts.keys}
+          <kbd className={KEY}>?</kbd>
+        </button>
+        <div className="my-1.5 border-y border-line px-3 py-2">
+          <LanguageSwitcher current={locale} label={languages} />
+        </div>
         <button type="button" onClick={onSignOut} className={`block ${ITEM}`}>
           {texts.signOut}
         </button>

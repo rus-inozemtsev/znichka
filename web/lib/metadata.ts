@@ -13,6 +13,7 @@ import {
   type LocalePaths,
 } from "@/lib/locales";
 import { messages } from "@/lib/messages";
+import { socialImage } from "@/lib/social";
 
 /** Properties of a page for its metadata. */
 interface PageInfo {
@@ -48,7 +49,9 @@ async function pageMetadata(
       url,
       title,
       description,
+      images: socialImage(locale),
     },
+    twitter: { card: "summary_large_image" },
   };
 }
 

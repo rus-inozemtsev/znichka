@@ -9,7 +9,7 @@ import type { NoteFile } from "@/lib/crypto";
 import { formatSize, saveArchive, saveFile } from "@/lib/files";
 import type { Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
-import { PANEL, PANEL_BAR, PRIMARY_BUTTON, QUIET_BUTTON } from "@/lib/styles";
+import { PANEL, PANEL_BAR, ACTION_BUTTON, QUIET_BUTTON } from "@/lib/styles";
 
 /** Properties of the files. */
 interface FilesViewProps {
@@ -48,7 +48,7 @@ export function FilesView({ files, locale }: FilesViewProps) {
   };
 
   return (
-    <section className={PANEL}>
+    <section className={`border-line ${PANEL}`}>
       <ul className="divide-y divide-line">
         {files.map((file, index) => (
           <FileRow
@@ -77,7 +77,7 @@ export function FilesView({ files, locale }: FilesViewProps) {
           type="button"
           autoFocus
           onClick={saveAll}
-          className={PRIMARY_BUTTON}
+          className={ACTION_BUTTON}
         >
           {isSingle ? texts.saveFile : texts.saveAll}
         </button>

@@ -1,23 +1,35 @@
-/** Styles of the main button. */
-export const PRIMARY_BUTTON =
-  "inline-flex shrink-0 items-center gap-2 rounded-lg bg-foreground px-3 py-2 sm:px-4 text-base font-semibold text-background outline-none hover:bg-foreground/80 focus-visible:ring-3 focus-visible:ring-foreground/30 disabled:cursor-default disabled:opacity-40";
+/** Styles that all buttons share. */
+const BUTTON =
+  "inline-flex shrink-0 items-center gap-2 rounded-control whitespace-nowrap outline-none focus-visible:ring-3 focus-visible:ring-foreground/30 disabled:cursor-default disabled:opacity-50";
 
-/** Styles of a button with a border. */
-export const SECONDARY_BUTTON =
-  "inline-flex shrink-0 items-center gap-2 rounded-lg border border-line bg-white px-4 py-2 text-base font-medium outline-none hover:bg-hover focus-visible:ring-3 focus-visible:ring-foreground/30";
+/** Colors of the main button. */
+const MAIN =
+  "bg-foreground font-semibold text-background hover:bg-foreground/80";
 
-/** Styles of a button without a border. */
-export const QUIET_BUTTON =
-  "inline-flex shrink-0 items-center gap-2 rounded-lg px-2 py-2 text-base font-medium sm:px-3 outline-none hover:bg-hover focus-visible:ring-3 focus-visible:ring-foreground/30";
+/** Size of a button on a working screen. */
+const CONTROL = "h-control text-sm pointer-coarse:h-touch";
+
+/** Styles of the main button of a page. */
+export const PRIMARY_BUTTON = `${BUTTON} ${MAIN} px-4 py-2 text-base`;
+
+/** Styles of the main button of a working screen. */
+export const ACTION_BUTTON = `${BUTTON} ${MAIN} ${CONTROL} px-3`;
+
+/** Styles of a secondary button of a working screen. */
+export const QUIET_BUTTON = `${BUTTON} ${CONTROL} px-2.5 font-medium hover:bg-hover`;
 
 /** Styles of a link in a text. */
 export const TEXT_BUTTON =
   "border-b border-foreground/25 text-base outline-none hover:border-foreground focus-visible:rounded-xs focus-visible:border-foreground focus-visible:ring-3 focus-visible:ring-foreground/30";
 
-/** Styles of a white panel with the content of a page. */
+/** Styles of a panel with the content of a working screen. */
 export const PANEL =
-  "w-full overflow-hidden rounded-xl border border-line bg-white shadow-xs";
+  "w-full overflow-hidden rounded-panel border bg-surface text-sm";
 
 /** Styles of a bar with buttons inside a panel. */
 export const PANEL_BAR =
-  "flex flex-wrap items-center gap-x-2 gap-y-2 border-t border-line p-2";
+  "flex flex-wrap items-center gap-2 border-t border-line p-2";
+
+/** Styles of the name of a key. */
+export const KEY =
+  "rounded-md border border-line bg-surface px-1.5 py-0.5 font-sans text-xs font-medium whitespace-nowrap text-foreground";
