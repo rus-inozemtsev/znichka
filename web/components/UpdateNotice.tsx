@@ -10,7 +10,7 @@ import {
   saveOfflineLanguage,
   watchServiceWorker,
 } from "@/lib/service-worker";
-import { NOTICE, QUIET_BUTTON } from "@/lib/styles";
+import { NOTICE } from "@/lib/styles";
 
 /** Properties of the message about a new version. */
 interface UpdateNoticeProps {
@@ -35,7 +35,7 @@ export function UpdateNotice({ locale, text, action }: UpdateNoticeProps) {
         <button
           type="button"
           onClick={() => activate(worker)}
-          className={QUIET_BUTTON}
+          className="ui-button ui-button-quiet"
         >
           {action}
         </button>

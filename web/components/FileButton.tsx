@@ -5,7 +5,6 @@ import type { RefObject } from "react";
 import { Shortcut } from "@/components/Shortcut";
 import { formatSize, MAX_TOTAL_SIZE, totalSize } from "@/lib/files";
 import type { Locale } from "@/lib/locales";
-import { QUIET_BUTTON } from "@/lib/styles";
 
 /** Properties of the button. */
 interface FileButtonProps {
@@ -40,7 +39,7 @@ export function FileButton({
       <button
         type="button"
         onClick={() => inputRef.current?.click()}
-        className={QUIET_BUTTON}
+        className="ui-button ui-button-quiet"
       >
         {label}
         <Shortcut keys="⌘O" />

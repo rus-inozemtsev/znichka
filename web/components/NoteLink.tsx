@@ -1,6 +1,6 @@
 import { CopyButton } from "@/components/CopyButton";
 import type { ComposerMessages, Messages } from "@/lib/messages";
-import { PANEL, PANEL_BAR, QUIET_BUTTON } from "@/lib/styles";
+import { PANEL, PANEL_BAR } from "@/lib/styles";
 
 /** Properties of the link. */
 interface NoteLinkProps {
@@ -28,7 +28,7 @@ export function NoteLink({ link, texts, copyTexts, onStart }: NoteLinkProps) {
           <button
             type="button"
             onClick={onStart}
-            className={`ml-auto ${QUIET_BUTTON}`}
+            className="ui-button ui-button-quiet ml-auto"
           >
             {texts.another}
           </button>

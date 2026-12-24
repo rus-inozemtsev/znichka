@@ -10,7 +10,7 @@ import { ReaderCard } from "@/components/ReaderCard";
 import { LOCALES, type Locale } from "@/lib/locales";
 import type { Messages, ReaderMessages } from "@/lib/messages";
 import { findNote, openNote, type Stage } from "@/lib/reading";
-import { PRIMARY_BUTTON, TEXT_BUTTON } from "@/lib/styles";
+import { TEXT_BUTTON } from "@/lib/styles";
 
 /** Properties of the reader. */
 interface ReaderProps {
@@ -44,7 +44,7 @@ export function Reader({ locale, texts, copyTexts }: ReaderProps) {
               setStage({ kind: "loading" });
               setStage(await openNote(stage.id, stage.key));
             }}
-            className={`mt-4 ${PRIMARY_BUTTON}`}
+            className="ui-button ui-button-primary ui-page-size mt-4"
           >
             {texts.open}
           </button>
@@ -68,7 +68,7 @@ export function Reader({ locale, texts, copyTexts }: ReaderProps) {
               type="button"
               autoFocus
               onClick={() => window.location.reload()}
-              className={`mt-4 ${PRIMARY_BUTTON}`}
+              className="ui-button ui-button-primary ui-page-size mt-4"
             >
               {texts.retry}
             </button>

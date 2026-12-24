@@ -9,7 +9,7 @@ import { DOWNLOAD_URL } from "@/lib/download";
 import { KEYS_DIALOG_ID } from "@/lib/keys-dialog";
 import { LOCALES, type Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
-import { HEADER_LINK, KEY, MENU_ITEM } from "@/lib/styles";
+import { HEADER_LINK } from "@/lib/styles";
 
 /** Identifier of the menu for its button. */
 const MENU_ID = "app-menu";
@@ -34,25 +34,25 @@ export function AppMenu({ locale }: { locale: Locale }) {
       <div
         id={MENU_ID}
         popover="auto"
-        className="absolute inset-auto top-[calc(4.25rem+env(safe-area-inset-top))] right-[max(var(--spacing-gutter),calc((100%-var(--container-page))/2+var(--spacing-gutter)))] w-max min-w-48 rounded-panel border border-line bg-background p-1.5 text-sm text-foreground shadow-lg"
+        className="ui-menu absolute inset-auto top-[calc(4.25rem+env(safe-area-inset-top))] right-[max(var(--spacing-gutter),calc((100%-var(--container-page))/2+var(--spacing-gutter)))] w-max min-w-48"
       >
-        <a href={DOWNLOAD_URL} className={`sm:hidden ${MENU_ITEM}`}>
+        <a href={DOWNLOAD_URL} className="ui-menu-item sm:hidden">
           {download}
         </a>
         <InstallItem label={install.title} />
-        <a href={DOCS_URLS[locale]} target="_blank" className={MENU_ITEM}>
+        <a href={DOCS_URLS[locale]} target="_blank" className="ui-menu-item">
           {docs}
         </a>
-        <a href={LOCALES[locale]} target="_blank" className={MENU_ITEM}>
+        <a href={LOCALES[locale]} target="_blank" className="ui-menu-item">
           {texts.about}
         </a>
         <button
           type="button"
           {...SHOW_KEYS}
-          className={`flex justify-between gap-4 pointer-coarse:hidden ${MENU_ITEM}`}
+          className="ui-menu-item justify-between pointer-coarse:hidden"
         >
           {texts.keys}
-          <kbd className={KEY}>?</kbd>
+          <kbd className="ui-key">?</kbd>
         </button>
         <div className="mt-1.5 border-t border-line px-3 pt-3 pb-1.5">
           <LanguageButtons current={locale} label={languages} />

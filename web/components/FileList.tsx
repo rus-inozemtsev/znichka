@@ -1,7 +1,6 @@
 import { FileRow } from "@/components/FileRow";
 import { formatSize } from "@/lib/files";
 import type { Locale } from "@/lib/locales";
-import { QUIET_BUTTON } from "@/lib/styles";
 
 /** Properties of the list. */
 interface FileListProps {
@@ -33,7 +32,7 @@ export function FileList({
             type="button"
             aria-label={`${removeLabel}: ${file.name}`}
             onClick={() => onRemove(file)}
-            className={`text-muted ${QUIET_BUTTON}`}
+            className="ui-button ui-button-quiet"
           >
             {removeLabel}
           </button>

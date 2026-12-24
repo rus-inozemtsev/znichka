@@ -2,7 +2,6 @@
  * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog
  */
 import type { ReactNode } from "react";
-import { ACTION_BUTTON } from "@/lib/styles";
 
 /** Properties of the window. */
 interface DialogProps {
@@ -27,12 +26,12 @@ export function Dialog({
     <dialog
       id={id}
       aria-label={title}
-      className={`m-auto w-[calc(100%-2rem)] ${isWide ? "max-w-dialog-wide" : "max-w-dialog"} rounded-panel bg-background p-6 text-sm text-foreground shadow-xl backdrop:bg-foreground/30`}
+      className={isWide ? "ui-dialog ui-dialog-wide" : "ui-dialog"}
     >
-      <h2 className="text-lg">{title}</h2>
-      <div className="mt-4 mb-7">{children}</div>
-      <form method="dialog">
-        <button type="submit" className={ACTION_BUTTON}>
+      <h2 className="ui-dialog-title">{title}</h2>
+      {children}
+      <form method="dialog" className="ui-dialog-buttons">
+        <button type="submit" className="ui-button ui-button-primary">
           {closeLabel}
         </button>
       </form>

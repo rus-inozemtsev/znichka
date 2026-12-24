@@ -8,7 +8,7 @@ import { FileList } from "@/components/FileList";
 import { Shortcut } from "@/components/Shortcut";
 import type { Locale } from "@/lib/locales";
 import type { ComposerMessages } from "@/lib/messages";
-import { ACTION_BUTTON, PANEL, PANEL_BAR } from "@/lib/styles";
+import { PANEL, PANEL_BAR } from "@/lib/styles";
 
 /** Largest length of a note, in characters. */
 const MAX_LENGTH = 10_000;
@@ -83,7 +83,7 @@ export function NoteForm(props: NoteFormProps) {
           <button
             type="submit"
             disabled={props.isDisabled}
-            className={`ml-auto ${ACTION_BUTTON}`}
+            className="ui-button ui-button-primary ml-auto"
           >
             {texts.create}
             <Shortcut keys="⌘↩" />

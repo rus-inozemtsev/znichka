@@ -2,16 +2,15 @@ import { Dialog } from "@/components/Dialog";
 import { KeyName } from "@/components/KeyName";
 import { KEYS_DIALOG_ID } from "@/lib/keys-dialog";
 import type { ComposerMessages } from "@/lib/messages";
-import { KEY } from "@/lib/styles";
 
 /** Window with the keys of the form. */
 export function KeysDialog({ texts }: { texts: ComposerMessages }) {
   const rows: [string[], string][] = [
+    [["N", "⌃⌥N"], texts.another],
     [["⌘↩"], texts.create],
     [["⌘O"], texts.attachFiles],
-    [["N", "⌃⌥N"], texts.another],
-    [["?", "⌘/"], texts.keys],
     [["Esc"], texts.close],
+    [["?", "⌘/"], texts.keys],
   ];
 
   return (
@@ -21,12 +20,12 @@ export function KeysDialog({ texts }: { texts: ComposerMessages }) {
       closeLabel={texts.close}
       isWide
     >
-      <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-6 gap-y-3">
+      <dl className="ui-keys">
         {rows.map(([keys, action]) => (
-          <div key={action} className="contents">
-            <dt className="flex gap-1.5">
+          <div key={action}>
+            <dt>
               {keys.map((key) => (
-                <kbd key={key} className={KEY}>
+                <kbd key={key} className="ui-key">
                   <KeyName keys={key} />
                 </kbd>
               ))}

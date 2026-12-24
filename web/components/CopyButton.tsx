@@ -3,7 +3,6 @@
  */
 import { useState } from "react";
 import type { Messages } from "@/lib/messages";
-import { ACTION_BUTTON, QUIET_BUTTON } from "@/lib/styles";
 
 /** Properties of the copy button. */
 interface CopyButtonProps {
@@ -43,7 +42,7 @@ export function CopyButton({
         type="button"
         autoFocus={hasFocus}
         onClick={copy}
-        className={isPrimary ? ACTION_BUTTON : QUIET_BUTTON}
+        className={`ui-button ${isPrimary ? "ui-button-primary" : "ui-button-quiet"}`}
       >
         {isCopied ? `✓ ${texts.copied}` : label}
       </button>

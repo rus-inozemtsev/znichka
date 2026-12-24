@@ -4,7 +4,6 @@
 "use client";
 
 import { COOKIE_NOTICE_CLOSED, COOKIE_NOTICE_KEY } from "@/lib/document-marks";
-import { PRIMARY_BUTTON } from "@/lib/styles";
 
 /**
  * Hides the cookie notice.
@@ -20,7 +19,11 @@ function closeNotice() {
 /** Button that closes the cookie notice. */
 export function CloseCookieNotice({ label }: { label: string }) {
   return (
-    <button type="button" onClick={closeNotice} className={PRIMARY_BUTTON}>
+    <button
+      type="button"
+      onClick={closeNotice}
+      className="ui-button ui-button-primary ui-page-size"
+    >
       {label}
     </button>
   );

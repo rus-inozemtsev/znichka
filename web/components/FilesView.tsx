@@ -8,7 +8,7 @@ import type { NoteFile } from "@/lib/crypto";
 import { formatSize, saveArchive, saveFile } from "@/lib/files";
 import type { Locale } from "@/lib/locales";
 import type { ReaderMessages } from "@/lib/messages";
-import { PANEL, PANEL_BAR, ACTION_BUTTON, QUIET_BUTTON } from "@/lib/styles";
+import { PANEL, PANEL_BAR } from "@/lib/styles";
 import { useLeaveWarning } from "@/lib/use-leave-warning";
 
 /** Properties of the files. */
@@ -57,7 +57,7 @@ export function FilesView({ files, locale, texts }: FilesViewProps) {
                 type="button"
                 aria-label={`${texts.save}: ${file.name}`}
                 onClick={() => saveOne(file)}
-                className={QUIET_BUTTON}
+                className="ui-button ui-button-quiet"
               >
                 {texts.save}
               </button>
@@ -70,7 +70,7 @@ export function FilesView({ files, locale, texts }: FilesViewProps) {
           type="button"
           autoFocus
           onClick={saveAll}
-          className={ACTION_BUTTON}
+          className="ui-button ui-button-primary"
         >
           {isSingle ? texts.saveFile : texts.saveAll}
         </button>

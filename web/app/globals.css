@@ -40,6 +40,13 @@
   .on-ground {
     --foreground: var(--brand-ground-text);
     --muted: var(--brand-ground-muted);
+    --brand: var(--brand-ground-text);
+    --brand-hover: color-mix(
+      in oklab,
+      var(--brand-ground-text) 80%,
+      transparent
+    );
+    --brand-on: var(--brand-ground);
     --brand-text: var(--brand-ground-mark);
 
     color: var(--foreground);

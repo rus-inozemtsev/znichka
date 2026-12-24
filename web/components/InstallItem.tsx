@@ -11,7 +11,6 @@ import {
   installDialogId,
   type Safari,
 } from "@/lib/install";
-import { MENU_ITEM } from "@/lib/styles";
 
 /**
  * Menu item that installs the application.
@@ -56,7 +55,7 @@ export function InstallItem({ label }: { label: string }) {
   };
 
   return (
-    <button type="button" onClick={install} className={MENU_ITEM}>
+    <button type="button" onClick={install} className="ui-menu-item">
       {label}
     </button>
   );

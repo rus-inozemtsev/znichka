@@ -10,7 +10,7 @@ import { appLink } from "@/lib/app-links";
 import { DOWNLOAD_URL } from "@/lib/download";
 import type { Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
-import { BRAND_BUTTON, BRAND_LINK } from "@/lib/styles";
+import { BRAND_LINK } from "@/lib/styles";
 
 /** Number of the advantages before the main one. */
 const LEADING_COUNT = 5;
@@ -33,7 +33,10 @@ export function Landing({ locale }: { locale: Locale }) {
             </h1>
             <p className="mt-4 max-w-xl text-xl text-muted">{texts.lead}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a href={appLink(locale)} className={BRAND_BUTTON}>
+              <a
+                href={appLink(locale)}
+                className="ui-button ui-button-brand ui-page-size"
+              >
                 {texts.start}
               </a>
               <a
