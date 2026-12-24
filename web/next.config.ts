@@ -53,6 +53,7 @@ const nextConfig: NextConfig = {
     { source: "/en", destination: "/", permanent: true },
     { source: "/en/:path+", destination: "/:path+", permanent: true },
     { source: "/about", destination: "/", permanent: true },
+    { source: "/app/start", destination: "/app", permanent: true },
     {
       source: "/:locale(be|ru)/about",
       destination: "/:locale",

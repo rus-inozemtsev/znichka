@@ -22,9 +22,9 @@ export const privacyEn: LegalDocument = {
           send this part to the server.
         </li>
         <li>
-          We store the encrypted text and files, the identifier of the note, the
-          identifier of the sender’s account and the expiry time. We can see the
-          size of a note and whether it has files, but not what is inside.
+          We store the encrypted text and files, the identifier of the note and
+          the expiry time. We can see the size of a note and whether it has
+          files, but not what is inside.
         </li>
         <li>
           <strong>Anyone who has the full link can open the note</strong>, but
@@ -40,55 +40,33 @@ export const privacyEn: LegalDocument = {
           be opened, and a regular cleanup deletes them.
         </li>
         <li>
-          The record of a note has no name, email or IP address of the
-          recipient.
+          You do not need an account. The record of a note has no names, emails
+          or IP addresses of the sender and the recipient.
         </li>
       </ul>
       <p>We cannot restore a deleted note or a lost link.</p>
-      <h2>Account</h2>
+      <h2>Protection from abuse</h2>
       <p>
-        The recipient does not need an account. The sender signs in with a
-        plotno account, which is stored by{" "}
-        <a href="https://auth.plotno.by">auth.plotno.by</a>.
+        To limit the number and the size of notes, the server counts them by the
+        IP address of the sender. The address and the counter are only in
+        memory, never in the database, are not linked to the notes and are
+        erased once a day.
       </p>
-      <ul>
-        <li>
-          It keeps your name, your email address and a hash of your password
-          instead of the password itself. For each sign-in it also keeps the IP
-          address and the browser details.
-        </li>
-        <li>
-          Resend delivers the emails with which you confirm the address and
-          reset the password.
-        </li>
-        <li>
-          Znichka receives your name and email address to show them on the page.
-          In its own database it stores only the identifier of your account next
-          to your undelivered notes.
-        </li>
-      </ul>
       <h2>Mac app</h2>
       <ul>
-        <li>
-          The app connects to znichka.plotno.by, auth.plotno.by and GitHub.
-        </li>
+        <li>The app connects to znichka.plotno.by and GitHub.</li>
         <li>
           At launch and at regular intervals it asks GitHub whether there is a
           new version, and downloads it from there if you agree. GitHub receives
           your IP address.
-        </li>
-        <li>
-          It keeps the sign-in key in the macOS keychain and removes it when you
-          sign out.
         </li>
         <li>It puts the link to a new note on your clipboard.</li>
       </ul>
       <h2>Cookies and browser storage</h2>
       <ul>
         <li>
-          When you sign in, auth.plotno.by sets a cookie that works on all
-          plotno.by sites and keeps you signed in. We do not set cookies for ads
-          or analytics.
+          A cookie remembers the language you chose and works on all plotno.by
+          sites. We do not set cookies for ads or analytics.
         </li>
         <li>
           The local storage of your browser remembers that you have closed the
@@ -121,7 +99,7 @@ export const privacyEn: LegalDocument = {
       </ul>
       <h2>Contact</h2>
       <p>
-        To ask a question or to delete your account, write to us through{" "}
+        To ask a question, write to us through{" "}
         <a href="https://github.com/rus-inozemtsev/znichka/issues">
           GitHub issues
         </a>

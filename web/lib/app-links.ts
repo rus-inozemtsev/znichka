@@ -7,8 +7,3 @@ export const APP_PATH = "/app";
 export function appLink(locale: Locale): string {
   return `${APP_PATH}?lang=${locale}`;
 }
-
-/** Returns the link that opens the application or the registration from a page in one language. */
-export function startLink(locale: Locale): string {
-  return `${APP_PATH}/start?lang=${locale}`;
-}

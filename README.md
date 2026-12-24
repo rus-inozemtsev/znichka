@@ -24,18 +24,18 @@ The encryption code comes from the website, so the sender and the recipient have
 
 ## Services
 
-| Service       | Folder | Purpose                                                                 | Knows only                                                  |
-| ------------- | ------ | ----------------------------------------------------------------------- | ----------------------------------------------------------- |
-| `znichka-web` | `web`  | Next.js pages: landing, new note, reading. Forwards `/api/*` to the API | `ZNICHKA_API_URL`, `AUTH_URL`, `PUBLIC_URL`                 |
-| `znichka-api` | `api`  | Elysia. Stores encrypted notes, applies migrations on startup           | `DATABASE_URL`, `AUTH_API_URL`, `AUTH_ISSUER`, `PUBLIC_URL` |
-| `znichka-pg`  | none   | Postgres. Only the API connects to it                                   | nothing                                                     |
+| Service       | Folder | Purpose                                                                 | Knows only                      |
+| ------------- | ------ | ----------------------------------------------------------------------- | ------------------------------- |
+| `znichka-web` | `web`  | Next.js pages: landing, new note, reading. Forwards `/api/*` to the API | `ZNICHKA_API_URL`, `PUBLIC_URL`|
+| `znichka-api` | `api`  | Elysia. Stores encrypted notes, applies migrations on startup           | `DATABASE_URL`, `PUBLIC_URL`    |
+| `znichka-pg`  | none   | Postgres. Only the API connects to it                                   | nothing                         |
 
 Only `znichka-web` has a public domain. The services share no files, so each of them can move to another server: run it there and change the address in the variable.
 
 ## Addresses
 
-- `/`, `/be`, `/ru` and the legal pages are rendered during the build and look the same for everybody. A mark in the storage of the browser replaces "Get started" with "Open".
-- `/app` is the form of a new note for signed-in users. Its address has no language. The language comes from the account, then from the cookie `language` of `*.plotno.by`, then from the browser.
+- `/`, `/be`, `/ru` and the legal pages are rendered during the build and look the same for everybody.
+- `/app` is the form of a new note. Its address has no language. The language comes from the cookie `language` of `*.plotno.by`, then from the browser.
 - The build of `web` also needs `PUBLIC_URL` for the addresses in these static pages.
 - Links of the landing page add `lang`, and `web/proxy.ts` moves it to the cookie.
 - `/n` opens a note.
@@ -44,29 +44,25 @@ Only `znichka-web` has a public domain. The services share no files, so each of 
 
 `/app` can be installed on phones and computers. `web/app/manifest.ts` describes it, and `web/pwa/sw.js` is the service worker, which controls only `/app`.
 
-- Without a connection the service worker opens `/app/offline/<language>`: the same form without user data. The link is created when the connection is back.
+- Without a connection the service worker opens `/app/offline/<language>`: the same form. The link is created when the connection is back.
 - The cache holds only these forms, the build files and the chosen language. The page of a note, its key, its text and the answers of the API are never cached.
 - Every build has a new version of the service worker. Open pages show a button that switches to it.
 
-## Sign-in
+## Limits
 
-A sender needs an account of [plotno-auth](https://github.com/rus-inozemtsev/plotno-auth), a recipient does not.
+Nobody needs an account. `api/src/sender-limits.ts` limits the number of notes and the size of files from one address during a day. It takes the address from the `CF-Connecting-IP` header of Cloudflare and counts an IPv6 network as one address. The counters exist only in the memory of the API: they are not in the database, are not linked to notes and disappear after a day or a restart.
 
-- The website uses the session cookie of `*.plotno.by`. The API checks it with a request to the auth API.
-- Applications send an access token in the `Authorization: Bearer` header. The API checks its signature with the public keys of the auth API.
+`api/src/routes/notes.ts` also limits the size of all stored files. This limit still works if somebody reaches the server around Cloudflare with a false header.
 
 ## API
 
-| Request                        | Sign-in | Action                                                                                                                  |
-| ------------------------------ | ------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `GET /api/me`                  | yes     | Name, email and language of the user |
-| `PATCH /api/me` | yes | Saves `language` in the account: `en`, `be` or `ru` |
-| `POST /api/sign-out`           | yes     | Ends the session on all sites of `*.plotno.by`                                                                          |
-| `POST /api/notes`              | yes     | Saves a note: `id`, `ciphertext` and an optional `file`, as a form or JSON without a file. Answers 201 with `expiresAt` |
-| `GET /api/notes/:id`           | no      | Answers with `expiresAt` and `hasFile`, or 404 if there is no note                                                      |
-| `POST /api/notes/:id/open`     | no      | Assigns the note to `claim` and answers with `ciphertext` and `hasFile`, or 404                                         |
-| `POST /api/notes/:id/file`     | no      | Answers with the encrypted files of a note opened with `claim`, or 404                                                   |
-| `POST /api/notes/:id/received` | no      | Deletes a note opened with `claim`                                                                                      |
+| Request                        | Action                                                                                                                                           |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `POST /api/notes`              | Saves a note: `id`, `ciphertext` and an optional `file`, as a form or JSON without a file. Answers 201 with `expiresAt`, or 429 above the limits |
+| `GET /api/notes/:id`           | Answers with `expiresAt` and `hasFile`, or 404 if there is no note                                                                               |
+| `POST /api/notes/:id/open`     | Assigns the note to `claim` and answers with `ciphertext` and `hasFile`, or 404                                                                  |
+| `POST /api/notes/:id/file`     | Answers with the encrypted files of a note opened with `claim`, or 404                                                                           |
+| `POST /api/notes/:id/received` | Deletes a note opened with `claim`                                                                                                               |
 
 ## Run locally
 

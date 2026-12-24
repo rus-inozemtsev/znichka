@@ -21,11 +21,7 @@ function required(name: string): string {
 export const env = {
   /** Connection string of the Postgres database. */
   databaseUrl: required("DATABASE_URL"),
-  /** Address at which this service reaches the auth API. */
-  authApiUrl: required("AUTH_API_URL"),
-  /** Issuer of the access tokens. */
-  authIssuer: required("AUTH_ISSUER"),
-  /** Public origin of Znichka. It is the audience of the access tokens. */
+  /** Public origin of Znichka. */
   publicUrl: new URL(required("PUBLIC_URL")).origin,
   /** Port on which the service listens. */
   port: Number(process.env.PORT ?? 3000),

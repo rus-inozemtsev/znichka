@@ -6,7 +6,6 @@
 @import "./plotno.css";
 
 @custom-variant cookie-notice-closed (&:where([data-cookie-notice="closed"] *));
-@custom-variant signed-in (&:where([data-signed-in] *));
 
 @theme {
   --animate-fall: fall 1400ms ease-out backwards;

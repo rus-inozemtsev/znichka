@@ -8,7 +8,8 @@ import { and, eq, gt, isNull, lte, or, sql } from "drizzle-orm";
 import { Elysia, t } from "elysia";
 import { db } from "../db/client";
 import { notes } from "../db/schema";
-import { userPlugin } from "../user";
+import { env } from "../env";
+import { takeNote } from "../sender-limits";
 
 /** Number of days during which a note can be opened. */
 const LIFETIME_DAYS = 7;
@@ -16,11 +17,8 @@ const LIFETIME_DAYS = 7;
 /** Number of minutes that a browser has to receive a note after it was opened. */
 const DELIVERY_MINUTES = 15;
 
-/** Largest number of undelivered notes of one user. */
-const MAX_ACTIVE_NOTES = 200;
-
-/** Largest total size of the files in undelivered notes of one user, in bytes. */
-const MAX_TOTAL_FILE_SIZE = 100 * 1024 * 1024;
+/** Largest total size of the files in all undelivered notes, in bytes. */
+const MAX_TOTAL_FILE_SIZE = 5 * 1024 * 1024 * 1024;
 
 /** Largest length of an encrypted text, in characters. */
 const MAX_CIPHERTEXT_LENGTH = 64 * 1024;
@@ -47,44 +45,47 @@ export async function deleteExpiredNotes(): Promise<void> {
 }
 
 /**
- * Checks whether a user can save one more note.
+ * Checks whether the service can store the files of one more note.
  *
- * - counts the active notes of the user and the size of their files
- * - compares both with the limits
+ * - finds the total size of the files in active notes
+ * - compares it with the limit
  */
-async function hasSpace(userId: string, fileSize: number): Promise<boolean> {
+async function hasSpace(fileSize: number): Promise<boolean> {
   const [used] = await db
     .select({
-      count: sql<number>`count(*)::int`,
-      size: sql<number>`coalesce(sum(octet_length(${notes.file})), 0)::int`,
+      size: sql<string>`coalesce(sum(octet_length(${notes.file})), 0)`,
     })
     .from(notes)
-    .where(and(eq(notes.userId, userId), isActive));
-  return (
-    used !== undefined &&
-    used.count < MAX_ACTIVE_NOTES &&
-    used.size + fileSize <= MAX_TOTAL_FILE_SIZE
-  );
+    .where(isActive);
+  return Number(used?.size) + fileSize <= MAX_TOTAL_FILE_SIZE;
+}
+
+/** Tells whether a browser sent a request from a page of another website. */
+function isForeign(request: Request): boolean {
+  const origin = request.headers.get("origin");
+  return origin !== null && origin !== env.publicUrl;
 }
 
 /** Routes of the notes. */
 export const noteRoutes = new Elysia({ prefix: "/notes" })
-  .use(userPlugin)
   .onAfterHandle(({ set }) => {
     set.headers["cache-control"] = "no-store";
   })
   .post(
     "/",
-    async ({ userId, body, status }) => {
+    async ({ request, body, status }) => {
       const { id, ciphertext, file } = body;
-      if (!(await hasSpace(userId, file?.size ?? 0))) {
+      if (isForeign(request)) {
+        return status(403, { error: "foreign_origin" });
+      }
+      const fileSize = file?.size ?? 0;
+      if (!takeNote(request, fileSize) || !(await hasSpace(fileSize))) {
         return status(429, { error: "too_many_notes" });
       }
       const [note] = await db
         .insert(notes)
         .values({
           id,
-          userId,
           ciphertext,
           file: file && Buffer.from(await file.arrayBuffer()),
           expiresAt: sql`now() + make_interval(days => ${LIFETIME_DAYS}::int)`,
@@ -94,7 +95,6 @@ export const noteRoutes = new Elysia({ prefix: "/notes" })
       return note ? status(201, note) : status(409, { error: "note_exists" });
     },
     {
-      signedIn: true,
       body: t.Object({
         id: tokenSchema,
         ciphertext: t.String({

@@ -8,6 +8,7 @@ import { app } from "./app";
 import { db } from "./db/client";
 import { env } from "./env";
 import { deleteExpiredNotes } from "./routes/notes";
+import { forgetSenders } from "./sender-limits";
 
 /** Cron expression on which Bun.cron invokes the cleanup. */
 const CLEANUP_SCHEDULE = "*/10 * * * *";
@@ -15,6 +16,7 @@ const CLEANUP_SCHEDULE = "*/10 * * * *";
 await migrate(db, { migrationsFolder: "drizzle" });
 
 Bun.cron(CLEANUP_SCHEDULE, async () => {
+  forgetSenders();
   try {
     await deleteExpiredNotes();
   } catch (error) {

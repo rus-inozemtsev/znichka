@@ -44,8 +44,8 @@ export const termsEn: LegalDocument = {
           data without the right to do so.
         </li>
         <li>
-          We may limit the number and the size of notes, delete notes or close
-          an account that breaks these rules.
+          We may limit the number and the size of notes and delete notes that
+          break these rules.
         </li>
         <li>
           Znichka is not a storage. Keep your own copy of what matters to you: a

@@ -6,7 +6,7 @@ import { Features } from "@/components/Features";
 import { Illustration } from "@/components/Illustration";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Scenery } from "@/components/Scenery";
-import { startLink } from "@/lib/app-links";
+import { appLink } from "@/lib/app-links";
 import { DOWNLOAD_URL } from "@/lib/download";
 import type { Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
@@ -33,9 +33,8 @@ export function Landing({ locale }: { locale: Locale }) {
             </h1>
             <p className="mt-4 max-w-xl text-xl text-muted">{texts.lead}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a href={startLink(locale)} className={BRAND_BUTTON}>
-                <span className="signed-in:hidden">{texts.start}</span>
-                <span className="hidden signed-in:inline">{texts.open}</span>
+              <a href={appLink(locale)} className={BRAND_BUTTON}>
+                {texts.start}
               </a>
               <a
                 href={DOWNLOAD_URL}

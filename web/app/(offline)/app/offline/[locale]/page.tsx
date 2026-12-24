@@ -3,10 +3,8 @@
  */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Brand } from "@/components/Brand";
 import { NewNote } from "@/components/NewNote";
-import { PageHeader } from "@/components/PageHeader";
-import { isLocale, LOCALES } from "@/lib/locales";
+import { isLocale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 
 /** Properties of the page. */
@@ -23,20 +21,11 @@ export async function generateMetadata({
     : {};
 }
 
-/** Form of a new note without user data. The service worker opens it when the server is not available. */
+/** Form of a new note. The service worker opens it when the server is not available. */
 export default async function Page({ params }: PageProps) {
   const { locale } = await params;
   if (!isLocale(locale)) {
     notFound();
   }
-  return (
-    <NewNote
-      locale={locale}
-      header={
-        <PageHeader
-          brand={<Brand locale={locale} href={LOCALES[locale]} isNewTab />}
-        />
-      }
-    />
-  );
+  return <NewNote locale={locale} />;
 }

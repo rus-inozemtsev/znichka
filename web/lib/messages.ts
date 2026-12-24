@@ -5,7 +5,6 @@ import type { Locale } from "@/lib/locales";
 /** Texts of the form of a new note. */
 export interface ComposerMessages {
   about: string;
-  account: string;
   another: string;
   attachFiles: string;
   close: string;
@@ -20,12 +19,11 @@ export interface ComposerMessages {
   keys: string;
   link: string;
   linkHint: string;
+  menu: string;
   offline: string;
   placeholder: string;
   ready: string;
   removeFile: string;
-  signedOut: string;
-  signOut: string;
   tooManyNotes: string;
 }
 
@@ -64,8 +62,6 @@ export interface Messages {
   headline: string;
   lead: string;
   start: string;
-  open: string;
-  signIn: string;
   download: string;
   languages: string;
   docs: string;
@@ -90,8 +86,6 @@ export const messages: Record<Locale, Messages> = {
     headline: "Запіска, якая адкрываецца адзін\u00a0раз",
     lead: "Адпраўце пароль ці сакрэт спасылкай. Атрымальнік прачытае запіску, і яна знікне, як знічка.",
     start: "Пачаць",
-    open: "Адкрыць",
-    signIn: "Увайсці",
     download: "Спампаваць для Mac",
     languages: "Мова",
     docs: "Дакументацыя",
@@ -121,8 +115,8 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         illustration: "button",
-        title: "Атрымальніку не патрэбны акаўнт",
-        text: "Дастаткова адкрыць спасылку і націснуць кнопку. Папярэдні прагляд у месенджары запіску не спаліць.",
+        title: "Без рэгістрацыі",
+        text: "Акаўнт не патрэбны ні адпраўніку, ні атрымальніку. Папярэдні прагляд у месенджары запіску не спаліць.",
       },
       {
         illustration: "once",
@@ -146,21 +140,19 @@ export const messages: Record<Locale, Messages> = {
     },
     cookies: {
       title: "Паведамленне пра cookie",
-      text: "Cookie патрэбныя нам толькі для ўваходу ў акаўнт. Для рэкламы і аналітыкі мы іх не ставім. Браўзер таксама запомніць, што вы закрылі гэта паведамленне.",
+      text: "Cookie памятае толькі выбраную мову. Для рэкламы і аналітыкі мы іх не ставім. Браўзер таксама запомніць, што вы закрылі гэта паведамленне.",
       more: "Падрабязней",
       close: "Зразумела",
     },
     install: {
       title: "Усталяваць",
-      phone:
-        "Націсніце «Абагуліць», потым «На экран „Дадому“». Праграма на экране трымае даныя асобна ад Safari, таму ўвайсці трэба будзе яшчэ раз.",
+      phone: "Націсніце «Абагуліць», потым «На экран „Дадому“».",
       mac: "У радку меню абярыце «Файл», потым «Дадаць у Dock».",
       newVersion: "Ёсць новая версія",
       update: "Абнавіць",
     },
     composer: {
       about: "Пра прадукт",
-      account: "Акаўнт",
       another: "Новая запіска",
       attachFiles: "Прыкласці файлы",
       close: "Закрыць",
@@ -176,16 +168,14 @@ export const messages: Record<Locale, Messages> = {
       link: "Спасылка на запіску",
       linkHint:
         "Скапіруйце яе зараз: пазней паказаць спасылку мы не зможам. Самі яе не адкрывайце, інакш запіска знікне.",
+      menu: "Меню",
       offline:
         "Няма сувязі. Тэкст можна пісаць, а спасылку стварыць, калі з’явіцца інтэрнэт.",
       placeholder: "Пароль, код або сакрэт",
       ready: "Спасылка гатовая",
       removeFile: "Прыбраць",
-      signedOut:
-        "Вы выйшлі з акаўнта. Скапіруйце тэкст, абнавіце старонку і ўвайдзіце зноў.",
-      signOut: "Выйсці",
       tooManyNotes:
-        "Занадта шмат непрачытаных запісак або файлаў. Пачакайце, пакуль іх адкрыюць.",
+        "Занадта шмат запісак або файлаў за суткі. Паспрабуйце пазней.",
     },
     reader: {
       title: "Вам запіска",
@@ -228,8 +218,6 @@ export const messages: Record<Locale, Messages> = {
     headline: "Записка, которая открывается один\u00a0раз",
     lead: "Отправьте пароль или секрет ссылкой. Получатель прочитает записку, и она исчезнет, как падающая звезда.",
     start: "Начать",
-    open: "Открыть",
-    signIn: "Войти",
     download: "Скачать для Mac",
     languages: "Язык",
     docs: "Документация",
@@ -259,8 +247,8 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         illustration: "button",
-        title: "Получателю не нужен аккаунт",
-        text: "Достаточно открыть ссылку и нажать кнопку. Предпросмотр в мессенджере записку не сожжёт.",
+        title: "Без регистрации",
+        text: "Аккаунт не нужен ни отправителю, ни получателю. Предпросмотр в мессенджере записку не сожжёт.",
       },
       {
         illustration: "once",
@@ -284,21 +272,19 @@ export const messages: Record<Locale, Messages> = {
     },
     cookies: {
       title: "Сообщение о cookie",
-      text: "Cookie нужны нам только для входа в аккаунт. Для рекламы и аналитики мы их не ставим. Браузер также запомнит, что вы закрыли это сообщение.",
+      text: "Cookie помнит только выбранный язык. Для рекламы и аналитики мы их не ставим. Браузер также запомнит, что вы закрыли это сообщение.",
       more: "Подробнее",
       close: "Понятно",
     },
     install: {
       title: "Установить",
-      phone:
-        "Нажмите «Поделиться», затем «На экран „Домой“». Приложение на экране хранит данные отдельно от Safari, поэтому войти нужно будет ещё раз.",
+      phone: "Нажмите «Поделиться», затем «На экран „Домой“».",
       mac: "В строке меню выберите «Файл», затем «Добавить в Dock».",
       newVersion: "Есть новая версия",
       update: "Обновить",
     },
     composer: {
       about: "О продукте",
-      account: "Аккаунт",
       another: "Новая записка",
       attachFiles: "Приложить файлы",
       close: "Закрыть",
@@ -314,16 +300,14 @@ export const messages: Record<Locale, Messages> = {
       link: "Ссылка на записку",
       linkHint:
         "Скопируйте её сейчас: позже показать ссылку мы не сможем. Сами её не открывайте, иначе записка исчезнет.",
+      menu: "Меню",
       offline:
         "Нет связи. Текст можно писать, а ссылку создать, когда появится интернет.",
       placeholder: "Пароль, код или секрет",
       ready: "Ссылка готова",
       removeFile: "Убрать",
-      signedOut:
-        "Вы вышли из аккаунта. Скопируйте текст, обновите страницу и войдите снова.",
-      signOut: "Выйти",
       tooManyNotes:
-        "Слишком много непрочитанных записок или файлов. Подождите, пока их откроют.",
+        "Слишком много записок или файлов за сутки. Попробуйте позже.",
     },
     reader: {
       title: "Вам записка",
@@ -366,8 +350,6 @@ export const messages: Record<Locale, Messages> = {
     headline: "A note that opens only\u00a0once",
     lead: "Send a password or a secret as a link. The recipient reads the note, and it is gone like a shooting star.",
     start: "Get started",
-    open: "Open",
-    signIn: "Sign in",
     download: "Download for Mac",
     languages: "Language",
     docs: "Docs",
@@ -397,8 +379,8 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         illustration: "button",
-        title: "No account for the recipient",
-        text: "They open the link and press a button. A link preview in a messenger does not use up the note.",
+        title: "No sign-up",
+        text: "Neither you nor the recipient needs an account. A link preview in a messenger does not use up the note.",
       },
       {
         illustration: "once",
@@ -422,21 +404,19 @@ export const messages: Record<Locale, Messages> = {
     },
     cookies: {
       title: "Cookie notice",
-      text: "We only use cookies to keep you signed in, not for ads or analytics. Your browser will also remember that you closed this message.",
+      text: "The only cookie remembers the language you chose. There are none for ads or analytics. Your browser will also remember that you closed this message.",
       more: "Learn more",
       close: "Got it",
     },
     install: {
       title: "Install",
-      phone:
-        "Tap Share, then “Add to Home Screen”. The app on the Home Screen keeps its data apart from Safari, so you will sign in once more.",
+      phone: "Tap Share, then “Add to Home Screen”.",
       mac: "In the menu bar choose “File”, then “Add to Dock”.",
       newVersion: "A new version is available",
       update: "Update",
     },
     composer: {
       about: "About",
-      account: "Account",
       another: "New note",
       attachFiles: "Attach files",
       close: "Close",
@@ -452,16 +432,14 @@ export const messages: Record<Locale, Messages> = {
       link: "Link to the note",
       linkHint:
         "Copy it now: we cannot show the link again. Do not open it yourself, or the note will be gone.",
+      menu: "Menu",
       offline:
         "No connection. You can write the text now and create the link when you are back online.",
       placeholder: "A password, a code or a secret",
       ready: "The link is ready",
       removeFile: "Remove",
-      signedOut:
-        "You are signed out. Copy your text, reload the page and sign in again.",
-      signOut: "Sign out",
       tooManyNotes:
-        "Too many unread notes or files. Wait until they are opened.",
+        "Too many notes or files in one day. Please try again later.",
     },
     reader: {
       title: "A note for you",

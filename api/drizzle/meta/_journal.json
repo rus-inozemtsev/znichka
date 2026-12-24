@@ -15,6 +15,13 @@
       "when": 1798066684049,
       "tag": "0001_files",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798079947001,
+      "tag": "0002_anonymous",
+      "breakpoints": true
     }
   ]
 }
