@@ -45,7 +45,7 @@ const nextConfig: NextConfig = {
     },
     {
       source: "/sw.js",
-      headers: [{ key: "Cache-Control", value: "no-cache" }],
+      headers: [{ key: "Cache-Control", value: "private, no-cache" }],
     },
   ],
   experimental: { proxyClientMaxBodySize: "25mb" },
