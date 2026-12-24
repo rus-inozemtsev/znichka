@@ -94,14 +94,24 @@ export const messages: Record<Locale, Messages> = {
     ornament: "Арнамент «Знічка»: зорка з крыжыкаў, якая падае",
     features: [
       {
-        illustration: "once",
-        title: "Адзін раз",
-        text: "Запіска выдаляецца з сервера ў той момант, калі яе адкрываюць. Калі ніхто не адкрыў, праз тыдзень яна знікне сама.",
+        illustration: "code",
+        title: "Адкрыты код",
+        text: "Код сайта, сервера і праграмы для Mac ляжыць на GitHub пад ліцэнзіяй Apache 2.0. Шыфраванне можна праверыць самім.",
       },
       {
-        illustration: "key",
-        title: "Ключ толькі ў спасылцы",
-        text: "Тэкст і файлы шыфруюцца на вашай прыладзе. На сервер трапляе толькі шыфр, прачытаць яго там нельга.",
+        illustration: "keyboard",
+        title: "Усё з клавіятуры",
+        text: "⌘↩ або Ctrl+Enter стварае спасылку, Enter яе капіюе, ⌘O дадае файлы, N адкрывае новую запіску. Усе клавішы пакажа «?».",
+      },
+      {
+        illustration: "light",
+        title: "Мала важыць",
+        text: "Праграма для Mac займае 8,8 МБ, а спампаваць трэба толькі 4,2 МБ.",
+      },
+      {
+        illustration: "fast",
+        title: "Працуе імгненна",
+        text: "19 МБ файлаў шыфруюцца прыкладна за 0,02 секунды на Mac з чыпам M4.",
       },
       {
         illustration: "button",
@@ -109,19 +119,19 @@ export const messages: Record<Locale, Messages> = {
         text: "Дастаткова адкрыць спасылку і націснуць кнопку. Папярэдні прагляд у месенджары запіску не спаліць.",
       },
       {
-        illustration: "keyboard",
-        title: "Усё з клавіятуры",
-        text: "Мыш не патрэбная: ⌘↩ або Ctrl+Enter стварае спасылку, Enter яе капіюе. У праграме для Mac хопіць аднаго ⌘↩.",
+        illustration: "key",
+        title: "Ключ толькі ў спасылцы",
+        text: "Тэкст і файлы шыфруюцца на вашай прыладзе. На сервер трапляе толькі шыфр, прачытаць яго там нельга.",
+      },
+      {
+        illustration: "once",
+        title: "Адзін раз",
+        text: "Запіска выдаляецца з сервера ў той момант, калі яе адкрываюць. Калі ніхто не адкрыў, праз тыдзень яна знікне сама.",
       },
       {
         illustration: "document",
         title: "З файламі",
         text: "Да 100 файлаў, разам да 20 МБ. Іх можна перацягнуць у запіску, а атрымальнік захавае кожны асобна або ўсе разам.",
-      },
-      {
-        illustration: "code",
-        title: "Адкрыты код",
-        text: "Код сайта і праграмы для Mac адкрыты на GitHub пад ліцэнзіяй Apache 2.0. Шыфраванне можна праверыць самім.",
       },
     ],
     copy: {
@@ -211,14 +221,24 @@ export const messages: Record<Locale, Messages> = {
     ornament: "Орнамент «Знічка»: падающая звезда из крестиков",
     features: [
       {
-        illustration: "once",
-        title: "Один раз",
-        text: "Записка удаляется с сервера в тот момент, когда её открывают. Если никто не открыл, через неделю она исчезнет сама.",
+        illustration: "code",
+        title: "Открытый код",
+        text: "Код сайта, сервера и приложения для Mac лежит на GitHub под лицензией Apache 2.0. Шифрование можно проверить самим.",
       },
       {
-        illustration: "key",
-        title: "Ключ только в ссылке",
-        text: "Текст и файлы шифруются на вашем устройстве. На сервер попадает только шифр, прочитать его там нельзя.",
+        illustration: "keyboard",
+        title: "Всё с клавиатуры",
+        text: "⌘↩ или Ctrl+Enter создаёт ссылку, Enter её копирует, ⌘O прикладывает файлы, N открывает новую записку. Все клавиши покажет «?».",
+      },
+      {
+        illustration: "light",
+        title: "Мало весит",
+        text: "Приложение для Mac занимает 8,8 МБ, а скачать нужно всего 4,2 МБ.",
+      },
+      {
+        illustration: "fast",
+        title: "Работает мгновенно",
+        text: "19 МБ файлов шифруются примерно за 0,02 секунды на Mac с чипом M4.",
       },
       {
         illustration: "button",
@@ -226,19 +246,19 @@ export const messages: Record<Locale, Messages> = {
         text: "Достаточно открыть ссылку и нажать кнопку. Предпросмотр в мессенджере записку не сожжёт.",
       },
       {
-        illustration: "keyboard",
-        title: "Всё с клавиатуры",
-        text: "Мышь не нужна: ⌘↩ или Ctrl+Enter создаёт ссылку, Enter её копирует. В приложении для Mac хватит одного ⌘↩.",
+        illustration: "key",
+        title: "Ключ только в ссылке",
+        text: "Текст и файлы шифруются на вашем устройстве. На сервер попадает только шифр, прочитать его там нельзя.",
+      },
+      {
+        illustration: "once",
+        title: "Один раз",
+        text: "Записка удаляется с сервера в тот момент, когда её открывают. Если никто не открыл, через неделю она исчезнет сама.",
       },
       {
         illustration: "document",
         title: "С файлами",
         text: "До 100 файлов, вместе до 20 МБ. Их можно перетащить в записку, а получатель сохранит каждый отдельно или все сразу.",
-      },
-      {
-        illustration: "code",
-        title: "Открытый код",
-        text: "Код сайта и приложения для Mac открыт на GitHub по лицензии Apache 2.0. Шифрование можно проверить самим.",
       },
     ],
     copy: {
@@ -328,14 +348,24 @@ export const messages: Record<Locale, Messages> = {
     ornament: "The “Znichka” ornament: a shooting star of cross-stitches",
     features: [
       {
-        illustration: "once",
-        title: "Only once",
-        text: "The note is deleted from the server the moment it is opened. If nobody opens it, it disappears by itself in a week.",
+        illustration: "code",
+        title: "Open source",
+        text: "The code of the site, the server and the Mac app is on GitHub under the Apache 2.0 license. You can check the encryption yourself.",
       },
       {
-        illustration: "key",
-        title: "The key is only in the link",
-        text: "The text and the files are encrypted on your device. The server cannot read them.",
+        illustration: "keyboard",
+        title: "Keyboard friendly",
+        text: "⌘↩ or Ctrl+Enter creates the link, Enter copies it, ⌘O attaches files, N starts a new note. Press “?” to see all the keys.",
+      },
+      {
+        illustration: "light",
+        title: "Lightweight",
+        text: "The Mac app takes 8.8 MB, and the download is only 4.2 MB.",
+      },
+      {
+        illustration: "fast",
+        title: "Blazing fast",
+        text: "19 MB of files are encrypted in about 0.02 seconds on a Mac with the M4 chip.",
       },
       {
         illustration: "button",
@@ -343,19 +373,19 @@ export const messages: Record<Locale, Messages> = {
         text: "They open the link and press a button. A link preview in a messenger does not use up the note.",
       },
       {
-        illustration: "keyboard",
-        title: "Keyboard friendly",
-        text: "You do not need a mouse: ⌘↩ or Ctrl+Enter creates the link, Enter copies it. In the Mac app, a single ⌘↩ does both.",
+        illustration: "key",
+        title: "The key is only in the link",
+        text: "The text and the files are encrypted on your device. The server cannot read them.",
+      },
+      {
+        illustration: "once",
+        title: "Only once",
+        text: "The note is deleted from the server the moment it is opened. If nobody opens it, it disappears by itself in a week.",
       },
       {
         illustration: "document",
         title: "With files",
         text: "Up to 100 files, 20 MB in total. Drop them on the note, and the recipient saves them one by one or all at once.",
-      },
-      {
-        illustration: "code",
-        title: "Open source",
-        text: "The code of the site and the Mac app is on GitHub under the Apache 2.0 license. You can check the encryption yourself.",
       },
     ],
     copy: {

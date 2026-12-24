@@ -12,7 +12,7 @@ export function NotFoundPage({ locale }: { locale: Locale }) {
       <SiteHeader locale={locale} />
       <main className="flex flex-1 flex-col items-start gap-6">
         <title>{`${notFound} — Znichka`}</title>
-        <h1 className="text-4xl">{notFound}</h1>
+        <h1 className="text-3xl sm:text-4xl">{notFound}</h1>
         <a href={LOCALES[locale]} className={BRAND_LINK}>
           {home}
         </a>
