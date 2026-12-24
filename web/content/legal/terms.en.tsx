@@ -22,11 +22,10 @@ export const termsEn: LegalDocument = {
           the Mac app
         </a>{" "}
         is open under the{" "}
-        <a href="https://www.apache.org/licenses/LICENSE-2.0">
-          Apache 2.0 license
+        <a href="https://polyformproject.org/licenses/strict/1.0.0">
+          PolyForm Strict 1.0.0 license
         </a>
-        : you may read, change and distribute it if you keep the license and the{" "}
-        <code>NOTICE</code> file with the link to the original source.
+        .
       </p>
       <h2>Your notes</h2>
       <ul>

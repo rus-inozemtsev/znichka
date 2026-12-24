@@ -96,7 +96,7 @@ export const messages: Record<Locale, Messages> = {
       {
         illustration: "code",
         title: "Адкрыты код",
-        text: "Код сайта, сервера і праграмы для Mac ляжыць на GitHub пад ліцэнзіяй Apache 2.0. Шыфраванне можна праверыць самім.",
+        text: "Код сайта, сервера і праграмы для Mac ляжыць на GitHub пад ліцэнзіяй PolyForm Strict 1.0.0. Шыфраванне можна праверыць самім.",
       },
       {
         illustration: "keyboard",
@@ -228,7 +228,7 @@ export const messages: Record<Locale, Messages> = {
       {
         illustration: "code",
         title: "Открытый код",
-        text: "Код сайта, сервера и приложения для Mac лежит на GitHub под лицензией Apache 2.0. Шифрование можно проверить самим.",
+        text: "Код сайта, сервера и приложения для Mac лежит на GitHub под лицензией PolyForm Strict 1.0.0. Шифрование можно проверить самим.",
       },
       {
         illustration: "keyboard",
@@ -360,7 +360,7 @@ export const messages: Record<Locale, Messages> = {
       {
         illustration: "code",
         title: "Open source",
-        text: "The code of the site, the server and the Mac app is on GitHub under the Apache 2.0 license. You can check the encryption yourself.",
+        text: "The code of the site, the server and the Mac app is on GitHub under the PolyForm Strict 1.0.0 license. You can check the encryption yourself.",
       },
       {
         illustration: "keyboard",
