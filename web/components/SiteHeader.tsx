@@ -18,7 +18,10 @@ export function SiteHeader({ locale, paths = LOCALES }: SiteHeaderProps) {
   const { docs, languages } = messages[locale];
   return (
     <PageHeader brand={<Brand locale={locale} href={LOCALES[locale]} />}>
-      <a href={DOCS_URLS[locale]} className={`hidden sm:inline ${BRAND_LINK}`}>
+      <a
+        href={DOCS_URLS[locale]}
+        className={`hidden lowercase sm:inline ${BRAND_LINK}`}
+      >
         {docs}
       </a>
       <LanguageSwitcher current={locale} label={languages} paths={paths} />
