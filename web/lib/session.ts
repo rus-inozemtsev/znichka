@@ -1,7 +1,11 @@
 /**
  * @see https://nextjs.org/docs/app/api-reference/functions/headers
+ * @see https://nextjs.org/docs/app/api-reference/functions/unstable_rethrow
+ * @see https://react.dev/reference/react/cache
  */
 import { headers } from "next/headers";
+import { unstable_rethrow } from "next/navigation";
+import { cache } from "react";
 import { apiUrl } from "@/lib/env";
 import type { Account } from "@/lib/types";
 
@@ -12,7 +16,7 @@ import type { Account } from "@/lib/types";
  * - returns null if the visitor is not signed in
  * - throws an error if the API answers with another error
  */
-export async function getAccount(): Promise<Account | null> {
+export const getAccount = cache(async (): Promise<Account | null> => {
   const cookie = (await headers()).get("cookie");
   if (!cookie) {
     return null;
@@ -28,4 +32,15 @@ export async function getAccount(): Promise<Account | null> {
     throw new Error(`Znichka API answered with status ${response.status}`);
   }
   return response.json();
+});
+
+/** Returns the account of the visitor, or null if the API does not answer. */
+export async function findAccount(): Promise<Account | null> {
+  try {
+    return await getAccount();
+  } catch (error) {
+    unstable_rethrow(error);
+    console.error(error);
+    return null;
+  }
 }

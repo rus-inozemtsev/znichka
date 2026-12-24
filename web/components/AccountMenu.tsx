@@ -8,7 +8,7 @@ import { useEffect, useRef } from "react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ABOUT_PATHS } from "@/lib/about";
 import { DOWNLOAD_URL } from "@/lib/download";
-import type { Locale } from "@/lib/locales";
+import { LOCALES, type Locale, type LocalePaths } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 import { KEY, TEXT_BUTTON } from "@/lib/styles";
 import type { Account } from "@/lib/types";
@@ -22,6 +22,8 @@ interface AccountMenuProps {
   locale: Locale;
   account: Account;
   accountUrl: string;
+  /** Paths of the current page in each language. */
+  paths?: LocalePaths;
   onShowKeys: () => void;
   onSignOut: () => void;
 }
@@ -31,6 +33,7 @@ export function AccountMenu({
   locale,
   account,
   accountUrl,
+  paths = LOCALES,
   onShowKeys,
   onSignOut,
 }: AccountMenuProps) {
@@ -91,7 +94,7 @@ export function AccountMenu({
           <kbd className={KEY}>?</kbd>
         </button>
         <div className="my-1.5 border-y border-line px-3 py-2">
-          <LanguageSwitcher current={locale} label={languages} />
+          <LanguageSwitcher current={locale} label={languages} paths={paths} />
         </div>
         <button type="button" onClick={onSignOut} className={`block ${ITEM}`}>
           {texts.signOut}

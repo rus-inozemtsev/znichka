@@ -9,6 +9,9 @@ const MAIN =
 /** Size of a button on a working screen. */
 const CONTROL = "h-control text-sm pointer-coarse:h-touch";
 
+/** Styles of the main button of the landing page. */
+export const BRAND_BUTTON = `${BUTTON} bg-brand px-4 py-2 text-base font-semibold text-brand-on hover:bg-brand-hover`;
+
 /** Styles of the main button of a page. */
 export const PRIMARY_BUTTON = `${BUTTON} ${MAIN} px-4 py-2 text-base`;
 
@@ -20,13 +23,16 @@ export const QUIET_BUTTON = `${BUTTON} ${CONTROL} px-2.5 font-medium hover:bg-ho
 
 /** Styles that all links share. */
 const LINK =
-  "border-b border-foreground/25 outline-none hover:border-foreground focus-visible:rounded-xs focus-visible:border-foreground focus-visible:ring-3 focus-visible:ring-foreground/30";
+  "border-b border-foreground/25 outline-none focus-visible:rounded-xs focus-visible:border-foreground focus-visible:ring-3 focus-visible:ring-foreground/30";
 
 /** Styles of a link in a text. */
-export const TEXT_BUTTON = `${LINK} text-base`;
+export const TEXT_BUTTON = `${LINK} text-base hover:border-foreground`;
+
+/** Styles of a link of the landing page, of the legal pages and of the "not found" page. */
+export const BRAND_LINK = `${LINK} text-base hover:border-brand-text`;
 
 /** Styles of a small link in the header of a working screen. */
-export const HEADER_LINK = `${LINK} text-sm`;
+export const HEADER_LINK = `${LINK} text-sm hover:border-foreground`;
 
 /** Styles of a panel with the content of a working screen. */
 export const PANEL =

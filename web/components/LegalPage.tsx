@@ -2,17 +2,14 @@
  * @see https://nextjs.org/docs/app/api-reference/functions/not-found
  */
 import { notFound } from "next/navigation";
-import { Brand } from "@/components/Brand";
-import { PageHeader } from "@/components/PageHeader";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { PageFrame } from "@/components/PageFrame";
+import { SiteHeader } from "@/components/SiteHeader";
 import { findLegalDocument, legalPaths } from "@/lib/legal";
-import { LOCALES, type Locale } from "@/lib/locales";
-import { messages } from "@/lib/messages";
+import type { Locale } from "@/lib/locales";
 
-/** Styles of the text of a legal document. */
-const TEXT =
-  "[&_a]:border-b [&_a]:border-foreground/25 [&_a:hover]:border-foreground [&_h2]:mt-10 [&_h2]:text-2xl [&_li]:mt-2 [&_p]:mt-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-6";
+/** Styles of the links in a legal document. */
+const LINKS =
+  "[&_a]:border-b [&_a]:border-foreground/25 [&_a:hover]:border-brand-text";
 
 /**
  * Legal page in one language.
@@ -28,15 +25,9 @@ export function LegalPage({ locale, slug }: { locale: Locale; slug: string }) {
   }
   return (
     <PageFrame locale={locale}>
-      <PageHeader brand={<Brand locale={locale} href={LOCALES[locale]} />}>
-        <LanguageSwitcher
-          current={locale}
-          label={messages[locale].languages}
-          paths={legalPaths(slug)}
-        />
-      </PageHeader>
-      <main className={`w-full max-w-text flex-1 leading-relaxed ${TEXT}`}>
-        <h1 className="text-4xl">{document.title}</h1>
+      <SiteHeader locale={locale} paths={legalPaths(slug)} />
+      <main className={`document w-full max-w-text flex-1 ${LINKS}`}>
+        <h1>{document.title}</h1>
         {document.body}
       </main>
     </PageFrame>

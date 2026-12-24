@@ -145,7 +145,7 @@ export function Reader({ locale }: { locale: Locale }) {
               setStage({ kind: "loading" });
               setStage(await openNote(stage.id, stage.key));
             }}
-            className={`mt-2 ${PRIMARY_BUTTON}`}
+            className={`mt-4 ${PRIMARY_BUTTON}`}
           >
             {texts.open}
           </button>
@@ -155,7 +155,7 @@ export function Reader({ locale }: { locale: Locale }) {
       const hasFiles = stage.files.length > 0;
       return (
         <>
-          <h1 className="text-2xl">{texts.opened}</h1>
+          <h1 className="mb-2 text-2xl">{texts.opened}</h1>
           {stage.text && (
             <div className={`border-line ${PANEL}`}>
               <pre className="min-h-24 px-4 py-3 font-mono wrap-anywhere whitespace-pre-wrap">
@@ -173,7 +173,7 @@ export function Reader({ locale }: { locale: Locale }) {
             </div>
           )}
           {hasFiles && <FilesView files={stage.files} locale={locale} />}
-          <p className="text-sm text-muted">
+          <p className="-mt-1 text-sm text-muted">
             {texts.openedHint} {hasFiles && filesHint(stage.files, texts)}
           </p>
         </>
@@ -187,12 +187,12 @@ export function Reader({ locale }: { locale: Locale }) {
               type="button"
               autoFocus
               onClick={() => window.location.reload()}
-              className={`mt-2 ${PRIMARY_BUTTON}`}
+              className={`mt-4 ${PRIMARY_BUTTON}`}
             >
               {texts.retry}
             </button>
           ) : (
-            <a href={LOCALES[locale]} className={`mt-2 ${TEXT_BUTTON}`}>
+            <a href={LOCALES[locale]} className={`mt-4 ${TEXT_BUTTON}`}>
               {texts.write}
             </a>
           )}

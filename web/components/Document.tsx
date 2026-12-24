@@ -33,6 +33,7 @@ export function Document({
   return (
     <html
       lang={locale}
+      data-product="znichka"
       className={`${commissioner.variable} antialiased`}
       suppressHydrationWarning
     >

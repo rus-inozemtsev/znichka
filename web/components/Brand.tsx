@@ -21,7 +21,7 @@ export function Brand({ locale, href, isNewTab }: BrandProps) {
         target={href && isNewTab ? "_blank" : undefined}
         className="inline-flex items-center gap-2.5 text-xl font-semibold tracking-tight"
       >
-        <Star className="size-8" />
+        <Star className="size-8 text-brand-text" />
         Znichka
       </Mark>
       <StudioLink locale={locale} isNewTab={isNewTab} />

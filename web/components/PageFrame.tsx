@@ -7,7 +7,7 @@ export function PageFrame({
   ...footer
 }: FooterProps & { children: ReactNode }) {
   return (
-    <div className="mx-auto flex min-h-svh w-full max-w-page flex-col gap-10 px-gutter py-6 sm:gap-16">
+    <div className="mx-auto flex min-h-svh w-full max-w-page flex-col gap-16 px-gutter py-6">
       {children}
       <Footer {...footer} />
     </div>

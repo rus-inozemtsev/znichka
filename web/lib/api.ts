@@ -58,3 +58,9 @@ export async function sendForBytes(
 ): Promise<ArrayBuffer> {
   return (await request(method, path, body)).arrayBuffer();
 }
+
+/** Signs the visitor out and loads the page again. */
+export async function signOut(): Promise<void> {
+  await send("POST", "/api/sign-out");
+  window.location.reload();
+}

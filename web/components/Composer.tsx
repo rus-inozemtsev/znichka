@@ -22,7 +22,7 @@ import { FileButton } from "@/components/FileButton";
 import { FileList } from "@/components/FileList";
 import { KeysDialog } from "@/components/KeysDialog";
 import { Shortcut } from "@/components/Shortcut";
-import { ApiError, send } from "@/lib/api";
+import { ApiError, send, signOut } from "@/lib/api";
 import { sealNote } from "@/lib/crypto";
 import { canAttach, hasFolder } from "@/lib/files";
 import { DOWNLOAD_URL } from "@/lib/download";
@@ -180,12 +180,6 @@ export function Composer({ locale, account, accountUrl }: ComposerProps) {
     return () => window.removeEventListener("beforeunload", ask);
   }, [isEmpty]);
 
-  const signOut = () =>
-    run(async () => {
-      await send("POST", "/api/sign-out");
-      window.location.reload();
-    });
-
   return (
     <>
       <PageHeader
@@ -199,7 +193,7 @@ export function Composer({ locale, account, accountUrl }: ComposerProps) {
           account={account}
           accountUrl={accountUrl}
           onShowKeys={() => setHasKeys(true)}
-          onSignOut={signOut}
+          onSignOut={() => run(signOut)}
         />
       </PageHeader>
       {isDragging && (
@@ -210,7 +204,7 @@ export function Composer({ locale, account, accountUrl }: ComposerProps) {
       <main className="mx-auto flex w-full max-w-text flex-1 flex-col gap-4">
         {link ? (
           <>
-            <h1 className="text-2xl">{texts.ready}</h1>
+            <h1 className="mb-2 text-2xl">{texts.ready}</h1>
             <div className={`border-line ${PANEL}`}>
               <input
                 readOnly
@@ -230,7 +224,7 @@ export function Composer({ locale, account, accountUrl }: ComposerProps) {
                 </button>
               </div>
             </div>
-            <p className="text-sm text-muted">{texts.linkHint}</p>
+            <p className="-mt-1 text-sm text-muted">{texts.linkHint}</p>
           </>
         ) : (
           <form
@@ -244,7 +238,7 @@ export function Composer({ locale, account, accountUrl }: ComposerProps) {
             }}
             className="flex flex-col gap-4"
           >
-            <h1 className="text-2xl">
+            <h1 className="mb-2 text-2xl">
               <label htmlFor="note">{texts.heading}</label>
             </h1>
             <div
@@ -283,7 +277,7 @@ export function Composer({ locale, account, accountUrl }: ComposerProps) {
                 </button>
               </div>
             </div>
-            <p id="note-hint" className="text-sm text-muted">
+            <p id="note-hint" className="-mt-1 text-sm text-muted">
               {texts.hint}
             </p>
           </form>

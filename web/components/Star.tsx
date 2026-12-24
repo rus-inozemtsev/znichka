@@ -37,7 +37,7 @@ export function Star({ className, label, isAnimated }: StarProps) {
   return (
     <svg
       viewBox={`-0.7 -0.7 ${last + 1.4} ${last + 1.4}`}
-      className={`fill-none stroke-mark ${className}`}
+      className={`fill-none stroke-current ${className}`}
       strokeWidth={0.29}
       strokeLinecap="round"
       role={label ? "img" : undefined}

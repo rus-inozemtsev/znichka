@@ -37,7 +37,7 @@ export function Footer({ locale, isNewTab }: FooterProps) {
   const target = isNewTab ? "_blank" : undefined;
   const links = [...legalLinks(locale), { title: "GitHub", path: GITHUB_URL }];
   return (
-    <footer className="flex flex-col gap-3 text-base text-muted lg:flex-row lg:items-baseline lg:gap-5">
+    <footer className="flex flex-col gap-6 text-base text-muted lg:flex-row lg:items-baseline lg:gap-5">
       <p className="lg:mr-auto">
         <a href={LOCALES[locale]} target={target} className={LINK}>
           {messages[locale].title}
