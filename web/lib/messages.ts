@@ -1,3 +1,4 @@
+import type { IllustrationName } from "@/lib/illustrations";
 import type { Locale } from "@/lib/locales";
 
 /** Texts of the form of a new note. */
@@ -67,7 +68,7 @@ export interface Messages {
   notFound: string;
   home: string;
   ornament: string;
-  features: { title: string; text: string }[];
+  features: { illustration: IllustrationName; title: string; text: string }[];
   copy: { copied: string; failed: string };
   cookies: { title: string; text: string; more: string; close: string };
   composer: ComposerMessages;
@@ -88,29 +89,35 @@ export const messages: Record<Locale, Messages> = {
     languages: "Мова",
     notFound: "Старонка не знойдзена",
     home: "На галоўную",
-    ornament: "Арнамент «Знічка»: зорка з чырвоных крыжыкаў, якая падае",
+    ornament: "Арнамент «Знічка»: зорка з крыжыкаў, якая падае",
     features: [
       {
+        illustration: "once",
         title: "Адзін раз",
         text: "Запіска выдаляецца з сервера ў той момант, калі яе адкрываюць. Калі ніхто не адкрыў, праз тыдзень яна знікне сама.",
       },
       {
+        illustration: "key",
         title: "Ключ толькі ў спасылцы",
         text: "Тэкст і файлы шыфруюцца на вашай прыладзе. На сервер трапляе толькі шыфр, прачытаць яго там нельга.",
       },
       {
+        illustration: "button",
         title: "Атрымальніку не патрэбны акаўнт",
         text: "Дастаткова адкрыць спасылку і націснуць кнопку. Папярэдні прагляд у месенджары запіску не спаліць.",
       },
       {
+        illustration: "keyboard",
         title: "Усё з клавіятуры",
         text: "Мыш не патрэбная: ⌘↩ або Ctrl+Enter стварае спасылку, Enter яе капіюе. У праграме для Mac хопіць аднаго ⌘↩.",
       },
       {
+        illustration: "document",
         title: "З файламі",
         text: "Да 100 файлаў, разам да 20 МБ. Іх можна перацягнуць у запіску, а атрымальнік захавае кожны асобна або ўсе разам.",
       },
       {
+        illustration: "code",
         title: "Адкрыты код",
         text: "Код сайта і праграмы для Mac адкрыты на GitHub пад ліцэнзіяй Apache 2.0. Шыфраванне можна праверыць самім.",
       },
@@ -198,29 +205,35 @@ export const messages: Record<Locale, Messages> = {
     languages: "Язык",
     notFound: "Страница не найдена",
     home: "На главную",
-    ornament: "Орнамент «Знічка»: падающая звезда из красных крестиков",
+    ornament: "Орнамент «Знічка»: падающая звезда из крестиков",
     features: [
       {
+        illustration: "once",
         title: "Один раз",
         text: "Записка удаляется с сервера в тот момент, когда её открывают. Если никто не открыл, через неделю она исчезнет сама.",
       },
       {
+        illustration: "key",
         title: "Ключ только в ссылке",
         text: "Текст и файлы шифруются на вашем устройстве. На сервер попадает только шифр, прочитать его там нельзя.",
       },
       {
+        illustration: "button",
         title: "Получателю не нужен аккаунт",
         text: "Достаточно открыть ссылку и нажать кнопку. Предпросмотр в мессенджере записку не сожжёт.",
       },
       {
+        illustration: "keyboard",
         title: "Всё с клавиатуры",
         text: "Мышь не нужна: ⌘↩ или Ctrl+Enter создаёт ссылку, Enter её копирует. В приложении для Mac хватит одного ⌘↩.",
       },
       {
+        illustration: "document",
         title: "С файлами",
         text: "До 100 файлов, вместе до 20 МБ. Их можно перетащить в записку, а получатель сохранит каждый отдельно или все сразу.",
       },
       {
+        illustration: "code",
         title: "Открытый код",
         text: "Код сайта и приложения для Mac открыт на GitHub по лицензии Apache 2.0. Шифрование можно проверить самим.",
       },
@@ -308,29 +321,35 @@ export const messages: Record<Locale, Messages> = {
     languages: "Language",
     notFound: "Page not found",
     home: "Go to the home page",
-    ornament: "The “Znichka” ornament: a shooting star of red cross-stitches",
+    ornament: "The “Znichka” ornament: a shooting star of cross-stitches",
     features: [
       {
+        illustration: "once",
         title: "Only once",
         text: "The note is deleted from the server the moment it is opened. If nobody opens it, it disappears by itself in a week.",
       },
       {
+        illustration: "key",
         title: "The key is only in the link",
         text: "The text and the files are encrypted on your device. The server cannot read them.",
       },
       {
+        illustration: "button",
         title: "No account for the recipient",
         text: "They open the link and press a button. A link preview in a messenger does not use up the note.",
       },
       {
+        illustration: "keyboard",
         title: "Keyboard friendly",
         text: "You do not need a mouse: ⌘↩ or Ctrl+Enter creates the link, Enter copies it. In the Mac app, a single ⌘↩ does both.",
       },
       {
+        illustration: "document",
         title: "With files",
         text: "Up to 100 files, 20 MB in total. Drop them on the note, and the recipient saves them one by one or all at once.",
       },
       {
+        illustration: "code",
         title: "Open source",
         text: "The code of the site and the Mac app is on GitHub under the Apache 2.0 license. You can check the encryption yourself.",
       },
