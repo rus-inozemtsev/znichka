@@ -24,6 +24,10 @@ export const termsEn: LegalDocument = {
         is open under the{" "}
         <a href="https://polyformproject.org/licenses/strict/1.0.0">
           PolyForm Strict 1.0.0 license
+        </a>{" "}
+        with{" "}
+        <a href="https://github.com/rus-inozemtsev/znichka/blob/main/ADDITIONAL-PERMISSIONS.md">
+          additional permissions
         </a>
         .
       </p>

@@ -99,6 +99,6 @@ Compose `znichka` in Dokploy, project plotno.by, branch `main`. The variables ar
 
 ## License
 
-[PolyForm Strict License 1.0.0](LICENSE).
+[PolyForm Strict License 1.0.0](LICENSE) with [additional permissions](ADDITIONAL-PERMISSIONS.md).
 
 The interface uses the [Commissioner](https://github.com/kosbarts/Commissioner) font under the SIL Open Font License, see `web/fonts/OFL.txt`.
