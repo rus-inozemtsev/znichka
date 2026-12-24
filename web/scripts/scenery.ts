@@ -111,7 +111,7 @@ const LAND: Layer[] = [
     edge: (x) => 19 + 2.4 * wave(x, 1, 3.4) + 1.2 * wave(x, 4, 0.5),
   },
   {
-    color: "amber-950",
+    color: "stone-800",
     edge: (x) => 25 + 2.6 * wave(x, 1, 0.6) + 1.2 * wave(x, 3, 2),
   },
   {
