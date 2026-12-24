@@ -53,7 +53,7 @@ export function NightSky({ label }: { label: string }) {
       height={HEIGHT}
       role="img"
       aria-label={label}
-      className="pointer-events-none absolute bottom-0 left-[calc(4rem-104*6px)] sm:left-[calc(60%-104*6px)] h-auto w-[calc(180*6px)] max-w-none overflow-visible fill-none lg:top-22 lg:bottom-auto lg:left-[calc(50%+6rem)] lg:w-360 lg:-translate-x-1/2"
+      className="absolute bottom-[calc(26*var(--cell))] left-[calc(4rem-104*var(--cell))] h-auto w-[calc(180*var(--cell))] max-w-none overflow-visible fill-none sm:left-[calc(60%-104*var(--cell))] lg:left-[calc(50%+6rem)] lg:-translate-x-1/2"
       strokeWidth={0.29}
       strokeLinecap="round"
     >

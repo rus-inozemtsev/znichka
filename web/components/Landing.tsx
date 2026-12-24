@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Features } from "@/components/Features";
 import { Illustration } from "@/components/Illustration";
 import { SiteHeader } from "@/components/SiteHeader";
-import { NightSky } from "@/components/NightSky";
+import { Scenery } from "@/components/Scenery";
 import { ABOUT_PATHS } from "@/lib/about";
 import { DOWNLOAD_URL } from "@/lib/download";
 import { authPageUrl } from "@/lib/env";
@@ -38,10 +38,10 @@ export function Landing({ locale, isSignedIn }: LandingProps) {
           paths={isSignedIn ? ABOUT_PATHS : LOCALES}
         />
       </div>
-      <main className="flex-1">
+      <main className="flex-1 [--cell:5px] sm:[--cell:6px] lg:[--cell:8px]">
         <section className="on-ground relative overflow-hidden bg-brand-ground">
-          <NightSky label={texts.ornament} />
-          <div className="relative mx-auto flex w-full max-w-page flex-col items-start px-gutter pt-32 pb-[calc(40px+66*6px)] lg:min-h-160 lg:pt-36 lg:pb-32">
+          <Scenery label={texts.ornament} />
+          <div className="relative mx-auto flex w-full max-w-page flex-col items-start px-gutter pt-32 pb-[calc(78*var(--cell))] lg:h-214 lg:pt-36 lg:pb-0">
             <h1 className="max-w-xl text-4xl leading-tight text-balance sm:text-5xl sm:leading-tight">
               {texts.headline}
             </h1>
@@ -59,7 +59,7 @@ export function Landing({ locale, isSignedIn }: LandingProps) {
             </div>
           </div>
         </section>
-        <div className="mx-auto grid w-full max-w-page gap-x-20 gap-y-16 px-gutter py-16 lg:grid-cols-[5fr_6fr] lg:py-24">
+        <div className="mx-auto grid w-full max-w-page gap-x-20 gap-y-16 px-gutter py-16 lg:grid-cols-[5fr_6fr] lg:pt-20 lg:pb-24">
           <Features features={texts.features.slice(0, LEADING_COUNT)} />
           <div className="flex flex-col gap-16 lg:-mt-4">
             <section>

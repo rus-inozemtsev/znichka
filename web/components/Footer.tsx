@@ -44,7 +44,7 @@ export function Footer({ locale, isNewTab }: FooterProps) {
           {messages[locale].title}
         </a>
       </p>
-      <nav className="flex flex-wrap items-baseline gap-x-5 gap-y-3 lg:gap-x-4">
+      <nav className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-5 lg:gap-x-4">
         <a href={DOCS_URLS[locale]} target={target} className={LINK}>
           {messages[locale].docs}
         </a>
