@@ -1,5 +1,7 @@
+import { ABOUT_PATHS } from "@/lib/about";
+import { DOWNLOAD_URL } from "@/lib/download";
 import { legalLinks } from "@/lib/legal";
-import { LOCALES, type Locale } from "@/lib/locales";
+import type { Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 
 /** GitHub account with the source code of all products. */
@@ -28,8 +30,8 @@ function getYears(): string {
 /**
  * Footer of the website in one language.
  *
- * - shows the title of the product with a link to the home page
- * - shows links to the legal pages and to the GitHub account
+ * - shows the title of the product with a link to the page about it
+ * - shows links to the Mac app, to the legal pages and to the GitHub account
  * - shows the years of the product
  */
 export function Footer({ locale, isNewTab }: FooterProps) {
@@ -38,11 +40,14 @@ export function Footer({ locale, isNewTab }: FooterProps) {
   return (
     <footer className="flex flex-col gap-x-5 gap-y-3 text-base text-muted sm:flex-row sm:flex-wrap sm:items-baseline">
       <p className="sm:mr-auto">
-        <a href={LOCALES[locale]} target={target} className={LINK}>
+        <a href={ABOUT_PATHS[locale]} target={target} className={LINK}>
           {messages[locale].title}
         </a>
       </p>
       <nav className="flex flex-col items-start gap-3 sm:flex-row sm:gap-5">
+        <a href={DOWNLOAD_URL} className={`hidden sm:inline ${LINK}`}>
+          {messages[locale].download}
+        </a>
         {links.map(({ title, path }) => (
           <a key={path} href={path} target={target} className={LINK}>
             {title}

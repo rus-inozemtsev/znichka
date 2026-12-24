@@ -5,28 +5,42 @@ import { Brand } from "@/components/Brand";
 import { Footer } from "@/components/Footer";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Star } from "@/components/Star";
+import { ABOUT_PATHS } from "@/lib/about";
+import { DOWNLOAD_URL } from "@/lib/download";
 import { authPageUrl } from "@/lib/env";
-import type { Locale } from "@/lib/locales";
+import { LOCALES, type Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 import { PRIMARY_BUTTON, TEXT_BUTTON } from "@/lib/styles";
 
-/** Address of the latest version of the desktop app. */
-const DOWNLOAD_URL =
-  "https://github.com/rus-inozemtsev/znichka-desktop/releases/latest/download/znichka_aarch64.dmg";
+/** Properties of the landing page. */
+interface LandingProps {
+  locale: Locale;
+  /** Leads to the form of a new note instead of the sign-in. */
+  isSignedIn?: boolean;
+}
 
-/** Page for visitors who are not signed in. */
-export function Landing({ locale }: { locale: Locale }) {
+/** Page about the product. */
+export function Landing({ locale, isSignedIn }: LandingProps) {
   const texts = messages[locale];
+  const startUrl = isSignedIn
+    ? LOCALES[locale]
+    : authPageUrl("/sign-up", locale);
   return (
     <div className="mx-auto flex min-h-svh w-full max-w-5xl flex-col px-6 py-6">
       <header className="flex flex-wrap items-center gap-x-6 gap-y-2">
         <span className="mr-auto">
           <Brand locale={locale} />
         </span>
-        <LanguageSwitcher current={locale} label={texts.languages} />
-        <a href={authPageUrl("/sign-in", locale)} className={TEXT_BUTTON}>
-          {texts.signIn}
-        </a>
+        <LanguageSwitcher
+          current={locale}
+          label={texts.languages}
+          paths={isSignedIn ? ABOUT_PATHS : LOCALES}
+        />
+        {!isSignedIn && (
+          <a href={authPageUrl("/sign-in", locale)} className={TEXT_BUTTON}>
+            {texts.signIn}
+          </a>
+        )}
       </header>
       <main className="flex flex-1 flex-col justify-center gap-16 py-14">
         <section className="grid items-center gap-10 md:grid-cols-[1fr_auto] md:gap-16">
@@ -36,10 +50,7 @@ export function Landing({ locale }: { locale: Locale }) {
             </h1>
             <p className="max-w-xl text-xl">{texts.lead}</p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a
-                href={authPageUrl("/sign-up", locale)}
-                className={PRIMARY_BUTTON}
-              >
+              <a href={startUrl} className={PRIMARY_BUTTON}>
                 {texts.start}
               </a>
               <a

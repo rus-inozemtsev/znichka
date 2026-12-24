@@ -17,6 +17,7 @@ import { Brand } from "@/components/Brand";
 import { CopyButton } from "@/components/CopyButton";
 import { FileField } from "@/components/FileField";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { ABOUT_PATHS } from "@/lib/about";
 import { ApiError, send } from "@/lib/api";
 import { sealNote } from "@/lib/crypto";
 import { canAttach, hasFolder } from "@/lib/files";
@@ -147,6 +148,8 @@ export function Composer({ locale, account, accountUrl }: ComposerProps) {
           account={account}
           accountUrl={accountUrl}
           texts={texts}
+          downloadLabel={messages[locale].download}
+          aboutUrl={ABOUT_PATHS[locale]}
           onSignOut={signOut}
         />
       </header>

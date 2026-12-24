@@ -2,6 +2,7 @@ import type { Locale } from "@/lib/locales";
 
 /** Texts of the form of a new note. */
 interface ComposerMessages {
+  about: string;
   account: string;
   another: string;
   attachFiles: string;
@@ -110,6 +111,7 @@ export const messages: Record<Locale, Messages> = {
       close: "Зразумела",
     },
     composer: {
+      about: "Пра Znichka",
       account: "Акаўнт",
       another: "Яшчэ адна запіска",
       attachFiles: "Прыкласці файлы",
@@ -206,6 +208,7 @@ export const messages: Record<Locale, Messages> = {
       close: "Понятно",
     },
     composer: {
+      about: "О Znichka",
       account: "Аккаунт",
       another: "Ещё одна записка",
       attachFiles: "Приложить файлы",
@@ -302,6 +305,7 @@ export const messages: Record<Locale, Messages> = {
       close: "Got it",
     },
     composer: {
+      about: "About Znichka",
       account: "Account",
       another: "Another note",
       attachFiles: "Attach files",
