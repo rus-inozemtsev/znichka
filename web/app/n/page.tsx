@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: "Znichka",
       title,
       description,
-      images: socialImage(locale),
+      images: socialImage,
     },
   };
 }

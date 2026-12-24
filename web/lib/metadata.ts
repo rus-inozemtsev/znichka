@@ -45,7 +45,7 @@ function pageMetadata(
       url,
       title,
       description,
-      images: socialImage(locale),
+      images: socialImage,
     },
     twitter: { card: "summary_large_image" },
   };
