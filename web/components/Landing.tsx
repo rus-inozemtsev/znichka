@@ -25,7 +25,7 @@ export function Landing({ locale }: { locale: Locale }) {
       <main className="flex-1 [--cell:5px] sm:[--cell:6px] lg:[--cell:8px]">
         <section className="on-ground relative overflow-hidden bg-brand-ground">
           <Scenery label={texts.ornament} />
-          <div className="relative mx-auto flex w-full max-w-page flex-col items-start px-gutter pt-44 pb-[calc(78*var(--cell))] md:pt-32 lg:h-214 lg:pt-36 lg:pb-0">
+          <div className="relative mx-auto flex w-full max-w-page flex-col items-start px-gutter pt-44 pb-[calc(92*var(--cell))] md:pt-32 md:pb-[calc(78*var(--cell))] lg:h-214 lg:pt-36 lg:pb-0">
             <h1 className="max-w-xl text-4xl leading-tight text-balance sm:text-5xl sm:leading-tight">
               {texts.headline}
             </h1>
