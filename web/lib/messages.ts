@@ -121,7 +121,7 @@ export const messages: Record<Locale, Messages> = {
       {
         illustration: "once",
         title: "Адзін раз",
-        text: "Запіска выдаляецца з сервера ў той момант, калі яе адкрываюць. Калі ніхто не адкрыў, праз тыдзень яна знікне сама.",
+        text: "Запіску атрымлівае толькі той, хто адкрыў яе першым. Потым яна выдаляецца з сервера. Калі ніхто не адкрыў, праз тыдзень яна знікне сама.",
       },
       {
         illustration: "key",
@@ -253,7 +253,7 @@ export const messages: Record<Locale, Messages> = {
       {
         illustration: "once",
         title: "Один раз",
-        text: "Записка удаляется с сервера в тот момент, когда её открывают. Если никто не открыл, через неделю она исчезнет сама.",
+        text: "Записку получает только тот, кто открыл её первым. Потом она удаляется с сервера. Если никто не открыл, через неделю она исчезнет сама.",
       },
       {
         illustration: "key",
@@ -385,7 +385,7 @@ export const messages: Record<Locale, Messages> = {
       {
         illustration: "once",
         title: "Only once",
-        text: "The note is deleted from the server the moment it is opened. If nobody opens it, it disappears by itself in a week.",
+        text: "Only the first person to open the note gets it. Then it is deleted from the server. If nobody opens it, it disappears by itself in a week.",
       },
       {
         illustration: "key",
