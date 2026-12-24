@@ -198,7 +198,8 @@ export const messages: Record<Locale, Messages> = {
       openedHint:
         "На серверы яе ўжо няма. Пасля закрыцця старонкі прачытаць яе зноў будзе нельга.",
       ready: "Вам запіска",
-      readyHint: "Яна адкрыецца толькі адзін раз і адразу знікне з сервера.",
+      readyHint:
+        "Яна адкрыецца толькі адзін раз. Потым яна выдаліцца з сервера.",
       retry: "Паспрабаваць яшчэ раз",
       write: "Напісаць сваю запіску",
       save: "Захаваць",
@@ -330,7 +331,7 @@ export const messages: Record<Locale, Messages> = {
       openedHint:
         "На сервере её уже нет. После закрытия страницы прочитать её снова будет нельзя.",
       ready: "Вам записка",
-      readyHint: "Она откроется только один раз и сразу исчезнет с сервера.",
+      readyHint: "Она откроется только один раз. Потом она удалится с сервера.",
       retry: "Попробовать ещё раз",
       write: "Написать свою записку",
       save: "Сохранить",
@@ -462,8 +463,7 @@ export const messages: Record<Locale, Messages> = {
       openedHint:
         "It is no longer on the server. You cannot read it again after you close this page.",
       ready: "A note for you",
-      readyHint:
-        "It opens only once and disappears from the server right away.",
+      readyHint: "It opens only once. Then it is deleted from the server.",
       retry: "Try again",
       write: "Write your own note",
       save: "Save",
