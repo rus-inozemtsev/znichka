@@ -16,7 +16,7 @@ export function LanguageSwitcher({
   paths?: LocalePaths;
 }) {
   return (
-    <nav aria-label={label} className="flex gap-3 text-base">
+    <nav aria-label={label} className="flex gap-3">
       {Object.entries(paths).map(([locale, path]) => (
         <Link
           key={locale}

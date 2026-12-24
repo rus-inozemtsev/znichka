@@ -9,7 +9,7 @@ import { languageCookie } from "@/lib/language";
 import { isLocale } from "@/lib/locales";
 
 /**
- * Changes the language of the application.
+ * Changes the language of the pages without a language in the address.
  *
  * - takes the language of the pressed button
  * - saves it in the cookie

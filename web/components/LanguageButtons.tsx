@@ -36,7 +36,7 @@ interface LanguageButtonsProps {
   isCompact?: boolean;
 }
 
-/** Buttons that change the language of the application without a change of the address. */
+/** Buttons that change the language of the page without a change of the address. */
 export function LanguageButtons({
   current,
   label,

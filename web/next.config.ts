@@ -44,6 +44,10 @@ const nextConfig: NextConfig = {
       headers: [{ key: "Referrer-Policy", value: "same-origin" }],
     },
     {
+      source: "/n",
+      headers: [{ key: "Referrer-Policy", value: "same-origin" }],
+    },
+    {
       source: "/sw.js",
       headers: [{ key: "Cache-Control", value: "private, no-cache" }],
     },
