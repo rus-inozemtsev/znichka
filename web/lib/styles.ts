@@ -5,8 +5,12 @@ const LINK =
 /** Styles of a link in a text. */
 export const TEXT_BUTTON = `${LINK} text-base hover:border-foreground`;
 
-/** Styles of a link of the landing page, of the legal pages and of the "not found" page. */
+/** Styles of a link of the "not found" page. */
 export const BRAND_LINK = `${LINK} text-base hover:border-brand-text`;
+
+/** Styles of a link to a section in the header of the website. */
+export const SECTION_LINK =
+  "border-b border-transparent lowercase outline-none hover:border-foreground focus-visible:rounded-xs focus-visible:ring-3 focus-visible:ring-foreground/30";
 
 /** Styles of a small link in the header of a working screen. */
 export const HEADER_LINK = `${LINK} text-sm hover:border-foreground`;

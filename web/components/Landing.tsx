@@ -6,11 +6,9 @@ import { Features } from "@/components/Features";
 import { Illustration } from "@/components/Illustration";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Scenery } from "@/components/Scenery";
-import { appLink } from "@/lib/app-links";
 import { DOWNLOAD_URL } from "@/lib/download";
 import type { Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
-import { BRAND_LINK } from "@/lib/styles";
 
 /** Number of the advantages before the main one. */
 const LEADING_COUNT = 5;
@@ -27,25 +25,17 @@ export function Landing({ locale }: { locale: Locale }) {
       <main className="flex-1 [--cell:5px] sm:[--cell:6px] lg:[--cell:8px]">
         <section className="on-ground relative overflow-hidden bg-brand-ground">
           <Scenery label={texts.ornament} />
-          <div className="relative mx-auto flex w-full max-w-page flex-col items-start px-gutter pt-32 pb-[calc(78*var(--cell))] lg:h-214 lg:pt-36 lg:pb-0">
+          <div className="relative mx-auto flex w-full max-w-page flex-col items-start px-gutter pt-44 pb-[calc(78*var(--cell))] md:pt-32 lg:h-214 lg:pt-36 lg:pb-0">
             <h1 className="max-w-xl text-4xl leading-tight text-balance sm:text-5xl sm:leading-tight">
               {texts.headline}
             </h1>
             <p className="mt-4 max-w-xl text-xl text-muted">{texts.lead}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a
-                href={appLink(locale)}
-                className="ui-button ui-button-brand ui-page-size"
-              >
-                {texts.start}
-              </a>
-              <a
-                href={DOWNLOAD_URL}
-                className={`hidden sm:inline ${BRAND_LINK}`}
-              >
-                {texts.download}
-              </a>
-            </div>
+            <a
+              href={DOWNLOAD_URL}
+              className="ui-button ui-button-brand ui-page-size mt-8 hidden md:inline-flex"
+            >
+              {texts.download}
+            </a>
           </div>
         </section>
         <div className="mx-auto grid w-full max-w-page gap-x-20 gap-y-16 px-gutter py-16 lg:grid-cols-[5fr_6fr] lg:pt-20 lg:pb-24">

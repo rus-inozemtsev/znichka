@@ -36,10 +36,17 @@
 }
 
 @layer components {
-  /** Text, links and the mark on the dark first screen. */
+  /** Text, links, buttons and the mark on the dark first screen. */
   .on-ground {
     --foreground: var(--brand-ground-text);
     --muted: var(--brand-ground-muted);
+    --field: var(--brand-ground-muted);
+    --surface: var(--brand-ground);
+    --hover: color-mix(
+      in oklab,
+      var(--brand-ground-muted) 20%,
+      var(--brand-ground)
+    );
     --brand: var(--brand-ground-text);
     --brand-hover: color-mix(
       in oklab,

@@ -61,7 +61,8 @@ export interface Messages {
   description: string;
   headline: string;
   lead: string;
-  start: string;
+  openApp: string;
+  openAppShort: string;
   download: string;
   languages: string;
   docs: string;
@@ -85,7 +86,8 @@ export const messages: Record<Locale, Messages> = {
       "Зашыфраваныя запіскі, якія адкрываюцца адзін раз і знікаюць. Для пароляў і ўсяго, што не варта пакідаць у перапісцы.",
     headline: "Запіска, якая адкрываецца адзін\u00a0раз",
     lead: "Адпраўце пароль ці сакрэт спасылкай. Атрымальнік прачытае запіску, і яна знікне, як знічка.",
-    start: "Пачаць",
+    openApp: "Адкрыць у браўзеры",
+    openAppShort: "Адкрыць",
     download: "Спампаваць для Mac",
     languages: "Мова",
     docs: "Дакументацыя",
@@ -218,7 +220,8 @@ export const messages: Record<Locale, Messages> = {
       "Зашифрованные записки, которые открываются один раз и исчезают. Для паролей и всего, что не стоит оставлять в переписке.",
     headline: "Записка, которая открывается один\u00a0раз",
     lead: "Отправьте пароль или секрет ссылкой. Получатель прочитает записку, и она исчезнет, как падающая звезда.",
-    start: "Начать",
+    openApp: "Открыть в браузере",
+    openAppShort: "Открыть",
     download: "Скачать для Mac",
     languages: "Язык",
     docs: "Документация",
@@ -350,7 +353,8 @@ export const messages: Record<Locale, Messages> = {
       "Encrypted notes that open once and disappear. For passwords and anything that should not stay in a chat.",
     headline: "A note that opens only\u00a0once",
     lead: "Send a password or a secret as a link. The recipient reads the note, and it is gone like a shooting star.",
-    start: "Get started",
+    openApp: "Open in the browser",
+    openAppShort: "Open",
     download: "Download for Mac",
     languages: "Language",
     docs: "Docs",

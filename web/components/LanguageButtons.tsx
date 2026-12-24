@@ -32,16 +32,22 @@ function changeLanguage(event: SubmitEvent<HTMLFormElement>) {
 interface LanguageButtonsProps {
   current: Locale;
   label: string;
+  /** Keeps the distance between the names on a touch screen, as in the header of the website. */
+  isCompact?: boolean;
 }
 
 /** Buttons that change the language of the application without a change of the address. */
-export function LanguageButtons({ current, label }: LanguageButtonsProps) {
+export function LanguageButtons({
+  current,
+  label,
+  isCompact = false,
+}: LanguageButtonsProps) {
   return (
     <form
       action={setLanguage}
       onSubmit={changeLanguage}
       aria-label={label}
-      className="flex gap-3 pointer-coarse:gap-7"
+      className={`flex gap-3 ${isCompact ? "" : "pointer-coarse:gap-7"}`}
     >
       {Object.keys(LOCALES).map((locale) => (
         <button
@@ -49,7 +55,7 @@ export function LanguageButtons({ current, label }: LanguageButtonsProps) {
           name="language"
           value={locale}
           aria-current={locale === current}
-          className={`${TOUCH_AREA} ${LANGUAGE_LINK}`}
+          className={`${isCompact ? "" : TOUCH_AREA} ${LANGUAGE_LINK}`}
         >
           {locale}
         </button>

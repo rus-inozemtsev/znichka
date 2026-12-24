@@ -1,30 +1,68 @@
+/**
+ * @see https://tailwindcss.com/docs/responsive-design
+ */
 import { Brand } from "@/components/Brand";
+import { LanguageButtons } from "@/components/LanguageButtons";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { PageHeader } from "@/components/PageHeader";
+import { appLink } from "@/lib/app-links";
 import { DOCS_URLS } from "@/lib/docs";
 import { LOCALES, type Locale, type LocalePaths } from "@/lib/locales";
 import { messages } from "@/lib/messages";
-import { BRAND_LINK } from "@/lib/styles";
+import { SECTION_LINK, TOUCH_AREA } from "@/lib/styles";
 
 /** Properties of the header. */
 interface SiteHeaderProps {
   locale: Locale;
   /** Paths of the current page in each language. */
   paths?: LocalePaths;
+  /** Keeps the page with a note: links open in a new tab, the language changes without a change of the address and the button is not the main one. */
+  isNote?: boolean;
 }
 
-/** Header of the landing page, of the legal pages and of the "not found" page: the brand, the documentation and the languages. */
-export function SiteHeader({ locale, paths = LOCALES }: SiteHeaderProps) {
-  const { docs, languages } = messages[locale];
+/**
+ * Header of the pages outside the application.
+ *
+ * - shows the brand, the documentation, the languages and the button of the application
+ * - puts the documentation and the languages in the second row on a narrow screen
+ */
+export function SiteHeader({
+  locale,
+  paths = LOCALES,
+  isNote = false,
+}: SiteHeaderProps) {
+  const { docs, languages, openApp, openAppShort } = messages[locale];
+  const target = isNote ? "_blank" : undefined;
   return (
-    <PageHeader brand={<Brand locale={locale} href={LOCALES[locale]} />}>
+    <header className="flex flex-wrap items-center gap-y-4">
+      <Brand locale={locale} href={LOCALES[locale]} isNewTab={isNote} />
       <a
-        href={DOCS_URLS[locale]}
-        className={`hidden lowercase sm:inline ${BRAND_LINK}`}
+        href={appLink(locale)}
+        target={target}
+        className={`ui-button ui-page-size ml-auto max-xs:px-3 md:hidden ${isNote ? "ui-button-secondary" : "ui-button-brand"}`}
       >
-        {docs}
+        {openAppShort}
       </a>
-      <LanguageSwitcher current={locale} label={languages} paths={paths} />
-    </PageHeader>
+      <div className="flex basis-full items-center justify-between text-base md:ml-8 md:grow md:basis-0">
+        <a
+          href={DOCS_URLS[locale]}
+          target={target}
+          className={`${TOUCH_AREA} ${SECTION_LINK}`}
+        >
+          {docs}
+        </a>
+        {isNote ? (
+          <LanguageButtons current={locale} label={languages} isCompact />
+        ) : (
+          <LanguageSwitcher current={locale} label={languages} paths={paths} />
+        )}
+      </div>
+      <a
+        href={appLink(locale)}
+        target={target}
+        className="ui-button ui-button-secondary ui-page-size ml-6 hidden md:inline-flex"
+      >
+        {openApp}
+      </a>
+    </header>
   );
 }
