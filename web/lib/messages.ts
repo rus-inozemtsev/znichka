@@ -86,7 +86,7 @@ export const messages: Record<Locale, Messages> = {
     signIn: "Увайсці",
     download: "Спампаваць для Mac",
     languages: "Мова",
-    notFound: "Такой старонкі няма",
+    notFound: "Старонка не знойдзена",
     home: "На галоўную",
     ornament: "Арнамент «Знічка»: зорка з чырвоных крыжыкаў, якая падае",
     features: [
@@ -196,7 +196,7 @@ export const messages: Record<Locale, Messages> = {
     signIn: "Войти",
     download: "Скачать для Mac",
     languages: "Язык",
-    notFound: "Такой страницы нет",
+    notFound: "Страница не найдена",
     home: "На главную",
     ornament: "Орнамент «Знічка»: падающая звезда из красных крестиков",
     features: [
@@ -306,7 +306,7 @@ export const messages: Record<Locale, Messages> = {
     signIn: "Sign in",
     download: "Download for Mac",
     languages: "Language",
-    notFound: "There is no such page",
+    notFound: "Page not found",
     home: "Go to the home page",
     ornament: "The “Znichka” ornament: a shooting star of red cross-stitches",
     features: [
