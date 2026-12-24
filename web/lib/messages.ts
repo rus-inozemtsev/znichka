@@ -106,7 +106,7 @@ export const messages: Record<Locale, Messages> = {
       {
         illustration: "light",
         title: "Мала важыць",
-        text: "Праграма для Mac займае 10,1 МБ, а спампаваць трэба толькі 4,8 МБ.",
+        text: "Праграма для Mac займае 10,2 МБ, а спампаваць трэба толькі 4,9 МБ.",
       },
       {
         illustration: "fast",
@@ -239,7 +239,7 @@ export const messages: Record<Locale, Messages> = {
       {
         illustration: "light",
         title: "Мало весит",
-        text: "Приложение для Mac занимает 10,1 МБ, а скачать нужно всего 4,8 МБ.",
+        text: "Приложение для Mac занимает 10,2 МБ, а скачать нужно всего 4,9 МБ.",
       },
       {
         illustration: "fast",
@@ -371,7 +371,7 @@ export const messages: Record<Locale, Messages> = {
       {
         illustration: "light",
         title: "Lightweight",
-        text: "The Mac app takes 10.1 MB, and the download is only 4.8 MB.",
+        text: "The Mac app takes 10.2 MB, and the download is only 4.9 MB.",
       },
       {
         illustration: "fast",
