@@ -10,16 +10,24 @@ interface DialogProps {
   id: string;
   title: string;
   closeLabel: string;
+  /** Gives the window the width of a list of keys. */
+  isWide?: boolean;
   children: ReactNode;
 }
 
 /** Window over the page with a title and a close button. */
-export function Dialog({ id, title, closeLabel, children }: DialogProps) {
+export function Dialog({
+  id,
+  title,
+  closeLabel,
+  isWide = false,
+  children,
+}: DialogProps) {
   return (
     <dialog
       id={id}
       aria-label={title}
-      className="m-auto w-[calc(100%-2rem)] max-w-dialog rounded-panel bg-background p-6 text-sm text-foreground shadow-xl backdrop:bg-foreground/30"
+      className={`m-auto w-[calc(100%-2rem)] ${isWide ? "max-w-dialog-wide" : "max-w-dialog"} rounded-panel bg-background p-6 text-sm text-foreground shadow-xl backdrop:bg-foreground/30`}
     >
       <h2 className="text-lg">{title}</h2>
       <div className="mt-4 mb-7">{children}</div>

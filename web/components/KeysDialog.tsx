@@ -15,7 +15,12 @@ export function KeysDialog({ texts }: { texts: ComposerMessages }) {
   ];
 
   return (
-    <Dialog id={KEYS_DIALOG_ID} title={texts.keys} closeLabel={texts.close}>
+    <Dialog
+      id={KEYS_DIALOG_ID}
+      title={texts.keys}
+      closeLabel={texts.close}
+      isWide
+    >
       <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-6 gap-y-3">
         {rows.map(([keys, action]) => (
           <div key={action} className="contents">

@@ -9,7 +9,7 @@ import { DOWNLOAD_URL } from "@/lib/download";
 import { KEYS_DIALOG_ID } from "@/lib/keys-dialog";
 import { LOCALES, type Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
-import { KEY, MENU_ITEM, TEXT_BUTTON } from "@/lib/styles";
+import { HEADER_LINK, KEY, MENU_ITEM } from "@/lib/styles";
 
 /** Identifier of the menu for its button. */
 const MENU_ID = "app-menu";
@@ -28,13 +28,13 @@ export function AppMenu({ locale }: { locale: Locale }) {
   } = messages[locale];
   return (
     <>
-      <button type="button" popoverTarget={MENU_ID} className={TEXT_BUTTON}>
+      <button type="button" popoverTarget={MENU_ID} className={HEADER_LINK}>
         {texts.menu}
       </button>
       <div
         id={MENU_ID}
         popover="auto"
-        className="absolute inset-auto top-[calc(4.25rem+env(safe-area-inset-top))] right-[max(var(--spacing-gutter),calc((100%-var(--container-page))/2+var(--spacing-gutter)))] w-max min-w-48 rounded-panel border border-line bg-background p-1.5 text-base text-foreground shadow-lg"
+        className="absolute inset-auto top-[calc(4.25rem+env(safe-area-inset-top))] right-[max(var(--spacing-gutter),calc((100%-var(--container-page))/2+var(--spacing-gutter)))] w-max min-w-48 rounded-panel border border-line bg-background p-1.5 text-sm text-foreground shadow-lg"
       >
         <a href={DOWNLOAD_URL} className={`sm:hidden ${MENU_ITEM}`}>
           {download}
