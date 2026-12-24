@@ -25,9 +25,16 @@ import { Shortcut } from "@/components/Shortcut";
 import { ApiError, send } from "@/lib/api";
 import { sealNote } from "@/lib/crypto";
 import { canAttach, hasFolder } from "@/lib/files";
+import { DOWNLOAD_URL } from "@/lib/download";
 import { LOCALES, type Locale } from "@/lib/locales";
 import { errorText, messages } from "@/lib/messages";
-import { PANEL, PANEL_BAR, ACTION_BUTTON, QUIET_BUTTON } from "@/lib/styles";
+import {
+  ACTION_BUTTON,
+  HEADER_LINK,
+  PANEL,
+  PANEL_BAR,
+  QUIET_BUTTON,
+} from "@/lib/styles";
 import type { Account } from "@/lib/types";
 import { useFileDrop } from "@/lib/use-file-drop";
 
@@ -184,6 +191,9 @@ export function Composer({ locale, account, accountUrl }: ComposerProps) {
       <PageHeader
         brand={<Brand locale={locale} href={LOCALES[locale]} isNewTab />}
       >
+        <a href={DOWNLOAD_URL} className={`hidden sm:inline ${HEADER_LINK}`}>
+          {messages[locale].download}
+        </a>
         <AccountMenu
           locale={locale}
           account={account}

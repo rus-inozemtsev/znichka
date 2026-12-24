@@ -18,9 +18,15 @@ export const ACTION_BUTTON = `${BUTTON} ${MAIN} ${CONTROL} px-3`;
 /** Styles of a secondary button of a working screen. */
 export const QUIET_BUTTON = `${BUTTON} ${CONTROL} px-2.5 font-medium hover:bg-hover`;
 
+/** Styles that all links share. */
+const LINK =
+  "border-b border-foreground/25 outline-none hover:border-foreground focus-visible:rounded-xs focus-visible:border-foreground focus-visible:ring-3 focus-visible:ring-foreground/30";
+
 /** Styles of a link in a text. */
-export const TEXT_BUTTON =
-  "border-b border-foreground/25 text-base outline-none hover:border-foreground focus-visible:rounded-xs focus-visible:border-foreground focus-visible:ring-3 focus-visible:ring-foreground/30";
+export const TEXT_BUTTON = `${LINK} text-base`;
+
+/** Styles of a small link in the header of a working screen. */
+export const HEADER_LINK = `${LINK} text-sm`;
 
 /** Styles of a panel with the content of a working screen. */
 export const PANEL =

@@ -67,7 +67,7 @@ export function AccountMenu({
         <a href={accountUrl} className={`block ${ITEM}`}>
           {texts.account}
         </a>
-        <a href={DOWNLOAD_URL} className={`hidden sm:block ${ITEM}`}>
+        <a href={DOWNLOAD_URL} className={`block ${ITEM}`}>
           {download}
         </a>
         <a
