@@ -15,6 +15,7 @@ import type { ComposerMessages, Messages } from "@/lib/messages";
 import { useComposerKeys } from "@/lib/use-composer-keys";
 import { useFileDrop } from "@/lib/use-file-drop";
 import { useLeaveWarning } from "@/lib/use-leave-warning";
+import { useOnline } from "@/lib/use-online";
 
 /** Properties of the composer. */
 interface ComposerProps {
@@ -32,6 +33,7 @@ export function Composer({ locale, texts, copyTexts }: ComposerProps) {
   const [isPending, setIsPending] = useState(false);
   const noteInput = useRef<HTMLTextAreaElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+  const isOnline = useOnline();
   const isEmpty = !text.trim() && files.length === 0;
 
   /** Attaches files, or shows an error if there are too many or they are too large. */
@@ -131,9 +133,15 @@ export function Composer({ locale, texts, copyTexts }: ComposerProps) {
           onCreate={create}
         />
       )}
-      {error && (
-        <p role="alert" className="text-sm text-danger">
-          {error}
+      {isOnline ? (
+        error && (
+          <p role="alert" className="text-sm text-danger">
+            {error}
+          </p>
+        )
+      ) : (
+        <p role="status" className="text-sm">
+          {texts.offline}
         </p>
       )}
     </>

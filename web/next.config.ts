@@ -17,6 +17,8 @@ const CONTENT_SECURITY_POLICY = [
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
+  "worker-src 'self'",
+  "manifest-src 'self'",
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'self'",
@@ -38,8 +40,12 @@ const nextConfig: NextConfig = {
       ],
     },
     {
-      source: "/app",
+      source: "/app/:path*",
       headers: [{ key: "Referrer-Policy", value: "same-origin" }],
+    },
+    {
+      source: "/sw.js",
+      headers: [{ key: "Cache-Control", value: "no-cache" }],
     },
   ],
   experimental: { proxyClientMaxBodySize: "25mb" },

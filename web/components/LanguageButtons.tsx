@@ -1,7 +1,7 @@
 /**
  * @see https://nextjs.org/docs/app/getting-started/mutating-data
  */
-import { LANGUAGE_LINK } from "@/lib/styles";
+import { LANGUAGE_LINK, TOUCH_AREA } from "@/lib/styles";
 import { LOCALES, type Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 import { setLanguage } from "@/lib/set-language";
@@ -12,7 +12,7 @@ export function LanguageButtons({ current }: { current: Locale }) {
     <form
       action={setLanguage}
       aria-label={messages[current].languages}
-      className="flex gap-3"
+      className="flex gap-3 pointer-coarse:gap-7"
     >
       {Object.keys(LOCALES).map((locale) => (
         <button
@@ -20,7 +20,7 @@ export function LanguageButtons({ current }: { current: Locale }) {
           name="language"
           value={locale}
           aria-current={locale === current}
-          className={LANGUAGE_LINK}
+          className={`${TOUCH_AREA} ${LANGUAGE_LINK}`}
         >
           {locale}
         </button>

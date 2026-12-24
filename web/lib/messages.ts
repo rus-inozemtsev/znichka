@@ -1,4 +1,5 @@
 import type { IllustrationName } from "@/lib/illustrations";
+import type { Safari } from "@/lib/install";
 import type { Locale } from "@/lib/locales";
 
 /** Texts of the form of a new note. */
@@ -19,6 +20,7 @@ export interface ComposerMessages {
   keys: string;
   link: string;
   linkHint: string;
+  offline: string;
   placeholder: string;
   ready: string;
   removeFile: string;
@@ -73,6 +75,8 @@ export interface Messages {
   features: { illustration: IllustrationName; title: string; text: string }[];
   copy: { copied: string; failed: string };
   cookies: { title: string; text: string; more: string; close: string };
+  /** Texts about the installation and the new versions of the application. */
+  install: Record<"title" | Safari | "newVersion" | "update", string>;
   composer: ComposerMessages;
   reader: ReaderMessages;
 }
@@ -146,6 +150,14 @@ export const messages: Record<Locale, Messages> = {
       more: "Падрабязней",
       close: "Зразумела",
     },
+    install: {
+      title: "Усталяваць",
+      phone:
+        "Націсніце «Абагуліць», потым «На экран „Дадому“». Праграма на экране трымае даныя асобна ад Safari, таму ўвайсці трэба будзе яшчэ раз.",
+      mac: "У радку меню абярыце «Файл», потым «Дадаць у Dock».",
+      newVersion: "Ёсць новая версія",
+      update: "Абнавіць",
+    },
     composer: {
       about: "Пра прадукт",
       account: "Акаўнт",
@@ -164,6 +176,8 @@ export const messages: Record<Locale, Messages> = {
       link: "Спасылка на запіску",
       linkHint:
         "Скапіруйце яе зараз: пазней паказаць спасылку мы не зможам. Самі яе не адкрывайце, інакш запіска знікне.",
+      offline:
+        "Няма сувязі. Тэкст можна пісаць, а спасылку стварыць, калі з’явіцца інтэрнэт.",
       placeholder: "Пароль, код або сакрэт",
       ready: "Спасылка гатовая",
       removeFile: "Прыбраць",
@@ -274,6 +288,14 @@ export const messages: Record<Locale, Messages> = {
       more: "Подробнее",
       close: "Понятно",
     },
+    install: {
+      title: "Установить",
+      phone:
+        "Нажмите «Поделиться», затем «На экран „Домой“». Приложение на экране хранит данные отдельно от Safari, поэтому войти нужно будет ещё раз.",
+      mac: "В строке меню выберите «Файл», затем «Добавить в Dock».",
+      newVersion: "Есть новая версия",
+      update: "Обновить",
+    },
     composer: {
       about: "О продукте",
       account: "Аккаунт",
@@ -292,6 +314,8 @@ export const messages: Record<Locale, Messages> = {
       link: "Ссылка на записку",
       linkHint:
         "Скопируйте её сейчас: позже показать ссылку мы не сможем. Сами её не открывайте, иначе записка исчезнет.",
+      offline:
+        "Нет связи. Текст можно писать, а ссылку создать, когда появится интернет.",
       placeholder: "Пароль, код или секрет",
       ready: "Ссылка готова",
       removeFile: "Убрать",
@@ -402,6 +426,14 @@ export const messages: Record<Locale, Messages> = {
       more: "Learn more",
       close: "Got it",
     },
+    install: {
+      title: "Install",
+      phone:
+        "Tap Share, then “Add to Home Screen”. The app on the Home Screen keeps its data apart from Safari, so you will sign in once more.",
+      mac: "In the menu bar choose “File”, then “Add to Dock”.",
+      newVersion: "A new version is available",
+      update: "Update",
+    },
     composer: {
       about: "About",
       account: "Account",
@@ -420,6 +452,8 @@ export const messages: Record<Locale, Messages> = {
       link: "Link to the note",
       linkHint:
         "Copy it now: we cannot show the link again. Do not open it yourself, or the note will be gone.",
+      offline:
+        "No connection. You can write the text now and create the link when you are back online.",
       placeholder: "A password, a code or a secret",
       ready: "The link is ready",
       removeFile: "Remove",

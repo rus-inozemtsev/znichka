@@ -2,6 +2,7 @@
  * @see https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using
  * @see https://developer.mozilla.org/en-US/docs/Web/API/Invoker_Commands_API
  */
+import { InstallItem } from "@/components/InstallItem";
 import { LanguageButtons } from "@/components/LanguageButtons";
 import { SignOutButton } from "@/components/SignOutButton";
 import { DOCS_URLS } from "@/lib/docs";
@@ -25,9 +26,9 @@ interface AccountMenuProps {
   account: Account;
 }
 
-/** Name of the signed-in user that opens a menu with the account page, the Mac app, the documentation, the landing page, the keys, the languages and the sign-out. */
+/** Name of the signed-in user that opens a menu with the account page, the Mac app, the installation, the documentation, the landing page, the keys, the languages and the sign-out. */
 export function AccountMenu({ locale, account }: AccountMenuProps) {
-  const { composer: texts, docs, download } = messages[locale];
+  const { composer: texts, docs, download, install } = messages[locale];
   return (
     <>
       <button
@@ -40,7 +41,7 @@ export function AccountMenu({ locale, account }: AccountMenuProps) {
       <div
         id={MENU_ID}
         popover="auto"
-        className="absolute inset-auto top-17 right-[max(var(--spacing-gutter),calc((100%-var(--container-page))/2+var(--spacing-gutter)))] w-max min-w-48 rounded-panel border border-line bg-background p-1.5 text-base text-foreground shadow-lg"
+        className="absolute inset-auto top-[calc(4.25rem+env(safe-area-inset-top))] right-[max(var(--spacing-gutter),calc((100%-var(--container-page))/2+var(--spacing-gutter)))] w-max min-w-48 rounded-panel border border-line bg-background p-1.5 text-base text-foreground shadow-lg"
       >
         <a href={accountUrl(locale)} className={MENU_ITEM}>
           {texts.account}
@@ -48,6 +49,7 @@ export function AccountMenu({ locale, account }: AccountMenuProps) {
         <a href={DOWNLOAD_URL} className={MENU_ITEM}>
           {download}
         </a>
+        <InstallItem label={install.title} />
         <a href={DOCS_URLS[locale]} target="_blank" className={MENU_ITEM}>
           {docs}
         </a>
@@ -57,7 +59,7 @@ export function AccountMenu({ locale, account }: AccountMenuProps) {
         <button
           type="button"
           {...SHOW_KEYS}
-          className={`flex justify-between gap-4 ${MENU_ITEM}`}
+          className={`flex justify-between gap-4 pointer-coarse:hidden ${MENU_ITEM}`}
         >
           {texts.keys}
           <kbd className={KEY}>?</kbd>

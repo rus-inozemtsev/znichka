@@ -36,8 +36,17 @@ Only `znichka-web` has a public domain. The services share no files, so each of 
 
 - `/`, `/be`, `/ru` and the legal pages are rendered during the build and look the same for everybody. A mark in the storage of the browser replaces "Get started" with "Open".
 - `/app` is the form of a new note for signed-in users. Its address has no language. The language comes from the account, then from the cookie `language` of `*.plotno.by`, then from the browser.
+- The build of `web` also needs `PUBLIC_URL` for the addresses in these static pages.
 - Links of the landing page add `lang`, and `web/proxy.ts` moves it to the cookie.
 - `/n` opens a note.
+
+## Installed application
+
+`/app` can be installed on phones and computers. `web/app/manifest.ts` describes it, and `web/pwa/sw.js` is the service worker, which controls only `/app`.
+
+- Without a connection the service worker opens `/app/offline/<language>`: the same form without user data. The link is created when the connection is back.
+- The cache holds only these forms, the build files and the chosen language. The page of a note, its key, its text and the answers of the API are never cached.
+- Every build has a new version of the service worker. Open pages show a button that switches to it.
 
 ## Sign-in
 

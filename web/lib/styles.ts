@@ -48,8 +48,16 @@ export const KEY =
 
 /** Styles of an item of a menu. */
 export const MENU_ITEM =
-  "block w-full rounded-control px-3 py-1.5 text-left outline-none hover:bg-hover focus-visible:bg-hover";
+  "block w-full rounded-control px-3 py-1.5 pointer-coarse:py-2.5 text-left outline-none hover:bg-hover focus-visible:bg-hover";
 
 /** Styles of the name of a language. */
 export const LANGUAGE_LINK =
   "border-b border-transparent text-muted outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-foreground/30 aria-[current=page]:border-foreground aria-[current=page]:text-foreground aria-[current=true]:border-foreground aria-[current=true]:text-foreground";
+
+/** Styles that extend the area of a small control on a touch screen. */
+export const TOUCH_AREA =
+  "relative before:absolute before:-inset-x-3.5 before:-inset-y-2.5 not-pointer-coarse:before:hidden";
+
+/** Styles of a message at the bottom of the window. */
+export const NOTICE =
+  "fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 z-40 flex w-max max-w-[calc(100%-2rem)] -translate-x-1/2 items-center gap-2 rounded-panel border border-line bg-surface py-1.5 pr-1.5 pl-4 text-sm shadow-lg";
