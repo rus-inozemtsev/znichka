@@ -9,7 +9,7 @@ import { DOWNLOAD_URL } from "@/lib/download";
 import { KEYS_DIALOG_ID } from "@/lib/keys-dialog";
 import { LOCALES, type Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
-import { HEADER_LINK } from "@/lib/styles";
+import { HEADER_LINK, TOUCH_AREA } from "@/lib/styles";
 
 /** Identifier of the menu for its button. */
 const MENU_ID = "app-menu";
@@ -28,7 +28,11 @@ export function AppMenu({ locale }: { locale: Locale }) {
   } = messages[locale];
   return (
     <>
-      <button type="button" popoverTarget={MENU_ID} className={HEADER_LINK}>
+      <button
+        type="button"
+        popoverTarget={MENU_ID}
+        className={`${TOUCH_AREA} ${HEADER_LINK}`}
+      >
         {texts.menu}
       </button>
       <div

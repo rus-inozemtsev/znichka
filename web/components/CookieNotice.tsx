@@ -2,6 +2,7 @@ import { CloseCookieNotice } from "@/components/CloseCookieNotice";
 import { legalPaths } from "@/lib/legal";
 import type { Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
+import { TEXT_BUTTON } from "@/lib/styles";
 
 /**
  * Message about cookies.
@@ -22,7 +23,7 @@ export function CookieNotice({ locale }: { locale: Locale }) {
         <a
           href={legalPaths("privacy")[locale]}
           target="_blank"
-          className="border-b border-foreground/25 hover:border-foreground"
+          className={TEXT_BUTTON}
         >
           {texts.more}
         </a>

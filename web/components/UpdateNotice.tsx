@@ -10,7 +10,6 @@ import {
   saveOfflineLanguage,
   watchServiceWorker,
 } from "@/lib/service-worker";
-import { NOTICE } from "@/lib/styles";
 
 /** Properties of the message about a new version. */
 interface UpdateNoticeProps {
@@ -30,7 +29,10 @@ export function UpdateNotice({ locale, text, action }: UpdateNoticeProps) {
 
   return (
     worker && (
-      <div role="status" className={NOTICE}>
+      <div
+        role="status"
+        className="ui-notice fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 z-40 -translate-x-1/2"
+      >
         {text}
         <button
           type="button"

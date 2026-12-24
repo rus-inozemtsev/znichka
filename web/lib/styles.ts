@@ -25,8 +25,4 @@ export const LANGUAGE_LINK =
 
 /** Styles that extend the area of a small control on a touch screen. */
 export const TOUCH_AREA =
-  "relative before:absolute before:-inset-x-3.5 before:-inset-y-2.5 not-pointer-coarse:before:hidden";
-
-/** Styles of a message at the bottom of the window. */
-export const NOTICE =
-  "ui-notice fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 z-40 -translate-x-1/2";
+  "relative before:absolute before:-inset-x-3.5 before:-inset-y-3 not-pointer-coarse:before:hidden";
