@@ -1,30 +1,13 @@
 /**
  * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog
  */
-"use client";
-
-import { useEffect, useRef } from "react";
-import type { Messages } from "@/lib/messages";
+import { KeyName } from "@/components/KeyName";
+import { KEYS_DIALOG_ID } from "@/lib/keys-dialog";
+import type { ComposerMessages } from "@/lib/messages";
 import { ACTION_BUTTON, KEY } from "@/lib/styles";
-import { useKeys } from "@/lib/use-keys";
-
-/** Properties of the list of keys. */
-interface KeysDialogProps {
-  texts: Messages["composer"];
-  onClose: () => void;
-}
 
 /** Window with the keys of the form. */
-export function KeysDialog({ texts, onClose }: KeysDialogProps) {
-  const ref = useRef<HTMLDialogElement>(null);
-  const format = useKeys();
-
-  useEffect(() => {
-    const dialog = ref.current;
-    dialog?.showModal();
-    return () => dialog?.close();
-  }, []);
-
+export function KeysDialog({ texts }: { texts: ComposerMessages }) {
   const rows: [string[], string][] = [
     [["⌘↩"], texts.create],
     [["⌘O"], texts.attachFiles],
@@ -35,10 +18,9 @@ export function KeysDialog({ texts, onClose }: KeysDialogProps) {
 
   return (
     <dialog
-      ref={ref}
-      onClose={onClose}
+      id={KEYS_DIALOG_ID}
       aria-label={texts.keys}
-      className="on-page m-auto w-[calc(100%-2rem)] max-w-dialog rounded-panel bg-background p-6 text-sm text-foreground shadow-xl backdrop:bg-foreground/30"
+      className="m-auto w-[calc(100%-2rem)] max-w-dialog rounded-panel bg-background p-6 text-sm text-foreground shadow-xl backdrop:bg-foreground/30"
     >
       <h2 className="text-lg">{texts.keys}</h2>
       <dl className="mt-4 mb-7 grid grid-cols-[auto_1fr] items-baseline gap-x-6 gap-y-3">
@@ -47,7 +29,7 @@ export function KeysDialog({ texts, onClose }: KeysDialogProps) {
             <dt className="flex gap-1.5">
               {keys.map((key) => (
                 <kbd key={key} className={KEY}>
-                  {format(key)}
+                  <KeyName keys={key} />
                 </kbd>
               ))}
             </dt>

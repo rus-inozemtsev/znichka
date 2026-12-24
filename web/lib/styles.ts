@@ -45,3 +45,11 @@ export const PANEL_BAR =
 /** Styles of the name of a key. */
 export const KEY =
   "rounded-md border border-line bg-surface px-1.5 py-0.5 font-sans text-xs font-medium whitespace-nowrap text-foreground";
+
+/** Styles of an item of a menu. */
+export const MENU_ITEM =
+  "block w-full rounded-control px-3 py-1.5 text-left outline-none hover:bg-hover focus-visible:bg-hover";
+
+/** Styles of the name of a language. */
+export const LANGUAGE_LINK =
+  "border-b border-transparent text-muted outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-foreground/30 aria-[current=page]:border-foreground aria-[current=page]:text-foreground aria-[current=true]:border-foreground aria-[current=true]:text-foreground";

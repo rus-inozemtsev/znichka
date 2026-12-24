@@ -6,37 +6,23 @@ import { Features } from "@/components/Features";
 import { Illustration } from "@/components/Illustration";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Scenery } from "@/components/Scenery";
-import { ABOUT_PATHS } from "@/lib/about";
+import { startLink } from "@/lib/app-links";
 import { DOWNLOAD_URL } from "@/lib/download";
-import { authPageUrl } from "@/lib/env";
-import { LOCALES, type Locale } from "@/lib/locales";
+import type { Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 import { BRAND_BUTTON, BRAND_LINK } from "@/lib/styles";
 
 /** Number of the advantages before the main one. */
 const LEADING_COUNT = 5;
 
-/** Properties of the landing page. */
-interface LandingProps {
-  locale: Locale;
-  /** Leads to the form of a new note instead of the sign-in. */
-  isSignedIn?: boolean;
-}
-
 /** Page about the product. */
-export function Landing({ locale, isSignedIn }: LandingProps) {
+export function Landing({ locale }: { locale: Locale }) {
   const texts = messages[locale];
   const [main, ...rest] = texts.features.slice(LEADING_COUNT);
-  const startUrl = isSignedIn
-    ? LOCALES[locale]
-    : authPageUrl("/sign-up", locale);
   return (
     <div className="flex min-h-svh flex-col">
       <div className="on-ground absolute inset-x-0 top-0 z-10 mx-auto w-full max-w-page px-gutter pt-6">
-        <SiteHeader
-          locale={locale}
-          paths={isSignedIn ? ABOUT_PATHS : LOCALES}
-        />
+        <SiteHeader locale={locale} />
       </div>
       <main className="flex-1 [--cell:5px] sm:[--cell:6px] lg:[--cell:8px]">
         <section className="on-ground relative overflow-hidden bg-brand-ground">
@@ -47,8 +33,9 @@ export function Landing({ locale, isSignedIn }: LandingProps) {
             </h1>
             <p className="mt-4 max-w-xl text-xl text-muted">{texts.lead}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a href={startUrl} className={BRAND_BUTTON}>
-                {isSignedIn ? texts.composer.another : texts.start}
+              <a href={startLink(locale)} className={BRAND_BUTTON}>
+                <span className="signed-in:hidden">{texts.start}</span>
+                <span className="hidden signed-in:inline">{texts.open}</span>
               </a>
               <a
                 href={DOWNLOAD_URL}

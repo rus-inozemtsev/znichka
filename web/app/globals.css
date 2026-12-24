@@ -6,6 +6,7 @@
 @import "./plotno.css";
 
 @custom-variant cookie-notice-closed (&:where([data-cookie-notice="closed"] *));
+@custom-variant signed-in (&:where([data-signed-in] *));
 
 @theme {
   --animate-fall: fall 1400ms ease-out backwards;
@@ -18,12 +19,6 @@
       clip-path: polygon(100% 0, -100% 0, 100% 200%);
     }
   }
-}
-
-/** Colors of the page, kept for the windows that open over the dark first screen. */
-:root {
-  --page-foreground: var(--foreground);
-  --page-muted: var(--muted);
 }
 
 @layer base {
@@ -47,14 +42,6 @@
     --foreground: var(--brand-ground-text);
     --muted: var(--brand-ground-muted);
     --brand-text: var(--brand-ground-mark);
-
-    color: var(--foreground);
-  }
-
-  /** Menus and windows with the colors of the page inside the dark first screen. */
-  .on-page {
-    --foreground: var(--page-foreground);
-    --muted: var(--page-muted);
 
     color: var(--foreground);
   }

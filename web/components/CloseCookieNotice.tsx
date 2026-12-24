@@ -3,7 +3,7 @@
  */
 "use client";
 
-import { COOKIE_NOTICE_CLOSED, COOKIE_NOTICE_KEY } from "@/lib/cookie-notice";
+import { COOKIE_NOTICE_CLOSED, COOKIE_NOTICE_KEY } from "@/lib/document-marks";
 import { PRIMARY_BUTTON } from "@/lib/styles";
 
 /**

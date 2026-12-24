@@ -1,12 +1,11 @@
 /**
  * @see https://nextjs.org/docs/app/api-reference/functions/headers
- * @see https://nextjs.org/docs/app/api-reference/functions/unstable_rethrow
  * @see https://react.dev/reference/react/cache
  */
 import { headers } from "next/headers";
-import { unstable_rethrow } from "next/navigation";
 import { cache } from "react";
-import { apiUrl } from "@/lib/env";
+import { apiUrl, publicUrl } from "@/lib/env";
+import type { Locale } from "@/lib/locales";
 import type { Account } from "@/lib/types";
 
 /**
@@ -34,13 +33,23 @@ export const getAccount = cache(async (): Promise<Account | null> => {
   return response.json();
 });
 
-/** Returns the account of the visitor, or null if the API does not answer. */
-export async function findAccount(): Promise<Account | null> {
-  try {
-    return await getAccount();
-  } catch (error) {
-    unstable_rethrow(error);
-    console.error(error);
-    return null;
+/**
+ * Saves the language in the account of the visitor.
+ *
+ * - does nothing if the visitor is not signed in
+ * - throws an error if the API answers with another error
+ */
+export async function saveAccountLanguage(language: Locale): Promise<void> {
+  const response = await fetch(apiUrl("/api/me"), {
+    method: "PATCH",
+    headers: {
+      "content-type": "application/json",
+      cookie: (await headers()).get("cookie") ?? "",
+      origin: publicUrl().origin,
+    },
+    body: JSON.stringify({ language }),
+  });
+  if (!response.ok && response.status !== 401) {
+    throw new Error(`Znichka API answered with status ${response.status}`);
   }
 }

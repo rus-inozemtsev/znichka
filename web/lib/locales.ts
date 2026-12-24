@@ -15,7 +15,7 @@ export const DEFAULT_LOCALE: Locale = "en";
 export type LocalePaths = Record<Locale, string>;
 
 /** Checks that the website is translated into a language. */
-function isLocale(language: string): language is Locale {
+export function isLocale(language: string): language is Locale {
   return Object.hasOwn(LOCALES, language);
 }
 

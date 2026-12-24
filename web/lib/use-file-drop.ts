@@ -2,8 +2,6 @@
  * @see https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/File_drag_and_drop
  * @see https://react.dev/reference/react/useEffectEvent
  */
-"use client";
-
 import { useEffect, useEffectEvent, useState } from "react";
 
 /** Time without drag events after which the drag is over, in milliseconds. */

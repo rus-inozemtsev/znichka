@@ -1,8 +1,12 @@
 /**
  * @see https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes
+ * @see https://nextjs.org/docs/app/api-reference/functions/generate-static-params
  */
 import { LegalPage } from "@/components/LegalPage";
+import { legalSlugs } from "@/lib/legal";
 import { legalMetadata } from "@/lib/metadata";
+
+export { legalSlugs as generateStaticParams };
 
 /** Properties of the page. */
 interface PageProps {

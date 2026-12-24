@@ -33,13 +33,14 @@ export async function generateMetadata(): Promise<Metadata> {
 /** Page on which a recipient opens a note. */
 export default async function Page() {
   const locale = await getVisitorLocale();
+  const { reader, copy } = messages[locale];
   return (
     <PageFrame locale={locale} isNewTab>
       <PageHeader
         brand={<Brand locale={locale} href={LOCALES[locale]} isNewTab />}
       />
       <main className="mx-auto flex w-full max-w-text flex-1 flex-col gap-4">
-        <Reader locale={locale} />
+        <Reader locale={locale} texts={reader} copyTexts={copy} />
       </main>
     </PageFrame>
   );

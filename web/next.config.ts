@@ -7,6 +7,7 @@
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/redirects
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/proxyClientMaxBodySize
  * @see https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP
+ * @see https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy
  */
 import type { NextConfig } from "next";
 
@@ -36,11 +37,21 @@ const nextConfig: NextConfig = {
         { key: "Referrer-Policy", value: "no-referrer" },
       ],
     },
+    {
+      source: "/app",
+      headers: [{ key: "Referrer-Policy", value: "same-origin" }],
+    },
   ],
   experimental: { proxyClientMaxBodySize: "25mb" },
   redirects: async () => [
     { source: "/en", destination: "/", permanent: true },
     { source: "/en/:path+", destination: "/:path+", permanent: true },
+    { source: "/about", destination: "/", permanent: true },
+    {
+      source: "/:locale(be|ru)/about",
+      destination: "/:locale",
+      permanent: true,
+    },
   ],
   turbopack: {
     root: import.meta.dirname,

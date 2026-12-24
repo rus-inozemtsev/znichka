@@ -1,37 +1,30 @@
 /**
- * @see https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeunload_event
+ * @see https://react.dev/reference/react/useState
  */
-"use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { FileRow } from "@/components/FileRow";
 import type { NoteFile } from "@/lib/crypto";
 import { formatSize, saveArchive, saveFile } from "@/lib/files";
 import type { Locale } from "@/lib/locales";
-import { messages } from "@/lib/messages";
+import type { ReaderMessages } from "@/lib/messages";
 import { PANEL, PANEL_BAR, ACTION_BUTTON, QUIET_BUTTON } from "@/lib/styles";
+import { useLeaveWarning } from "@/lib/use-leave-warning";
 
 /** Properties of the files. */
 interface FilesViewProps {
   files: NoteFile[];
   locale: Locale;
+  texts: ReaderMessages;
 }
 
 /** Files of an opened note. The browser asks before the page is closed until all files are saved. */
-export function FilesView({ files, locale }: FilesViewProps) {
-  const { reader: texts } = messages[locale];
+export function FilesView({ files, locale, texts }: FilesViewProps) {
   const [saved, setSaved] = useState<NoteFile[]>([]);
   const isSaved = files.every((file) => saved.includes(file));
   const isSingle = files.length === 1;
 
-  useEffect(() => {
-    if (isSaved) {
-      return;
-    }
-    const ask = (event: BeforeUnloadEvent) => event.preventDefault();
-    window.addEventListener("beforeunload", ask);
-    return () => window.removeEventListener("beforeunload", ask);
-  }, [isSaved]);
+  useLeaveWarning(!isSaved);
 
   const saveOne = (file: NoteFile) => {
     saveFile(file);

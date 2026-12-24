@@ -13,6 +13,9 @@ const ISSUER = "https://auth.test/api/auth";
 
 const { publicKey, privateKey } = await generateKeyPair("EdDSA");
 
+/** Language of the account in the test auth server. */
+let language: string | null = null;
+
 /** Auth API that knows one session and one public key. */
 const authServer = Bun.serve({
   port: 0,
@@ -24,8 +27,17 @@ const authServer = Bun.serve({
     "/api/auth/get-session": (request) => {
       const user = request.headers.get("cookie")?.match(/session=(\w+)/)?.[1];
       return Response.json(
-        user ? { user: { id: user, name: "Ann", email: "a@a.test" } } : null,
+        user
+          ? { user: { id: user, name: "Ann", email: "a@a.test", language } }
+          : null,
       );
+    },
+    "/api/auth/update-user": async (request) => {
+      if (request.headers.get("origin") !== ORIGIN) {
+        return new Response("{}", { status: 403 });
+      }
+      ({ language } = (await request.json()) as { language: string });
+      return new Response("{}");
     },
     "/api/auth/sign-out": (request) =>
       new Response("{}", {
@@ -259,7 +271,7 @@ test("limits the number of unopened notes of a user", async () => {
 
 test("returns the user and passes on the cookies of the sign-out", async () => {
   const me = await call("a", "GET", "/me");
-  expect(me.body).toEqual({ name: "Ann", email: "a@a.test" });
+  expect(me.body).toEqual({ name: "Ann", email: "a@a.test", language: null });
   const response = await app.handle(
     new Request(`${ORIGIN}/api/sign-out`, {
       method: "POST",
@@ -273,4 +285,19 @@ test("returns the user and passes on the cookies of the sign-out", async () => {
     origin: "https://other.test",
   });
   expect(foreign.status).toBe(401);
+});
+
+test("saves only supported languages in the account", async () => {
+  const change = (language: string) =>
+    call(
+      "a",
+      "PATCH",
+      "/me",
+      { language },
+      { cookie: "session=a", origin: ORIGIN },
+    );
+  expect((await change("be")).status).toBe(204);
+  expect((await change("de")).status).toBe(422);
+  const me = await call("a", "GET", "/me");
+  expect(me.body).toMatchObject({ language: "be" });
 });

@@ -42,3 +42,8 @@ export function legalLinks(locale: Locale) {
     path: legalPaths(slug)[locale],
   }));
 }
+
+/** Returns the last parts of the addresses of all legal documents. */
+export function legalSlugs(): { slug: string }[] {
+  return Object.keys(DOCUMENTS.en).map((slug) => ({ slug }));
+}

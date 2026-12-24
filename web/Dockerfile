@@ -8,7 +8,9 @@ ENV NEXT_TELEMETRY_DISABLED=1
 COPY package.json bun.lock bunfig.toml ./
 RUN bun install --frozen-lockfile
 COPY . .
-RUN bun run build
+# Public address for the pages that are rendered during the build.
+ARG PUBLIC_URL
+RUN PUBLIC_URL=$PUBLIC_URL bun run build
 
 FROM node:24-slim
 WORKDIR /app

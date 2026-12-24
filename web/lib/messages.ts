@@ -2,7 +2,7 @@ import type { IllustrationName } from "@/lib/illustrations";
 import type { Locale } from "@/lib/locales";
 
 /** Texts of the form of a new note. */
-interface ComposerMessages {
+export interface ComposerMessages {
   about: string;
   account: string;
   another: string;
@@ -28,7 +28,7 @@ interface ComposerMessages {
 }
 
 /** Texts of the page on which a note is opened. */
-interface ReaderMessages {
+export interface ReaderMessages {
   title: string;
   description: string;
   copyText: string;
@@ -62,6 +62,7 @@ export interface Messages {
   headline: string;
   lead: string;
   start: string;
+  open: string;
   signIn: string;
   download: string;
   languages: string;
@@ -85,6 +86,7 @@ export const messages: Record<Locale, Messages> = {
     headline: "Запіска, якая адкрываецца адзін\u00a0раз",
     lead: "Адпраўце пароль ці сакрэт спасылкай. Атрымальнік прачытае запіску, і яна знікне, як знічка.",
     start: "Пачаць",
+    open: "Адкрыць",
     signIn: "Увайсці",
     download: "Спампаваць для Mac",
     languages: "Мова",
@@ -212,6 +214,7 @@ export const messages: Record<Locale, Messages> = {
     headline: "Записка, которая открывается один\u00a0раз",
     lead: "Отправьте пароль или секрет ссылкой. Получатель прочитает записку, и она исчезнет, как падающая звезда.",
     start: "Начать",
+    open: "Открыть",
     signIn: "Войти",
     download: "Скачать для Mac",
     languages: "Язык",
@@ -339,6 +342,7 @@ export const messages: Record<Locale, Messages> = {
     headline: "A note that opens only\u00a0once",
     lead: "Send a password or a secret as a link. The recipient reads the note, and it is gone like a shooting star.",
     start: "Get started",
+    open: "Open",
     signIn: "Sign in",
     download: "Download for Mac",
     languages: "Language",
@@ -461,15 +465,3 @@ export const messages: Record<Locale, Messages> = {
     },
   },
 };
-
-/** Returns the text of an API error for the user. */
-export function errorText(texts: ComposerMessages, code: string): string {
-  switch (code) {
-    case "unauthorized":
-      return texts.signedOut;
-    case "too_many_notes":
-      return texts.tooManyNotes;
-    default:
-      return texts.failed;
-  }
-}

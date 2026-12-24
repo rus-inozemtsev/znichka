@@ -1,9 +1,7 @@
 /**
  * @see https://nextjs.org/docs/app/api-reference/functions/generate-metadata
- * @see https://nextjs.org/docs/app/api-reference/functions/connection
  */
 import type { Metadata } from "next";
-import { connection } from "next/server";
 import { publicUrl } from "@/lib/env";
 import { findLegalDocument, legalPaths } from "@/lib/legal";
 import {
@@ -25,15 +23,13 @@ interface PageInfo {
 /**
  * Builds the metadata of a page in one language.
  *
- * - waits for a request to read the public address
  * - sets the canonical address and the addresses in the other languages
  * - fills the preview card
  */
-async function pageMetadata(
+function pageMetadata(
   locale: Locale,
   { title, description, paths }: PageInfo,
-): Promise<Metadata> {
-  await connection();
+): Metadata {
   const url = paths[locale];
   return {
     metadataBase: publicUrl(),
@@ -56,7 +52,7 @@ async function pageMetadata(
 }
 
 /** Builds the metadata of the home page in one language. */
-export function homeMetadata(locale: Locale): Promise<Metadata> {
+export function homeMetadata(locale: Locale): Metadata {
   const { title, description } = messages[locale];
   return pageMetadata(locale, { title, description, paths: LOCALES });
 }
@@ -67,10 +63,7 @@ export function homeMetadata(locale: Locale): Promise<Metadata> {
  * - finds the document by the last part of the address
  * - returns empty metadata if there is no such document
  */
-export async function legalMetadata(
-  locale: Locale,
-  slug: string,
-): Promise<Metadata> {
+export function legalMetadata(locale: Locale, slug: string): Metadata {
   const document = findLegalDocument(locale, slug);
   if (!document) {
     return {};

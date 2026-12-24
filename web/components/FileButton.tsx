@@ -5,13 +5,13 @@ import type { RefObject } from "react";
 import { Shortcut } from "@/components/Shortcut";
 import { formatSize, MAX_TOTAL_SIZE, totalSize } from "@/lib/files";
 import type { Locale } from "@/lib/locales";
-import { messages } from "@/lib/messages";
 import { QUIET_BUTTON } from "@/lib/styles";
 
 /** Properties of the button. */
 interface FileButtonProps {
   locale: Locale;
   files: File[];
+  label: string;
   /** Hidden input that opens the file dialog. */
   inputRef: RefObject<HTMLInputElement | null>;
   onAdd: (files: File[]) => void;
@@ -21,6 +21,7 @@ interface FileButtonProps {
 export function FileButton({
   locale,
   files,
+  label,
   inputRef,
   onAdd,
 }: FileButtonProps) {
@@ -41,7 +42,7 @@ export function FileButton({
         onClick={() => inputRef.current?.click()}
         className={QUIET_BUTTON}
       >
-        {messages[locale].composer.attachFiles}
+        {label}
         <Shortcut keys="⌘O" />
       </button>
       {files.length > 0 && (

@@ -10,11 +10,13 @@ import { env } from "./env";
 /** Methods that do not change data. */
 const SAFE_METHODS = ["GET", "HEAD"];
 
-/** User who sent a request. The name and the email are known only for a session cookie. */
+/** User who sent a request. The name, the email and the language are known only for a session cookie. */
 interface User {
   id: string;
   name: string | null;
   email: string | null;
+  /** Language of the account, or null if the user has not chosen one. */
+  language: string | null;
 }
 
 /** Public keys of the auth service. */
@@ -35,7 +37,9 @@ async function verifyToken(token: string): Promise<User | null> {
       typ: "at+jwt",
       requiredClaims: ["sub", "exp", "azp"],
     });
-    return payload.sub ? { id: payload.sub, name: null, email: null } : null;
+    return payload.sub
+      ? { id: payload.sub, name: null, email: null, language: null }
+      : null;
   } catch (error) {
     const isRejected =
       error instanceof errors.JWTClaimValidationFailed ||
@@ -72,8 +76,8 @@ async function verifyCookie(cookie: string): Promise<User | null> {
   if (!session) {
     return null;
   }
-  const { id, name, email } = session.user;
-  return { id, name, email };
+  const { id, name, email, language } = session.user;
+  return { id, name, email, language: language ?? null };
 }
 
 /**

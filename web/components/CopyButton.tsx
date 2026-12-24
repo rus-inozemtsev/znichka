@@ -1,8 +1,6 @@
 /**
  * @see https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText
  */
-"use client";
-
 import { useState } from "react";
 import type { Messages } from "@/lib/messages";
 import { ACTION_BUTTON, QUIET_BUTTON } from "@/lib/styles";
