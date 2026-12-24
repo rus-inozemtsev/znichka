@@ -43,6 +43,7 @@ interface ReaderMessages {
   ready: string;
   readyHint: string;
   retry: string;
+  write: string;
   save: string;
   saveAll: string;
   saveAllHint: string;
@@ -113,7 +114,7 @@ export const messages: Record<Locale, Messages> = {
     composer: {
       about: "Пра Znichka",
       account: "Акаўнт",
-      another: "Яшчэ адна запіска",
+      another: "Новая запіска",
       attachFiles: "Прыкласці файлы",
       copyLink: "Скапіяваць спасылку",
       create: "Стварыць спасылку",
@@ -122,7 +123,7 @@ export const messages: Record<Locale, Messages> = {
       filesTooLarge: "Можна прыкласці да 100 файлаў, разам не больш за 20 МБ.",
       folder: "Папку прыкласці нельга. Спачатку зрабіце з яе архіў.",
       heading: "Новая запіска",
-      hint: "Запіску можна адкрыць адзін раз на працягу 7 дзён. Стварыць спасылку: ⌘↩ або Ctrl+Enter. Прыкласці файлы, разам да 20 МБ: ⌘O або Ctrl+O, можна і перацягнуць ці ўставіць з буфера.",
+      hint: "Запіска адкрыецца адзін раз на працягу 7 дзён. Файлы, разам да 20 МБ, можна перацягнуць сюды або ўставіць з буфера.",
       link: "Спасылка на запіску",
       linkHint:
         "Скапіруйце яе зараз: пазней паказаць спасылку мы не зможам. Самі яе не адкрывайце, інакш запіска знікне.",
@@ -158,6 +159,7 @@ export const messages: Record<Locale, Messages> = {
       ready: "Вам запіска",
       readyHint: "Яна адкрыецца толькі адзін раз і адразу знікне з сервера.",
       retry: "Паспрабаваць яшчэ раз",
+      write: "Напісаць сваю запіску",
       save: "Захаваць",
       saveAll: "Захаваць усе (ZIP)",
       saveAllHint:
@@ -210,7 +212,7 @@ export const messages: Record<Locale, Messages> = {
     composer: {
       about: "О Znichka",
       account: "Аккаунт",
-      another: "Ещё одна записка",
+      another: "Новая записка",
       attachFiles: "Приложить файлы",
       copyLink: "Скопировать ссылку",
       create: "Создать ссылку",
@@ -219,7 +221,7 @@ export const messages: Record<Locale, Messages> = {
       filesTooLarge: "Можно приложить до 100 файлов, вместе не больше 20 МБ.",
       folder: "Папку приложить нельзя. Сначала сделайте из неё архив.",
       heading: "Новая записка",
-      hint: "Записку можно открыть один раз в течение 7 дней. Создать ссылку: ⌘↩ или Ctrl+Enter. Приложить файлы, вместе до 20 МБ: ⌘O или Ctrl+O, можно и перетащить или вставить из буфера.",
+      hint: "Записка откроется один раз в течение 7 дней. Файлы, вместе до 20 МБ, можно перетащить сюда или вставить из буфера.",
       link: "Ссылка на записку",
       linkHint:
         "Скопируйте её сейчас: позже показать ссылку мы не сможем. Сами её не открывайте, иначе записка исчезнет.",
@@ -255,6 +257,7 @@ export const messages: Record<Locale, Messages> = {
       ready: "Вам записка",
       readyHint: "Она откроется только один раз и сразу исчезнет с сервера.",
       retry: "Попробовать ещё раз",
+      write: "Написать свою записку",
       save: "Сохранить",
       saveAll: "Сохранить все (ZIP)",
       saveAllHint:
@@ -307,7 +310,7 @@ export const messages: Record<Locale, Messages> = {
     composer: {
       about: "About Znichka",
       account: "Account",
-      another: "Another note",
+      another: "New note",
       attachFiles: "Attach files",
       copyLink: "Copy link",
       create: "Create link",
@@ -316,7 +319,7 @@ export const messages: Record<Locale, Messages> = {
       filesTooLarge: "You can attach up to 100 files, 20 MB in total.",
       folder: "You cannot attach a folder. Compress it first.",
       heading: "New note",
-      hint: "The note can be opened once within 7 days. To create the link, press ⌘↩ or Ctrl+Enter. To attach files, up to 20 MB in total, press ⌘O or Ctrl+O, drop them or paste them.",
+      hint: "The note opens once, within 7 days. You can drop files here or paste them, up to 20 MB in total.",
       link: "Link to the note",
       linkHint:
         "Copy it now: we cannot show the link again. Do not open it yourself, or the note will be gone.",
@@ -353,6 +356,7 @@ export const messages: Record<Locale, Messages> = {
       readyHint:
         "It opens only once and disappears from the server right away.",
       retry: "Try again",
+      write: "Write your own note",
       save: "Save",
       saveAll: "Save all (ZIP)",
       saveAllHint:

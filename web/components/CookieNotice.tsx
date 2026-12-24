@@ -2,7 +2,6 @@ import { CloseCookieNotice } from "@/components/CloseCookieNotice";
 import { legalPaths } from "@/lib/legal";
 import type { Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
-import { TEXT_BUTTON } from "@/lib/styles";
 
 /**
  * Message about cookies over the page.
@@ -15,14 +14,14 @@ export function CookieNotice({ locale }: { locale: Locale }) {
   return (
     <aside
       aria-label={texts.title}
-      className="fixed inset-x-4 bottom-4 z-30 flex flex-col items-start gap-3 rounded-lg border border-line bg-background p-4 text-base shadow-lg sm:left-auto sm:max-w-sm cookie-notice-closed:hidden"
+      className="fixed inset-x-4 bottom-4 z-30 flex flex-col items-start gap-3 rounded-lg border border-line bg-background p-4 text-sm shadow-lg sm:left-auto sm:max-w-sm cookie-notice-closed:hidden"
     >
       <p className="leading-snug">
         {texts.text}{" "}
         <a
           href={legalPaths("privacy")[locale]}
           target="_blank"
-          className={TEXT_BUTTON}
+          className="border-b border-foreground/25 hover:border-foreground"
         >
           {texts.more}
         </a>

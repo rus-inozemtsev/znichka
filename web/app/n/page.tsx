@@ -3,6 +3,7 @@
  */
 import type { Metadata } from "next";
 import { Brand } from "@/components/Brand";
+import { PageHeader } from "@/components/PageHeader";
 import { PageFrame } from "@/components/PageFrame";
 import { Reader } from "@/components/Reader";
 import { LOCALES } from "@/lib/locales";
@@ -24,10 +25,10 @@ export default async function Page() {
   const locale = await getVisitorLocale();
   return (
     <PageFrame locale={locale} isNewTab>
-      <header>
-        <Brand locale={locale} href={LOCALES[locale]} isNewTab />
-      </header>
-      <main className="flex flex-1 flex-col items-start gap-5">
+      <PageHeader
+        brand={<Brand locale={locale} href={LOCALES[locale]} isNewTab />}
+      />
+      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4">
         <Reader locale={locale} />
       </main>
     </PageFrame>

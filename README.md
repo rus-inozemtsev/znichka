@@ -87,3 +87,5 @@ Compose `znichka` in Dokploy, project plotno.by, branch `main`. The variables ar
 ## License
 
 The code is available under the [Apache License 2.0](LICENSE). You may read, change and distribute it if you keep the license and the [NOTICE](NOTICE) file with the link to the original source.
+
+The interface uses the [Commissioner](https://github.com/kosbarts/Commissioner) font under the SIL Open Font License, see `web/fonts/OFL.txt`.

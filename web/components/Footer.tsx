@@ -38,13 +38,13 @@ export function Footer({ locale, isNewTab }: FooterProps) {
   const target = isNewTab ? "_blank" : undefined;
   const links = [...legalLinks(locale), { title: "GitHub", path: GITHUB_URL }];
   return (
-    <footer className="flex flex-col gap-x-5 gap-y-3 text-base text-muted sm:flex-row sm:flex-wrap sm:items-baseline">
+    <footer className="flex flex-col gap-x-5 gap-y-3 text-sm text-muted sm:flex-row sm:flex-wrap sm:items-baseline">
       <p className="sm:mr-auto">
         <a href={ABOUT_PATHS[locale]} target={target} className={LINK}>
           {messages[locale].title}
         </a>
       </p>
-      <nav className="flex flex-col items-start gap-3 sm:flex-row sm:gap-5">
+      <nav className="flex flex-wrap items-baseline gap-x-5 gap-y-3">
         <a href={DOWNLOAD_URL} className={`hidden sm:inline ${LINK}`}>
           {messages[locale].download}
         </a>

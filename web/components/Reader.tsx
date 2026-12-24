@@ -8,6 +8,7 @@
 import { useEffect, useState } from "react";
 import { CopyButton } from "@/components/CopyButton";
 import { FilesView } from "@/components/FilesView";
+import { ReaderCard } from "@/components/ReaderCard";
 import { ApiError, send, sendForBytes } from "@/lib/api";
 import {
   deriveKeys,
@@ -17,9 +18,14 @@ import {
   unsealFiles,
   unsealNote,
 } from "@/lib/crypto";
-import type { Locale } from "@/lib/locales";
+import { LOCALES, type Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
-import { PRIMARY_BUTTON, TEXT_BUTTON } from "@/lib/styles";
+import {
+  PANEL,
+  PANEL_BAR,
+  PRIMARY_BUTTON,
+  SECONDARY_BUTTON,
+} from "@/lib/styles";
 
 /** Stage of reading a note. */
 type Stage =
@@ -110,6 +116,14 @@ async function openNote(id: string, key: CryptoKey): Promise<Stage> {
   }
 }
 
+/** Returns the reminder to save the files. */
+function filesHint(
+  files: NoteFile[],
+  texts: { saveFileHint: string; saveAllHint: string },
+): string {
+  return files.length === 1 ? texts.saveFileHint : texts.saveAllHint;
+}
+
 /** Note of the link. It is opened only after a press of the button. */
 export function Reader({ locale }: { locale: Locale }) {
   const { reader: texts, copy } = messages[locale];
@@ -124,13 +138,11 @@ export function Reader({ locale }: { locale: Locale }) {
 
   switch (stage.kind) {
     case "loading":
-      return <p className="text-muted">{texts.loading}</p>;
+      return <p className="m-auto text-muted">{texts.loading}</p>;
     case "ready":
       return (
-        <>
-          <h1 className="text-3xl">{texts.ready}</h1>
-          <p>{texts.readyHint}</p>
-          {stage.hasFile && <p>{texts.fileHint}</p>}
+        <ReaderCard title={texts.ready} text={texts.readyHint}>
+          {stage.hasFile && <p className="text-muted">{texts.fileHint}</p>}
           <button
             type="button"
             autoFocus
@@ -138,51 +150,58 @@ export function Reader({ locale }: { locale: Locale }) {
               setStage({ kind: "loading" });
               setStage(await openNote(stage.id, stage.key));
             }}
-            className={PRIMARY_BUTTON}
+            className={`mt-2 ${PRIMARY_BUTTON}`}
           >
             {texts.open}
           </button>
-        </>
+        </ReaderCard>
       );
-    case "opened":
+    case "opened": {
+      const hasFiles = stage.files.length > 0;
       return (
         <>
-          <h1 className="text-3xl">{texts.opened}</h1>
+          <h1 className="text-2xl">{texts.opened}</h1>
           {stage.text && (
-            <>
-              <pre className="w-full rounded-lg border border-line bg-white px-4 py-3 font-mono text-base wrap-anywhere whitespace-pre-wrap">
+            <div className={PANEL}>
+              <pre className="min-h-24 px-4 py-3 font-mono text-base wrap-anywhere whitespace-pre-wrap">
                 {stage.text}
               </pre>
-              <CopyButton
-                text={stage.text}
-                label={texts.copyText}
-                texts={copy}
-                hasFocus={stage.files.length === 0}
-              />
-            </>
+              <div className={PANEL_BAR}>
+                <CopyButton
+                  text={stage.text}
+                  label={texts.copyText}
+                  texts={copy}
+                  isPrimary={!hasFiles}
+                  hasFocus={!hasFiles}
+                />
+              </div>
+            </div>
           )}
-          {stage.files.length > 0 && (
-            <FilesView files={stage.files} locale={locale} />
-          )}
-          <p>{texts.openedHint}</p>
+          {hasFiles && <FilesView files={stage.files} locale={locale} />}
+          <p className="text-sm text-muted">
+            {texts.openedHint} {hasFiles && filesHint(stage.files, texts)}
+          </p>
         </>
       );
+    }
     default:
       return (
-        <>
-          <h1 className="text-3xl">{texts[stage.kind]}</h1>
-          <p>{texts[`${stage.kind}Hint`]}</p>
-          {stage.kind === "failed" && (
+        <ReaderCard title={texts[stage.kind]} text={texts[`${stage.kind}Hint`]}>
+          {stage.kind === "failed" ? (
             <button
               type="button"
               autoFocus
               onClick={() => window.location.reload()}
-              className={TEXT_BUTTON}
+              className={`mt-2 ${PRIMARY_BUTTON}`}
             >
               {texts.retry}
             </button>
+          ) : (
+            <a href={LOCALES[locale]} className={`mt-2 ${SECONDARY_BUTTON}`}>
+              {texts.write}
+            </a>
           )}
-        </>
+        </ReaderCard>
       );
   }
 }

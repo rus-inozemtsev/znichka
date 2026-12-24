@@ -3,6 +3,7 @@
  */
 import { notFound } from "next/navigation";
 import { Brand } from "@/components/Brand";
+import { PageHeader } from "@/components/PageHeader";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { PageFrame } from "@/components/PageFrame";
 import { findLegalDocument, legalPaths } from "@/lib/legal";
@@ -27,17 +28,16 @@ export function LegalPage({ locale, slug }: { locale: Locale; slug: string }) {
   }
   return (
     <PageFrame locale={locale}>
-      <header className="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <span className="mr-auto">
-          <Brand locale={locale} href={LOCALES[locale]} />
-        </span>
+      <PageHeader brand={<Brand locale={locale} href={LOCALES[locale]} />}>
         <LanguageSwitcher
           current={locale}
           label={messages[locale].languages}
           paths={legalPaths(slug)}
         />
-      </header>
-      <main className={`flex-1 ${TEXT}`}>
+      </PageHeader>
+      <main
+        className={`mx-auto w-full max-w-2xl flex-1 leading-relaxed ${TEXT}`}
+      >
         <h1 className="text-4xl">{document.title}</h1>
         {document.body}
       </main>

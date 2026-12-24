@@ -14,16 +14,19 @@ import {
 } from "react";
 import { AccountMenu } from "@/components/AccountMenu";
 import { Brand } from "@/components/Brand";
+import { PageHeader } from "@/components/PageHeader";
 import { CopyButton } from "@/components/CopyButton";
-import { FileField } from "@/components/FileField";
+import { FileButton } from "@/components/FileButton";
+import { FileList } from "@/components/FileList";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { Shortcut } from "@/components/Shortcut";
 import { ABOUT_PATHS } from "@/lib/about";
 import { ApiError, send } from "@/lib/api";
 import { sealNote } from "@/lib/crypto";
 import { canAttach, hasFolder } from "@/lib/files";
 import type { Locale } from "@/lib/locales";
 import { errorText, messages } from "@/lib/messages";
-import { FIELD, PRIMARY_BUTTON, TEXT_BUTTON } from "@/lib/styles";
+import { PANEL, PANEL_BAR, PRIMARY_BUTTON, QUIET_BUTTON } from "@/lib/styles";
 import type { Account } from "@/lib/types";
 import { useFileDrop } from "@/lib/use-file-drop";
 
@@ -139,10 +142,7 @@ export function Composer({ locale, account, accountUrl }: ComposerProps) {
 
   return (
     <>
-      <header className="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <span className="mr-auto">
-          <Brand locale={locale} isNewTab />
-        </span>
+      <PageHeader brand={<Brand locale={locale} isNewTab />}>
         <LanguageSwitcher current={locale} label={languages} />
         <AccountMenu
           account={account}
@@ -152,34 +152,36 @@ export function Composer({ locale, account, accountUrl }: ComposerProps) {
           aboutUrl={ABOUT_PATHS[locale]}
           onSignOut={signOut}
         />
-      </header>
+      </PageHeader>
       {isDragging && (
-        <p className="pointer-events-none fixed inset-4 z-40 flex items-center justify-center rounded-2xl border-2 border-dashed border-foreground bg-background/90 font-heading text-2xl font-semibold">
+        <p className="pointer-events-none fixed inset-4 z-40 flex items-center justify-center rounded-2xl border-2 border-dashed border-foreground bg-background/90 text-center text-2xl font-semibold">
           {texts.dropFiles}
         </p>
       )}
-      <main className="flex flex-1 flex-col items-start gap-5">
+      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4">
         {link ? (
           <>
-            <h1 className="text-3xl">{texts.ready}</h1>
-            <input
-              readOnly
-              value={link}
-              aria-label={texts.link}
-              onFocus={(event) => event.target.select()}
-              className={`font-mono text-base ${FIELD}`}
-            />
-            <p>{texts.linkHint}</p>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <CopyButton text={link} label={texts.copyLink} texts={copy} />
-              <button
-                type="button"
-                onClick={() => setLink("")}
-                className={TEXT_BUTTON}
-              >
-                {texts.another}
-              </button>
+            <h1 className="text-2xl">{texts.ready}</h1>
+            <div className={PANEL}>
+              <input
+                readOnly
+                value={link}
+                aria-label={texts.link}
+                onFocus={(event) => event.target.select()}
+                className="w-full px-4 py-4 font-mono text-base text-ellipsis outline-none"
+              />
+              <div className={PANEL_BAR}>
+                <CopyButton text={link} label={texts.copyLink} texts={copy} />
+                <button
+                  type="button"
+                  onClick={() => setLink("")}
+                  className={`ml-auto ${QUIET_BUTTON}`}
+                >
+                  {texts.another}
+                </button>
+              </div>
             </div>
+            <p className="text-muted">{texts.linkHint}</p>
           </>
         ) : (
           <form
@@ -191,43 +193,48 @@ export function Composer({ locale, account, accountUrl }: ComposerProps) {
                 attachFrom(event.clipboardData);
               }
             }}
-            className="flex w-full flex-col items-start gap-5"
+            className="flex flex-col gap-4"
           >
-            <h1 className="text-3xl">
+            <h1 className="text-2xl">
               <label htmlFor="note">{texts.heading}</label>
             </h1>
-            <textarea
-              id="note"
-              ref={noteInput}
-              value={text}
-              onChange={(event) => setText(event.target.value)}
-              placeholder={texts.placeholder}
-              maxLength={MAX_LENGTH}
-              rows={8}
-              autoFocus
-              aria-describedby="note-hint"
-              aria-keyshortcuts="Meta+Enter Control+Enter Meta+O Control+O"
-              autoComplete="off"
-              spellCheck={false}
-              className={`font-mono text-base ${FIELD}`}
-            />
-            <FileField
-              locale={locale}
-              files={files}
-              inputRef={fileInput}
-              onAdd={attach}
-              onRemove={remove}
-            />
-            <p id="note-hint" className="text-base text-muted">
+            <div className={`${PANEL} focus-within:border-foreground/40`}>
+              <textarea
+                id="note"
+                ref={noteInput}
+                value={text}
+                onChange={(event) => setText(event.target.value)}
+                placeholder={texts.placeholder}
+                maxLength={MAX_LENGTH}
+                rows={9}
+                autoFocus
+                aria-describedby="note-hint"
+                aria-keyshortcuts="Meta+Enter Control+Enter Meta+O Control+O"
+                autoComplete="off"
+                spellCheck={false}
+                className="block w-full resize-none px-4 py-3 font-mono text-base outline-none"
+              />
+              <FileList locale={locale} files={files} onRemove={remove} />
+              <div className={PANEL_BAR}>
+                <FileButton
+                  locale={locale}
+                  files={files}
+                  inputRef={fileInput}
+                  onAdd={attach}
+                />
+                <button
+                  type="submit"
+                  disabled={isPending || isEmpty}
+                  className={`ml-auto ${PRIMARY_BUTTON}`}
+                >
+                  {texts.create}
+                  <Shortcut keys="⌘↩" />
+                </button>
+              </div>
+            </div>
+            <p id="note-hint" className="text-sm text-muted">
               {texts.hint}
             </p>
-            <button
-              type="submit"
-              disabled={isPending || isEmpty}
-              className={PRIMARY_BUTTON}
-            >
-              {texts.create}
-            </button>
           </form>
         )}
         {error && (

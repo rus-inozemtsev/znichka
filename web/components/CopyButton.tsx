@@ -5,13 +5,15 @@
 
 import { useState } from "react";
 import type { Messages } from "@/lib/messages";
-import { PRIMARY_BUTTON } from "@/lib/styles";
+import { PRIMARY_BUTTON, SECONDARY_BUTTON } from "@/lib/styles";
 
 /** Properties of the copy button. */
 interface CopyButtonProps {
   text: string;
   label: string;
   texts: Messages["copy"];
+  /** Shows the button as the main one of the page. */
+  isPrimary?: boolean;
   /** Moves the focus to the button when it appears. */
   hasFocus?: boolean;
 }
@@ -21,31 +23,37 @@ export function CopyButton({
   text,
   label,
   texts,
+  isPrimary = true,
   hasFocus = true,
 }: CopyButtonProps) {
-  const [status, setStatus] = useState("");
+  const [isCopied, setIsCopied] = useState(false);
+  const [hasFailed, setHasFailed] = useState(false);
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(text);
-      setStatus(texts.copied);
+      setIsCopied(true);
+      setHasFailed(false);
     } catch {
-      setStatus(texts.failed);
+      setHasFailed(true);
     }
   };
 
   return (
-    <span className="inline-flex items-center gap-4">
+    <span className="inline-flex flex-wrap items-center gap-x-4 gap-y-2">
       <button
         type="button"
         autoFocus={hasFocus}
         onClick={copy}
-        className={PRIMARY_BUTTON}
+        className={isPrimary ? PRIMARY_BUTTON : SECONDARY_BUTTON}
       >
-        {label}
+        {isCopied ? `✓ ${texts.copied}` : label}
       </button>
-      <span role="status" className="text-base text-muted">
-        {status}
+      <span
+        role="status"
+        className={hasFailed ? "text-sm text-danger" : "sr-only"}
+      >
+        {hasFailed ? texts.failed : isCopied && texts.copied}
       </span>
     </span>
   );

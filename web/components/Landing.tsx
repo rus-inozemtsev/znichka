@@ -2,6 +2,7 @@
  * @see https://tailwindcss.com/docs/responsive-design
  */
 import { Brand } from "@/components/Brand";
+import { PageHeader } from "@/components/PageHeader";
 import { Footer } from "@/components/Footer";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Star } from "@/components/Star";
@@ -26,11 +27,8 @@ export function Landing({ locale, isSignedIn }: LandingProps) {
     ? LOCALES[locale]
     : authPageUrl("/sign-up", locale);
   return (
-    <div className="mx-auto flex min-h-svh w-full max-w-5xl flex-col px-6 py-6">
-      <header className="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <span className="mr-auto">
-          <Brand locale={locale} />
-        </span>
+    <div className="mx-auto flex min-h-svh w-full max-w-5xl flex-col px-5 py-5 sm:px-6 sm:py-6">
+      <PageHeader brand={<Brand locale={locale} />}>
         <LanguageSwitcher
           current={locale}
           label={texts.languages}
@@ -41,8 +39,8 @@ export function Landing({ locale, isSignedIn }: LandingProps) {
             {texts.signIn}
           </a>
         )}
-      </header>
-      <main className="flex flex-1 flex-col justify-center gap-16 py-14">
+      </PageHeader>
+      <main className="flex flex-1 flex-col justify-center gap-16 py-10 sm:py-14">
         <section className="grid items-center gap-10 md:grid-cols-[1fr_auto] md:gap-16">
           <div className="flex flex-col items-start gap-6">
             <h1 className="text-4xl leading-tight text-balance sm:text-5xl sm:leading-tight">
@@ -62,7 +60,7 @@ export function Landing({ locale, isSignedIn }: LandingProps) {
             </div>
           </div>
           <Star
-            className="order-first size-40 md:order-none md:size-72"
+            className="order-first size-32 md:order-none md:size-72"
             label={texts.ornament}
             isAnimated
           />
@@ -71,7 +69,7 @@ export function Landing({ locale, isSignedIn }: LandingProps) {
           {texts.features.map(({ title, text }) => (
             <li key={title} className="border-t border-line pt-4">
               <h2 className="text-xl">{title}</h2>
-              <p className="mt-1">{text}</p>
+              <p className="mt-1 text-lg">{text}</p>
             </li>
           ))}
         </ul>

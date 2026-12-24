@@ -4,11 +4,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { FileRow } from "@/components/FileRow";
 import type { NoteFile } from "@/lib/crypto";
 import { formatSize, saveArchive, saveFile } from "@/lib/files";
 import type { Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
-import { PRIMARY_BUTTON, TEXT_BUTTON } from "@/lib/styles";
+import { PANEL, PANEL_BAR, PRIMARY_BUTTON, QUIET_BUTTON } from "@/lib/styles";
 
 /** Properties of the files. */
 interface FilesViewProps {
@@ -47,44 +48,40 @@ export function FilesView({ files, locale }: FilesViewProps) {
   };
 
   return (
-    <section className="flex w-full flex-col items-start gap-3 rounded-lg border border-line px-4 py-3">
-      <button
-        type="button"
-        autoFocus
-        onClick={saveAll}
-        className={PRIMARY_BUTTON}
-      >
-        {isSingle ? texts.saveFile : texts.saveAll}
-      </button>
-      <ul className="w-full divide-y divide-line">
+    <section className={PANEL}>
+      <ul className="divide-y divide-line">
         {files.map((file, index) => (
-          <li
+          <FileRow
             key={`${index} ${file.name}`}
-            className="flex items-baseline gap-4 py-2"
+            name={file.name}
+            details={
+              formatSize(file.content.size, locale) +
+              (saved.includes(file) ? ` · ${texts.saved}` : "")
+            }
           >
-            <span className="min-w-0 flex-1 wrap-anywhere">
-              {file.name}{" "}
-              <span className="text-base text-muted">
-                {formatSize(file.content.size, locale)}
-                {saved.includes(file) && ` · ${texts.saved}`}
-              </span>
-            </span>
             {!isSingle && (
               <button
                 type="button"
                 aria-label={`${texts.save}: ${file.name}`}
                 onClick={() => saveOne(file)}
-                className={TEXT_BUTTON}
+                className={QUIET_BUTTON}
               >
                 {texts.save}
               </button>
             )}
-          </li>
+          </FileRow>
         ))}
       </ul>
-      <p className="text-base">
-        {isSingle ? texts.saveFileHint : texts.saveAllHint}
-      </p>
+      <div className={PANEL_BAR}>
+        <button
+          type="button"
+          autoFocus
+          onClick={saveAll}
+          className={PRIMARY_BUTTON}
+        >
+          {isSingle ? texts.saveFile : texts.saveAll}
+        </button>
+      </div>
     </section>
   );
 }
