@@ -36,7 +36,7 @@ export function AppMenu({ locale }: { locale: Locale }) {
         popover="auto"
         className="absolute inset-auto top-[calc(4.25rem+env(safe-area-inset-top))] right-[max(var(--spacing-gutter),calc((100%-var(--container-page))/2+var(--spacing-gutter)))] w-max min-w-48 rounded-panel border border-line bg-background p-1.5 text-base text-foreground shadow-lg"
       >
-        <a href={DOWNLOAD_URL} className={MENU_ITEM}>
+        <a href={DOWNLOAD_URL} className={`sm:hidden ${MENU_ITEM}`}>
           {download}
         </a>
         <InstallItem label={install.title} />
