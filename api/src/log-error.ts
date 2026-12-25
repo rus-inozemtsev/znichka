@@ -9,23 +9,27 @@ import { DrizzleQueryError } from "drizzle-orm";
 /**
  * Writes an error to the log without the values of a database query.
  *
- * - writes the text of a failed query with placeholders and the codes of its error
+ * - writes the text of a failed query with placeholders
+ * - writes the codes and the names from an error of the database
  * - writes any other error as it is
  */
 export function logError(error: unknown): void {
-  if (!(error instanceof DrizzleQueryError)) {
+  const isQueryError = error instanceof DrizzleQueryError;
+  const cause = isQueryError ? error.cause : error;
+  if (!isQueryError && !(cause instanceof SQL.PostgresError)) {
     console.error(error);
     return;
   }
-  const { query, cause } = error;
-  const { code, errno, table, constraint } =
+  const { code, errno, table, column, constraint, routine } =
     cause instanceof SQL.PostgresError ? cause : {};
-  console.error("Failed query:", {
-    query,
-    cause: cause?.name,
+  console.error("Database query failed:", {
+    query: isQueryError ? error.query : undefined,
+    cause: cause instanceof Error ? cause.name : undefined,
     code,
     errno,
     table,
+    column,
     constraint,
+    routine,
   });
 }

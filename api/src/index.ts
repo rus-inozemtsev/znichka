@@ -14,7 +14,12 @@ import { forgetSenders } from "./sender-limits";
 /** Cron expression on which Bun.cron invokes the cleanup. */
 const CLEANUP_SCHEDULE = "*/10 * * * *";
 
-await migrate(db, { migrationsFolder: "drizzle" });
+try {
+  await migrate(db, { migrationsFolder: "drizzle" });
+} catch (error) {
+  logError(error);
+  process.exit(1);
+}
 
 Bun.cron(CLEANUP_SCHEDULE, async () => {
   forgetSenders();

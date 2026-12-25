@@ -14,6 +14,7 @@ process.env.PUBLIC_URL = ORIGIN;
 
 const { app } = await import("../src/app");
 const { db } = await import("../src/db/client");
+const { logError } = await import("../src/log-error");
 const { notes } = await import("../src/db/schema");
 const { deleteExpiredNotes } = await import("../src/routes/notes");
 
@@ -260,6 +261,24 @@ test("does not write a note to the log when the database fails", async () => {
     expect(written).not.toContain(ciphertext);
   } finally {
     await db.execute(sql`alter table notes drop constraint broken`);
+    log.mockRestore();
+  }
+});
+
+test("does not write the values from an error of the database without a query", async () => {
+  const log = spyOn(console, "error").mockImplementation(() => {});
+  const failure = db.$client.unsafe("select 'secret-value'::int");
+  const error = await failure.then(
+    () => null,
+    (reason: unknown) => reason,
+  );
+  try {
+    expect(inspect(error)).toContain("secret-value");
+    logError(error);
+    const written = inspect(log.mock.calls, { depth: null });
+    expect(written).toContain("22P02");
+    expect(written).not.toContain("secret-value");
+  } finally {
     log.mockRestore();
   }
 });
