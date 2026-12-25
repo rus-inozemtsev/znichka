@@ -10,7 +10,8 @@
   "packageManager": "bun@1.5.0",
   "dependencies": {
     "drizzle-orm": "0.45.4",
-    "elysia": "1.4.34"
+    "elysia": "2.0.0-rc.13",
+    "typebox": "1.4.12"
   },
   "devDependencies": {
     "bun-types": "1.5.0",

@@ -203,3 +203,38 @@ test("accepts notes of old applications and rejects pages of other websites", as
   expect(await create({ authorization: "Bearer token" })).toBe(201);
   expect(await create({ origin: "https://other.test" })).toBe(403);
 });
+
+test("answers with the format of its errors to requests that it does not read", async () => {
+  const create = (type: string, body: string) =>
+    app.handle(
+      new Request(`${ORIGIN}/api/notes`, {
+        method: "POST",
+        headers: { "content-type": type, "cf-connecting-ip": "198.51.100.5" },
+        body,
+      }),
+    );
+  const note = JSON.stringify({ id: newId(), ciphertext: "abc" });
+  for (const [type, body] of [
+    ["text/plain", note],
+    ["text/plain; j=1", note],
+    ["application/octet-stream", note],
+    ["application/json", "{"],
+    ["multipart/form-data; boundary=x", "abc"],
+  ] as const) {
+    const response = await create(type, body);
+    expect(response.status).toBe(422);
+    expect(await response.json()).toEqual({ error: "invalid_request" });
+  }
+  const unknown = await send("GET", "/unknown");
+  expect(unknown).toEqual({ status: 404, body: { error: "not_found" } });
+});
+
+test("answers to a HEAD request like to a GET request without a body", async () => {
+  const id = newId();
+  await call("198.51.100.1", "POST", "/notes", { id, ciphertext: "abc" });
+  expect(await send("HEAD", `/notes/${id}`)).toEqual({
+    status: 200,
+    body: null,
+  });
+  expect((await send("HEAD", `/notes/${newId()}`)).status).toBe(404);
+});

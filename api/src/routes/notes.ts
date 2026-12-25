@@ -73,6 +73,16 @@ export const noteRoutes = new Elysia({ prefix: "/notes" })
   })
   .post(
     "/",
+    {
+      body: t.Object({
+        id: tokenSchema,
+        ciphertext: t.String({
+          pattern: "^[A-Za-z0-9_-]+$",
+          maxLength: MAX_CIPHERTEXT_LENGTH,
+        }),
+        file: t.Optional(t.File({ maxSize: MAX_FILE_SIZE })),
+      }),
+    },
     async ({ request, body, status }) => {
       const { id, ciphertext, file } = body;
       if (isForeign(request)) {
@@ -94,41 +104,28 @@ export const noteRoutes = new Elysia({ prefix: "/notes" })
         .returning({ expiresAt: notes.expiresAt });
       return note ? status(201, note) : status(409, { error: "note_exists" });
     },
-    {
-      body: t.Object({
-        id: tokenSchema,
-        ciphertext: t.String({
-          pattern: "^[A-Za-z0-9_-]+$",
-          maxLength: MAX_CIPHERTEXT_LENGTH,
-        }),
-        file: t.Optional(t.File({ maxSize: MAX_FILE_SIZE })),
-      }),
-    },
   )
-  .get(
-    "/:id",
-    async ({ params, status }) => {
-      const [note] = await db
-        .select({
-          expiresAt: notes.expiresAt,
-          hasFile: sql<boolean>`${notes.file} is not null`,
-        })
-        .from(notes)
-        .where(and(eq(notes.id, params.id), isNull(notes.claim), isActive));
-      return note ?? status(404, { error: "note_not_found" });
-    },
-    { params: paramsSchema },
-  )
+  .get("/:id", { params: paramsSchema }, async ({ params, status }) => {
+    const [note] = await db
+      .select({
+        expiresAt: notes.expiresAt,
+        hasFile: sql<boolean>`${notes.file} is not null`,
+      })
+      .from(notes)
+      .where(and(eq(notes.id, params.id), isNull(notes.claim), isActive));
+    return note ?? status(404, { error: "note_not_found" });
+  })
   .post(
     "/:id/open",
+    { params: paramsSchema, body: claimSchema },
     async ({ params, body, status }) => {
       const [note] = await db
         .update(notes)
         .set({
           claim: body.claim,
           expiresAt: sql`case when ${notes.claim} is null
-            then least(${notes.expiresAt}, now() + make_interval(mins => ${DELIVERY_MINUTES}::int))
-            else ${notes.expiresAt} end`,
+          then least(${notes.expiresAt}, now() + make_interval(mins => ${DELIVERY_MINUTES}::int))
+          else ${notes.expiresAt} end`,
         })
         .where(
           and(
@@ -143,10 +140,10 @@ export const noteRoutes = new Elysia({ prefix: "/notes" })
         });
       return note ?? status(404, { error: "note_not_found" });
     },
-    { params: paramsSchema, body: claimSchema },
   )
   .post(
     "/:id/file",
+    { params: paramsSchema, body: claimSchema },
     async ({ params, body, status }) => {
       const [note] = await db
         .select({ file: notes.file })
@@ -161,13 +158,12 @@ export const noteRoutes = new Elysia({ prefix: "/notes" })
           })
         : status(404, { error: "note_not_found" });
     },
-    { params: paramsSchema, body: claimSchema },
   )
   .post(
     "/:id/received",
+    { params: paramsSchema, body: claimSchema },
     async ({ params, body, status }) => {
       await db.delete(notes).where(claimedNote(params.id, body.claim));
       return status(204);
     },
-    { params: paramsSchema, body: claimSchema },
   );
