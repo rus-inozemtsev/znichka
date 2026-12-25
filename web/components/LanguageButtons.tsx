@@ -55,7 +55,7 @@ export function LanguageButtons({
           name="language"
           value={locale}
           aria-current={locale === current}
-          className={`${isCompact ? "" : TOUCH_AREA} ${LANGUAGE_LINK}`}
+          className={`${TOUCH_AREA} ${LANGUAGE_LINK}`}
         >
           {locale}
         </button>

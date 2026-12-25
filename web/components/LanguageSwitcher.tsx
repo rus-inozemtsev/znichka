@@ -3,7 +3,7 @@
  */
 import Link from "next/link";
 import { LOCALES, type Locale, type LocalePaths } from "@/lib/locales";
-import { LANGUAGE_LINK } from "@/lib/styles";
+import { LANGUAGE_LINK, TOUCH_AREA } from "@/lib/styles";
 
 /** Links to the page in each language. */
 export function LanguageSwitcher({
@@ -23,7 +23,7 @@ export function LanguageSwitcher({
           href={path}
           hrefLang={locale}
           aria-current={locale === current ? "page" : undefined}
-          className={LANGUAGE_LINK}
+          className={`${TOUCH_AREA} ${LANGUAGE_LINK}`}
         >
           {locale}
         </Link>

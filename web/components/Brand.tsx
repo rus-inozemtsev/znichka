@@ -19,7 +19,7 @@ export function Brand({ locale, href, isNewTab }: BrandProps) {
       <Mark
         href={href}
         target={href && isNewTab ? "_blank" : undefined}
-        className="inline-flex items-center gap-2.5 text-xl font-semibold tracking-tight"
+        className="inline-flex h-10 items-center gap-2.5 text-xl font-semibold tracking-tight pointer-coarse:h-touch"
       >
         <Star className="size-8 text-brand-text" />
         Znichka
