@@ -1,9 +1,11 @@
 /**
  * @see https://bun.sh/docs/test
+ * @see https://bun.sh/docs/test/mocks#spies-with-spyon
  * @see https://elysiajs.com/patterns/unit-test.html
  */
-import { beforeAll, expect, test } from "bun:test";
-import { eq } from "drizzle-orm";
+import { beforeAll, expect, spyOn, test } from "bun:test";
+import { inspect } from "node:util";
+import { eq, sql } from "drizzle-orm";
 import { migrate } from "drizzle-orm/bun-sql/migrator";
 
 const ORIGIN = "https://znichka.test";
@@ -237,4 +239,27 @@ test("answers to a HEAD request like to a GET request without a body", async () 
     body: null,
   });
   expect((await send("HEAD", `/notes/${newId()}`)).status).toBe(404);
+});
+
+test("does not write a note to the log when the database fails", async () => {
+  const [id, ciphertext] = [newId(), "secret-ciphertext"];
+  const log = spyOn(console, "error").mockImplementation(() => {});
+  await db.execute(
+    sql.raw(
+      `alter table notes add constraint broken check (ciphertext <> '${ciphertext}')`,
+    ),
+  );
+  try {
+    expect(
+      await call("198.51.100.1", "POST", "/notes", { id, ciphertext }),
+    ).toEqual({ status: 500, body: { error: "internal" } });
+    const written = inspect(log.mock.calls, { depth: null });
+    expect(written).toContain("23514");
+    expect(written).toContain("insert into");
+    expect(written).not.toContain(id);
+    expect(written).not.toContain(ciphertext);
+  } finally {
+    await db.execute(sql`alter table notes drop constraint broken`);
+    log.mockRestore();
+  }
 });

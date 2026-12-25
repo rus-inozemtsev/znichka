@@ -7,6 +7,7 @@ import { migrate } from "drizzle-orm/bun-sql/migrator";
 import { app } from "./app";
 import { db } from "./db/client";
 import { env } from "./env";
+import { logError } from "./log-error";
 import { deleteExpiredNotes } from "./routes/notes";
 import { forgetSenders } from "./sender-limits";
 
@@ -20,7 +21,7 @@ Bun.cron(CLEANUP_SCHEDULE, async () => {
   try {
     await deleteExpiredNotes();
   } catch (error) {
-    console.error(error);
+    logError(error);
   }
 });
 

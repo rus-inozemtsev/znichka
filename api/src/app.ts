@@ -12,6 +12,7 @@ import {
 } from "elysia";
 import { autoHead } from "elysia/auto-head";
 import { db } from "./db/client";
+import { logError } from "./log-error";
 import { noteRoutes } from "./routes/notes";
 
 /** Status of a request whose content type the service does not read. */
@@ -41,7 +42,7 @@ export const app = new Elysia()
     if (error instanceof NotFound) {
       return status(404, { error: "not_found" });
     }
-    console.error(error);
+    logError(error);
     return status(500, { error: "internal" });
   })
   .get("/health", async () => {
