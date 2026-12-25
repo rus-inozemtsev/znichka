@@ -1,6 +1,6 @@
 /**
  * @see https://elysiajs.com/essential/plugin.html
- * @see https://elysiajs.com/patterns/error-handling.html
+ * @see https://elysiajs.com/blog/elysia-20#error-handling
  */
 import { sql } from "drizzle-orm";
 import {
@@ -17,7 +17,12 @@ import { noteRoutes } from "./routes/notes";
 /** Status of a request whose content type the service does not read. */
 const UNSUPPORTED_MEDIA_TYPE = 415;
 
-/** Tells whether an error means that the request has a wrong format. */
+/**
+ * Tells whether an error means that the request has a wrong format.
+ *
+ * - recognizes a body that does not match the schema or cannot be read
+ * - recognizes a content type that the service does not read
+ */
 function isInvalidRequest(error: unknown): boolean {
   return (
     error instanceof ValidationError ||

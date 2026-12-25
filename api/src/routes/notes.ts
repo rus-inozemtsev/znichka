@@ -124,8 +124,8 @@ export const noteRoutes = new Elysia({ prefix: "/notes" })
         .set({
           claim: body.claim,
           expiresAt: sql`case when ${notes.claim} is null
-          then least(${notes.expiresAt}, now() + make_interval(mins => ${DELIVERY_MINUTES}::int))
-          else ${notes.expiresAt} end`,
+            then least(${notes.expiresAt}, now() + make_interval(mins => ${DELIVERY_MINUTES}::int))
+            else ${notes.expiresAt} end`,
         })
         .where(
           and(
