@@ -82,9 +82,9 @@ export const privacyEn: LegalDocument = {
       <h2>Other services</h2>
       <ul>
         <li>
-          The site opens through our server in Russia. It passes encrypted
-          requests to the main server and sees your IP address, but not the
-          content of the requests.
+          The website is served through our server in Russia. It passes
+          encrypted requests to the main server and sees your IP address, but
+          not the contents of the requests.
         </li>
         <li>
           The Mac app is downloaded from GitHub, which handles your data under
