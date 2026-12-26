@@ -6,7 +6,7 @@ export const privacyEn: LegalDocument = {
   description: "What data Znichka receives and what happens to it.",
   body: (
     <>
-      <p>Effective from 24 December 2026.</p>
+      <p>Effective from 27 December 2026.</p>
       <p>
         Znichka has no ads and no analytics. Notes are encrypted on your device,
         and we cannot read them.
@@ -82,11 +82,9 @@ export const privacyEn: LegalDocument = {
       <h2>Other services</h2>
       <ul>
         <li>
-          The site works through Cloudflare. It receives your IP address and
-          browser details to deliver the pages and protect them from attacks,
-          and may set its own technical cookies for that. See its{" "}
-          <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>
-          .
+          The site opens through our server in Russia. It passes encrypted
+          requests to the main server and sees your IP address, but not the
+          content of the requests.
         </li>
         <li>
           The Mac app is downloaded from GitHub, which handles your data under
