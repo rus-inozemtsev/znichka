@@ -51,9 +51,9 @@ function findNetwork(address: string): string {
 /**
  * Returns the address by which the limits recognize the sender of a request.
  *
- * - takes the address that Cloudflare reports
+ * - takes the address that the proxy of the website reports
  * - replaces an IPv6 address with its network
- * - returns an empty text for a request that has not passed through Cloudflare
+ * - returns an empty text for a request that has not passed through the proxy
  */
 function findSender(request: Request): string {
   const address = request.headers.get("cf-connecting-ip") ?? "";

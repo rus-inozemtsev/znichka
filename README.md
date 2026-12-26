@@ -50,9 +50,9 @@ Only `znichka-web` has a public domain. The services share no files, so each of 
 
 ## Limits
 
-Nobody needs an account. `api/src/sender-limits.ts` limits the number of notes and the size of files from one address during a day. It takes the address from the `CF-Connecting-IP` header of Cloudflare and counts an IPv6 network as one address. The counters exist only in the memory of the API: they are not in the database, are not linked to notes and disappear after a day or a restart.
+Nobody needs an account. `api/src/sender-limits.ts` limits the number of notes and the size of files from one address during a day. It takes the address from the `CF-Connecting-IP` header, which the proxy in front of the website sets, and counts an IPv6 network as one address. The counters exist only in the memory of the API: they are not in the database, are not linked to notes and disappear after a day or a restart.
 
-`api/src/routes/notes.ts` also limits the size of all stored files. This limit still works if somebody reaches the server around Cloudflare with a false header.
+`api/src/routes/notes.ts` also limits the size of all stored files. This limit still works if somebody reaches the server around the proxy with a false header.
 
 ## API
 
