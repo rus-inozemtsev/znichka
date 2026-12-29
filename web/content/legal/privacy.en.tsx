@@ -6,10 +6,10 @@ export const privacyEn: LegalDocument = {
   description: "What data Znichka receives and what happens to it.",
   body: (
     <>
-      <p>Effective from 27 December 2026.</p>
+      <p>Effective from 30 December 2026.</p>
       <p>
-        Znichka has no ads and no analytics. Notes are encrypted on your device,
-        and we cannot read them.
+        Znichka has no ads. The Mac app has no analytics either. Notes are
+        encrypted on your device, and we cannot read them.
       </p>
       <h2>Notes and files</h2>
       <ul>
@@ -81,6 +81,17 @@ export const privacyEn: LegalDocument = {
       <p>You can delete all of this in the browser settings.</p>
       <h2>Other services</h2>
       <ul>
+        <li>
+          To know how many people visit the site and download the apps, we count
+          page visits and clicks on the download buttons. Umami does this on our
+          server. It stores the address of the page, the site that you came
+          from, your browser, system, device type, screen size, language,
+          country, region and city. The location comes from your IP address, and
+          the IP address itself is not stored. Umami recognizes repeated visits
+          by a code that it computes from the IP address and the data about the
+          browser. The code changes once a month. There are no statistics on the
+          pages with notes.
+        </li>
         <li>
           The website is served through our server in Russia. It passes
           encrypted requests to the main server and sees your IP address, but

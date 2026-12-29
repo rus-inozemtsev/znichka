@@ -9,6 +9,7 @@
  * @see https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP
  * @see https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy
  * @see https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security
+ * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/rewrites
  */
 import type { NextConfig } from "next";
 
@@ -55,6 +56,12 @@ const nextConfig: NextConfig = {
     },
   ],
   experimental: { proxyClientMaxBodySize: "25mb" },
+  rewrites: async () => [
+    {
+      source: "/stats/:path(script.js|api/send)",
+      destination: "http://umami-web:3000/:path",
+    },
+  ],
   redirects: async () => [
     { source: "/en", destination: "/", permanent: true },
     { source: "/en/:path+", destination: "/:path+", permanent: true },
